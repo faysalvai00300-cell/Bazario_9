@@ -345,7 +345,7 @@
                                     <div x-show="open" @click.away="open = false" x-cloak class="absolute left-0 mt-2 w-40 bg-white rounded shadow-2xl border border-gray-100 z-[2000] py-2">
                                         @foreach(['pending', 'confirmed', 'processing', 'shipped', 'delivered', 'cancelled', 'returned'] as $st)
                                             <form action="{{ route('admin.orders.status', $order) }}" method="POST">
-                                                @csrf @method('PUT')
+                                                @csrf @method('PATCH')
                                                 <input type="hidden" name="status" value="{{ $st }}">
                                                 <button type="submit" class="w-full text-left px-4 py-2 text-[12px] font-bold hover:bg-indigo-50 hover:text-indigo-600 transition capitalize">{{ $st }}</button>
                                             </form>

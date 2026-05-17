@@ -15,7 +15,7 @@ class ProductController extends Controller
 {
     public function index(Request $request)
     {
-        $query = Product::with('category');
+        $query = Product::with(['category', 'linkedCategories']);
 
         if ($request->filled('search')) {
             $search = $request->search;
@@ -28,7 +28,32 @@ class ProductController extends Controller
         }
 
         if ($request->filled('category_id')) {
-            $query->where('category_id', $request->category_id);
+            $catId = $request->category_id;
+            $query->where(function ($q) use ($catId) {
+                $q->where('category_id', $catId)
+                  ->orWhereExists(function ($sub) use ($catId) {
+                      $sub->select(\Illuminate\Support\Facades\DB::raw(1))
+                          ->from('category_product')
+                          ->whereColumn('category_product.product_id', 'products.id')
+                          ->where('category_product.category_id', $catId);
+                  });
+            });
+        }
+
+        if ($request->filled('target_page')) {
+            $targetPage = $request->target_page;
+            $query->where(function ($q) use ($targetPage) {
+                $q->whereHas('category', function ($sub) use ($targetPage) {
+                    $sub->where('target_page', $targetPage);
+                })
+                ->orWhereExists(function ($sub) use ($targetPage) {
+                    $sub->select(\Illuminate\Support\Facades\DB::raw(1))
+                        ->from('category_product')
+                        ->join('categories', 'categories.id', '=', 'category_product.category_id')
+                        ->whereColumn('category_product.product_id', 'products.id')
+                        ->where('categories.target_page', $targetPage);
+                });
+            });
         }
 
         if ($request->filled('status')) {

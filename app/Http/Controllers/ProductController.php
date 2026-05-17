@@ -182,6 +182,26 @@ class ProductController extends Controller
     {
         $query = $category->allProducts()->active()->with('category');
 
+        if ($request->filled('q')) {
+            $searchTerm = trim($request->q);
+            $cleanSearchTerm = str_replace(' ', '', $searchTerm);
+            $query->where(function($subQuery) use ($searchTerm, $cleanSearchTerm) {
+                $subQuery->where('name', 'like', "%{$searchTerm}%")
+                         ->orWhere('description', 'like', "%{$searchTerm}%")
+                         ->orWhere('sku', 'like', "%{$searchTerm}%")
+                         ->orWhere('sku', $searchTerm)
+                         ->orWhere('sku', $cleanSearchTerm)
+                         ->orWhere('brand', 'like', "%{$searchTerm}%");
+            });
+        }
+
+        if ($request->filled('gender')) {
+            $genderVal = $request->gender;
+            $query->whereHas('category', function($q) use ($genderVal) {
+                $q->whereJsonContains('target_gender', $genderVal);
+            });
+        }
+
         if ($request->filled('subcategory')) {
             $subcat = Subcategory::where('slug', $request->subcategory)->first();
             if ($subcat) {
@@ -190,14 +210,51 @@ class ProductController extends Controller
         }
 
         if ($request->filled('min_price')) {
-            $query->where('price', '>=', $request->min_price);
+            $query->where('products.price', '>=', $request->min_price);
         }
 
         if ($request->filled('max_price')) {
-            $query->where('price', '<=', $request->max_price);
+            $query->where('products.price', '<=', $request->max_price);
         }
 
-        $products = $query->inRandomOrder()->get();
+        if ($request->filled('rating')) {
+            $query->where('products.rating', '>=', $request->rating);
+        }
+
+        if ($request->boolean('featured')) {
+            $query->where('products.is_featured', true);
+        }
+
+        if ($request->boolean('new')) {
+            $query->where('products.is_new', true);
+        }
+
+        if ($request->boolean('mega_deal')) {
+            $query->where('products.is_mega_deal', true);
+        }
+
+        if ($request->boolean('free_shipping')) {
+            $query->where('products.free_shipping', true);
+        }
+
+        switch ($request->sort) {
+            case 'price_asc':
+                $query->orderByRaw('COALESCE(sale_price, price) ASC');
+                break;
+            case 'price_desc':
+                $query->orderByRaw('COALESCE(sale_price, price) DESC');
+                break;
+            case 'rating':
+                $query->orderBy('rating', 'desc');
+                break;
+            case 'newest':
+                $query->latest();
+                break;
+            default:
+                $query->inRandomOrder();
+        }
+
+        $products = $query->get();
         $maxPrice = 10000;
         $minPrice = 0;
         $categories = Category::where('is_active', true)->withCount(['products' => function($q) { $q->where('is_active', true); }])->orderBy('sort_order')->get();

@@ -930,11 +930,10 @@
     <script>
         // Define Toast first so it's available everywhere
         window.Toast = Swal.mixin({
-            toast: false,
-            position: 'center',
-            showConfirmButton: true,
-            confirmButtonColor: '#7b3fc4',
-            timer: 4000,
+            toast: true, // Sleek, non-blocking toast in the corner!
+            position: 'top-end', // Top-right corner
+            showConfirmButton: false, // No "OK" button to click!
+            timer: 3000, // Auto-dismisses in 3 seconds
             timerProgressBar: true,
             didOpen: (toast) => {
                 toast.style.zIndex = '999999';

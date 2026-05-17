@@ -163,21 +163,26 @@ class CourierService
 
         $baseUrl = ($this->settings->pathao_is_test ?? 1) ? 'https://api-hermes-sandbox.pathao.com' : 'https://api-hermes.pathao.com';
 
-        $response = Http::withoutVerifying()->post($baseUrl . '/uaa/oauth/token', [
-            'client_id' => $this->settings->pathao_client_id,
-            'client_secret' => $this->settings->pathao_client_secret,
-            'username' => $this->settings->pathao_username,
-            'password' => $this->settings->pathao_password,
-            'grant_type' => 'password',
-        ]);
+        try {
+            $response = Http::withoutVerifying()->post($baseUrl . '/uaa/oauth/token', [
+                'client_id' => $this->settings->pathao_client_id,
+                'client_secret' => $this->settings->pathao_client_secret,
+                'username' => $this->settings->pathao_username,
+                'password' => $this->settings->pathao_password,
+                'grant_type' => 'password',
+            ]);
 
-        if ($response->successful()) {
-            $token = $response->json()['access_token'] ?? null;
-            if ($token) {
-                cache([$cacheKey => $token], now()->addDays(14));
-                return $token;
+            if ($response->successful()) {
+                $token = $response->json()['access_token'] ?? null;
+                if ($token) {
+                    cache([$cacheKey => $token], now()->addDays(14));
+                    return $token;
+                }
             }
+        } catch (\Exception $e) {
+            Log::error('Pathao Auth Exception: ' . $e->getMessage());
         }
+        
         return null;
     }
 
@@ -185,42 +190,60 @@ class CourierService
         $token = $this->getPathaoToken();
         if (!$token) return ['error' => 'Pathao Authentication Failed. Check credentials.'];
         $baseUrl = ($this->settings->pathao_is_test ?? 1) ? 'https://api-hermes-sandbox.pathao.com' : 'https://api-hermes.pathao.com';
-        $res = Http::withoutVerifying()->withToken($token)->get($baseUrl . '/aladdin/api/v1/cities');
         
-        $json = $res->json();
-        // Handle both possible structures
-        $data = [];
-        if (isset($json['data']['data'])) $data = $json['data']['data'];
-        elseif (isset($json['data'])) $data = $json['data'];
-        
-        if (empty($data)) {
-            return [['city_id' => 1, 'city_name' => 'Check API Settings (No Data)']];
+        try {
+            $res = Http::withoutVerifying()->withToken($token)->get($baseUrl . '/aladdin/api/v1/cities');
+            
+            $json = $res->json();
+            // Handle both possible structures
+            $data = [];
+            if (isset($json['data']['data'])) $data = $json['data']['data'];
+            elseif (isset($json['data'])) $data = $json['data'];
+            
+            if (empty($data)) {
+                return [['city_id' => 1, 'city_name' => 'Check API Settings (No Data)']];
+            }
+            
+            return $data;
+        } catch (\Exception $e) {
+            Log::error('Pathao Cities Error: ' . $e->getMessage());
+            return ['error' => 'Connection failed.'];
         }
-        
-        return $data;
     }
 
     public function getPathaoZones($cityId) {
         $token = $this->getPathaoToken();
         if (!$token) return [];
         $baseUrl = ($this->settings->pathao_is_test ?? 1) ? 'https://api-hermes-sandbox.pathao.com' : 'https://api-hermes.pathao.com';
-        $res = Http::withoutVerifying()->withToken($token)->get($baseUrl . "/aladdin/api/v1/cities/{$cityId}/zones");
-        return $res->json()['data']['data'] ?? [];
+        try {
+            $res = Http::withoutVerifying()->withToken($token)->get($baseUrl . "/aladdin/api/v1/cities/{$cityId}/zones");
+            return $res->json()['data']['data'] ?? [];
+        } catch (\Exception $e) {
+            return [];
+        }
     }
 
     public function getPathaoAreas($zoneId) {
         $token = $this->getPathaoToken();
         if (!$token) return [];
         $baseUrl = ($this->settings->pathao_is_test ?? 1) ? 'https://api-hermes-sandbox.pathao.com' : 'https://api-hermes.pathao.com';
-        $res = Http::withoutVerifying()->withToken($token)->get($baseUrl . "/aladdin/api/v1/zones/{$zoneId}/area-list");
-        return $res->json()['data']['data'] ?? [];
+        try {
+            $res = Http::withoutVerifying()->withToken($token)->get($baseUrl . "/aladdin/api/v1/zones/{$zoneId}/area-list");
+            return $res->json()['data']['data'] ?? [];
+        } catch (\Exception $e) {
+            return [];
+        }
     }
 
     public function getRedXAreas() {
         $token = $this->settings->redx_api_token ?? null;
         if (!$token) return [];
-        $res = Http::withoutVerifying()->withToken($token)->get('https://api.redx.com.bd/v1/areas');
-        return $res->json()['areas'] ?? [];
+        try {
+            $res = Http::withoutVerifying()->withToken($token)->get('https://api.redx.com.bd/v1/areas');
+            return $res->json()['areas'] ?? [];
+        } catch (\Exception $e) {
+            return [];
+        }
     }
 
     /**

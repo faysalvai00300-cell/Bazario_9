@@ -149,7 +149,7 @@ Route::prefix('admin')->name('admin.')->group(function() {
         Route::get('/orders-bulk-courier', function() { return redirect()->route('admin.orders.index'); });
         Route::get('/get-courier-locations', [\App\Http\Controllers\Admin\OrderController::class, 'getCourierLocations'])->name('orders.courier-locations');
         Route::post('/orders/{order}/notes', [\App\Http\Controllers\Admin\OrderController::class, 'updateNotes'])->name('orders.notes-update');
-        Route::patch('/orders/{order}/status', [\App\Http\Controllers\Admin\OrderController::class, 'update'])->name('orders.status');
+        Route::match(['PUT', 'PATCH'], '/orders/{order}/status', [\App\Http\Controllers\Admin\OrderController::class, 'update'])->name('orders.status');
         Route::patch('/orders/{order}/payment-status', [\App\Http\Controllers\Admin\OrderController::class, 'updatePaymentStatus'])->name('orders.update-payment-status');
         Route::post('/orders/{order}/send-to-courier', [\App\Http\Controllers\Admin\OrderController::class, 'sendToCourier'])->name('orders.send-to-courier');
         Route::get('/orders/{order}/fraud-check', [\App\Http\Controllers\Admin\OrderController::class, 'fraudCheck'])->name('orders.fraud-check');

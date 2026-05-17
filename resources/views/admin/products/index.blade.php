@@ -2,101 +2,133 @@
 @section('title', 'Products Management')
 @section('content')
 
-    <div class="bg-white rounded-2xl border border-gray-100 shadow-sm mb-6 p-4">
-        <form action="{{ route('admin.products.index') }}" method="GET" class="flex flex-col gap-4">
-            <div class="flex flex-wrap items-center gap-3">
-                <!-- Search -->
-                <div class="relative group flex-1 min-w-[250px]">
-                    <div class="absolute inset-y-0 right-0 pr-3.5 flex items-center pointer-events-none">
-                        <i data-lucide="search" class="w-4.5 h-4.5 text-gray-400 group-focus-within:text-orange-500 transition-colors" stroke-width="2.5"></i>
-                    </div>
-                    <input type="text" name="search" value="{{ request('search') }}" placeholder="Search name, SKU, brand..."
-                        class="w-full border border-gray-200 rounded-xl pl-4 pr-11 py-2.5 text-sm focus:ring-4 focus:ring-orange-500/10 focus:border-orange-500 focus:outline-none transition-all bg-gray-50/50 focus:bg-white">
+    <div class="no-print" style="position: sticky; top: 64px; z-index: 50; background-color: #f5f6f8; padding-top: 12px; padding-bottom: 12px; margin-top: -12px; margin-bottom: 12px;">
+        <div class="bg-white p-3 rounded shadow-sm border border-gray-300">
+            <div class="flex flex-wrap xl:flex-nowrap items-center justify-between gap-4">
+                
+                {{-- Left: Title + Filters --}}
+                <div class="flex items-center gap-4 flex-1 overflow-x-auto no-scrollbar">
+                    <h3 class="text-[13px] font-black text-gray-800 flex items-center gap-1.5 uppercase tracking-wide shrink-0 hidden 2xl:flex">
+                        <i data-lucide="package" class="w-4 h-4 text-indigo-500"></i>
+                        <span>Products</span>
+                        <span class="text-[9px] font-bold bg-indigo-50 text-indigo-600 px-1.5 py-0.5 rounded ml-1">{{ $products->total() }}</span>
+                    </h3>
+                    
+                    <form action="{{ route('admin.products.index') }}" method="GET" class="flex items-center gap-5 flex-1 min-w-max">
+                        <!-- Search -->
+                        <div class="relative group w-[150px] shrink-0 bg-white rounded focus-within:ring-2 focus-within:ring-blue-500/20 transition-all" style="border: 1px solid rgba(0,0,0,0.25) !important;">
+                            <div class="absolute inset-y-0 right-0 pr-2 flex items-center pointer-events-none">
+                                <i data-lucide="search" class="w-3.5 h-3.5 text-gray-400"></i>
+                            </div>
+                            <input type="text" name="search" value="{{ request('search') }}" placeholder="Search..." style="border: 0px !important; background: transparent; outline: none !important; box-shadow: none !important;"
+                                class="w-full h-[34px] rounded pl-3 pr-8 text-[13px] text-gray-700 focus:outline-none focus:ring-0">
+                        </div>
+
+                        <!-- Category Page -->
+                        <div class="relative w-[130px] shrink-0 bg-white rounded focus-within:ring-2 focus-within:ring-blue-500/20 transition-all" style="border: 1px solid rgba(0,0,0,0.25) !important;">
+                            <select name="target_page" onchange="this.form.submit()" style="border: 0px !important; background: transparent; -webkit-appearance: none; -moz-appearance: none; appearance: none; outline: none !important; box-shadow: none !important;" class="w-full h-[34px] pl-2.5 pr-7 text-[12px] text-gray-700 font-medium focus:outline-none focus:ring-0 cursor-pointer">
+                                <option value="">Category Pages</option>
+                                <option value="1" {{ request('target_page') == '1' ? 'selected' : '' }}>Page 1</option>
+                                <option value="2" {{ request('target_page') == '2' ? 'selected' : '' }}>Page 2</option>
+                                <option value="3" {{ request('target_page') == '3' ? 'selected' : '' }}>Page 3</option>
+                                <option value="4" {{ request('target_page') == '4' ? 'selected' : '' }}>Page 4</option>
+                                <option value="5" {{ request('target_page') == '5' ? 'selected' : '' }}>Page 5</option>
+                            </select>
+                            <div class="absolute inset-y-0 right-0 flex items-center px-2 pointer-events-none">
+                                <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-gray-400"></i>
+                            </div>
+                        </div>
+
+                        <!-- Category -->
+                        <div class="relative w-[125px] shrink-0 bg-white rounded focus-within:ring-2 focus-within:ring-blue-500/20 transition-all" style="border: 1px solid rgba(0,0,0,0.25) !important;">
+                            <select name="category_id" onchange="this.form.submit()" style="border: 0px !important; background: transparent; -webkit-appearance: none; -moz-appearance: none; appearance: none; outline: none !important; box-shadow: none !important;" class="w-full h-[34px] pl-2.5 pr-7 text-[12px] text-gray-700 font-medium focus:outline-none focus:ring-0 cursor-pointer">
+                                <option value="">Categories</option>
+                                @foreach($categories as $category)
+                                    <option value="{{ $category->id }}" {{ request('category_id') == $category->id ? 'selected' : '' }}>{{ $category->name }}</option>
+                                @endforeach
+                            </select>
+                            <div class="absolute inset-y-0 right-0 flex items-center px-2 pointer-events-none">
+                                <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-gray-400"></i>
+                            </div>
+                        </div>
+
+                        <!-- Status -->
+                        <div class="relative w-[100px] shrink-0 bg-white rounded focus-within:ring-2 focus-within:ring-blue-500/20 transition-all" style="border: 1px solid rgba(0,0,0,0.25) !important;">
+                            <select name="status" onchange="this.form.submit()" style="border: 0px !important; background: transparent; -webkit-appearance: none; -moz-appearance: none; appearance: none; outline: none !important; box-shadow: none !important;" class="w-full h-[34px] pl-2.5 pr-7 text-[12px] text-gray-700 font-medium focus:outline-none focus:ring-0 cursor-pointer">
+                                <option value="">Status</option>
+                                <option value="active" {{ request('status') == 'active' ? 'selected' : '' }}>Active</option>
+                                <option value="inactive" {{ request('status') == 'inactive' ? 'selected' : '' }}>Inactive</option>
+                            </select>
+                            <div class="absolute inset-y-0 right-0 flex items-center px-2 pointer-events-none">
+                                <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-gray-400"></i>
+                            </div>
+                        </div>
+
+                        <!-- Stock Status -->
+                        <div class="relative w-[100px] shrink-0 bg-white rounded focus-within:ring-2 focus-within:ring-blue-500/20 transition-all" style="border: 1px solid rgba(0,0,0,0.25) !important;">
+                            <select name="stock_status" onchange="this.form.submit()" style="border: 0px !important; background: transparent; -webkit-appearance: none; -moz-appearance: none; appearance: none; outline: none !important; box-shadow: none !important;" class="w-full h-[34px] pl-2.5 pr-7 text-[12px] text-gray-700 font-medium focus:outline-none focus:ring-0 cursor-pointer">
+                                <option value="">Stock</option>
+                                <option value="instock" {{ request('stock_status') == 'instock' ? 'selected' : '' }}>In Stock</option>
+                                <option value="lowstock" {{ request('stock_status') == 'lowstock' ? 'selected' : '' }}>Low Stock</option>
+                                <option value="outofstock" {{ request('stock_status') == 'outofstock' ? 'selected' : '' }}>Out</option>
+                            </select>
+                            <div class="absolute inset-y-0 right-0 flex items-center px-2 pointer-events-none">
+                                <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-gray-400"></i>
+                            </div>
+                        </div>
+
+                        <!-- Type Flags -->
+                        <div class="relative w-[100px] shrink-0 bg-white rounded focus-within:ring-2 focus-within:ring-blue-500/20 transition-all" style="border: 1px solid rgba(0,0,0,0.25) !important;">
+                            <select name="type" onchange="this.form.submit()" style="border: 0px !important; background: transparent; -webkit-appearance: none; -moz-appearance: none; appearance: none; outline: none !important; box-shadow: none !important;" class="w-full h-[34px] pl-2.5 pr-7 text-[12px] text-gray-700 font-medium focus:outline-none focus:ring-0 cursor-pointer">
+                                <option value="">Types</option>
+                                <option value="new" {{ request('type') == 'new' ? 'selected' : '' }}>New</option>
+                                <option value="featured" {{ request('type') == 'featured' ? 'selected' : '' }}>Featured</option>
+                                <option value="top_sell" {{ request('type') == 'top_sell' ? 'selected' : '' }}>Top Sell</option>
+                            </select>
+                            <div class="absolute inset-y-0 right-0 flex items-center px-2 pointer-events-none">
+                                <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-gray-400"></i>
+                            </div>
+                        </div>
+
+                        <!-- Sorting -->
+                        <div class="relative w-[105px] shrink-0 bg-white rounded focus-within:ring-2 focus-within:ring-blue-500/20 transition-all" style="border: 1px solid rgba(0,0,0,0.25) !important;">
+                            <select name="sort" onchange="this.form.submit()" style="border: 0px !important; background: transparent; -webkit-appearance: none; -moz-appearance: none; appearance: none; outline: none !important; box-shadow: none !important;" class="w-full h-[34px] pl-2.5 pr-7 text-[12px] text-gray-700 font-medium focus:outline-none focus:ring-0 cursor-pointer">
+                                <option value="latest" {{ request('sort') == 'latest' ? 'selected' : '' }}>Latest</option>
+                                <option value="price_low" {{ request('sort') == 'price_low' ? 'selected' : '' }}>Lowest</option>
+                                <option value="price_high" {{ request('sort') == 'price_high' ? 'selected' : '' }}>Highest</option>
+                            </select>
+                            <div class="absolute inset-y-0 right-0 flex items-center px-2 pointer-events-none">
+                                <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-gray-400"></i>
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="flex items-center gap-2 shrink-0">
+                            <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white w-9 h-9 rounded transition-all flex items-center justify-center shadow-sm" title="Apply Filters">
+                                <i data-lucide="filter" class="w-4.5 h-4.5"></i>
+                            </button>
+                            <a href="{{ route('admin.products.index') }}" class="bg-slate-100 hover:bg-slate-200 text-slate-600 w-9 h-9 rounded transition-all flex items-center justify-center border border-slate-200 shadow-sm" title="Clear Filters">
+                                <i data-lucide="rotate-ccw" class="w-4.5 h-4.5"></i>
+                            </a>
+                        </div>
+                    </form>
                 </div>
 
-                <!-- Category -->
-                <div class="min-w-[160px]">
-                    <select name="category_id" class="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:ring-4 focus:ring-orange-500/10 focus:border-orange-500 focus:outline-none transition-all bg-gray-50/50">
-                        <option value="">All Categories</option>
-                        @foreach($categories as $category)
-                            <option value="{{ $category->id }}" {{ request('category_id') == $category->id ? 'selected' : '' }}>
-                                {{ $category->name }}
-                            </option>
-                        @endforeach
-                    </select>
-                </div>
-
-                <!-- Status -->
-                <div class="min-w-[130px]">
-                    <select name="status" class="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:ring-4 focus:ring-orange-500/10 focus:border-orange-500 focus:outline-none transition-all bg-gray-50/50">
-                        <option value="">All Status</option>
-                        <option value="active" {{ request('status') == 'active' ? 'selected' : '' }}>Active</option>
-                        <option value="inactive" {{ request('status') == 'inactive' ? 'selected' : '' }}>Inactive</option>
-                    </select>
-                </div>
-
-                <!-- Stock Status -->
-                <div class="min-w-[130px]">
-                    <select name="stock_status" class="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:ring-4 focus:ring-orange-500/10 focus:border-orange-500 focus:outline-none transition-all bg-gray-50/50">
-                        <option value="">All Stock</option>
-                        <option value="instock" {{ request('stock_status') == 'instock' ? 'selected' : '' }}>In Stock</option>
-                        <option value="lowstock" {{ request('stock_status') == 'lowstock' ? 'selected' : '' }}>Low Stock</option>
-                        <option value="outofstock" {{ request('stock_status') == 'outofstock' ? 'selected' : '' }}>Out of Stock</option>
-                    </select>
-                </div>
-
-                <!-- Type Flags -->
-                <div class="min-w-[130px]">
-                    <select name="type" class="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:ring-4 focus:ring-orange-500/10 focus:border-orange-500 focus:outline-none transition-all bg-gray-50/50">
-                        <option value="">All Types</option>
-                        <option value="new" {{ request('type') == 'new' ? 'selected' : '' }}>New Arrival</option>
-                        <option value="featured" {{ request('type') == 'featured' ? 'selected' : '' }}>Featured</option>
-                        <option value="top_sell" {{ request('type') == 'top_sell' ? 'selected' : '' }}>Top Sell</option>
-                    </select>
-                </div>
-
-                <!-- Sorting -->
-                <div class="min-w-[150px]">
-                    <select name="sort" class="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:ring-4 focus:ring-orange-500/10 focus:border-orange-500 focus:outline-none transition-all bg-gray-50/50">
-                        <option value="latest" {{ request('sort') == 'latest' ? 'selected' : '' }}>Latest Added</option>
-                        <option value="price_low" {{ request('sort') == 'price_low' ? 'selected' : '' }}>Price: Low to High</option>
-                        <option value="price_high" {{ request('sort') == 'price_high' ? 'selected' : '' }}>Price: High to Low</option>
-                        <option value="stock_low" {{ request('sort') == 'stock_low' ? 'selected' : '' }}>Stock: Low to High</option>
-                        <option value="stock_high" {{ request('sort') == 'stock_high' ? 'selected' : '' }}>Stock: High to Low</option>
-                    </select>
-                </div>
-
-                <!-- Action Buttons -->
-                <div class="flex items-center gap-2">
-                    <button type="submit" class="bg-orange-500 hover:bg-orange-600 text-white px-5 py-2.5 rounded-lg transition-all font-bold text-sm flex items-center gap-2 shadow-md shadow-orange-500/20">
-                        <i data-lucide="filter" class="w-4 h-4"></i> Filter
+                {{-- Right: Actions --}}
+                <div class="flex items-center gap-3 shrink-0 border-l border-gray-100 pl-4 ml-auto">
+                    <span class="text-[10px] text-gray-400 font-black uppercase tracking-widest hidden xl:block mr-1">Actions:</span>
+                    <button type="button" id="bulk-delete-btn" onclick="confirmBulkDelete()" disabled
+                        class="px-5 py-2.5 bg-[#e11d48] text-white rounded text-sm font-bold flex items-center gap-2 hover:bg-rose-700 transition shadow-sm opacity-50 cursor-not-allowed relative">
+                        <i data-lucide="trash-2" class="w-4.5 h-4.5"></i> Delete
+                        <span id="selected-count" class="hidden absolute -top-2 -right-2 bg-rose-600 text-white text-[9px] font-black w-4.5 h-4.5 rounded flex items-center justify-center shadow-sm">0</span>
                     </button>
-                    <a href="{{ route('admin.products.index') }}" class="bg-gray-100 hover:bg-gray-200 text-gray-600 px-5 py-2.5 rounded-lg transition-all font-bold text-sm flex items-center gap-2">
-                        <i data-lucide="rotate-ccw" class="w-4 h-4"></i> Reset
+                    <a href="{{ route('admin.products.create') }}"
+                        class="px-5 py-2.5 bg-[#4f46e5] text-white rounded text-sm font-bold flex items-center gap-2 hover:bg-indigo-700 transition shadow-sm whitespace-nowrap">
+                        <i data-lucide="plus" class="w-4.5 h-4.5 text-white"></i> Add Product
                     </a>
                 </div>
-            </div>
-        </form>
-    </div>
 
-    <div class="flex justify-between items-center mb-4 mx-2">
-        <h3 class="text-lg font-black text-gray-800 flex items-center gap-2">
-            <i data-lucide="package" class="w-5 h-5 text-orange-500"></i>
-            Product List 
-            <span class="text-[11px] font-bold bg-orange-50 text-orange-600 px-2 py-0.5 rounded-full ml-1">
-                {{ $products->total() }} Products
-            </span>
-        </h3>
-        <div class="flex items-center gap-2">
-            <button type="button" id="bulk-delete-btn" onclick="confirmBulkDelete()" disabled
-                class="bg-gray-100 text-gray-400 px-5 py-2.5 rounded-lg transition-all border border-gray-200 cursor-not-allowed flex items-center gap-2 font-bold text-sm relative">
-                <i data-lucide="trash-2" class="w-4 h-4"></i> Delete Selected
-                <span id="selected-count" class="hidden absolute -top-2 -right-2 bg-red-600 text-white text-[9px] font-black w-4 h-4 rounded-full flex items-center justify-center shadow-lg">0</span>
-            </button>
-            <a href="{{ route('admin.products.create') }}"
-                class="bg-gradient-to-r from-[#FF6A00] to-[#FF8C00] hover:from-[#FF7A1A] hover:to-[#FFA500] text-white px-5 py-2.5 rounded-lg transition-all shadow-lg shadow-orange-500/30 flex items-center gap-2 font-bold text-sm whitespace-nowrap">
-                <i data-lucide="plus-circle" class="w-4 h-4 text-white"></i> Add Product
-            </a>
+            </div>
         </div>
     </div>
 
@@ -104,7 +136,7 @@
         @csrf
     </form>
 
-    <div class="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden" x-data="{
+    <div class="bg-white rounded border border-gray-300 shadow-sm overflow-hidden" x-data="{
         toggleStatus(id, field, el) {
             const originalBg = el.className;
             // Visual feedback - opacity during request
@@ -149,7 +181,7 @@
     }">
         <div class="overflow-x-auto">
             <table class="w-full text-left text-sm text-gray-600 min-w-[1000px]">
-                <thead class="bg-gray-50 text-[11px] uppercase text-gray-500 font-black tracking-wider">
+                <thead class="bg-gray-50 text-[10px] uppercase text-gray-400 font-black tracking-widest border-b border-gray-100">
                     <tr>
                         <th class="px-4 py-4 w-10 text-center">
                             <input type="checkbox" id="select-all" class="rounded border-gray-300 text-orange-500 focus:ring-orange-500 cursor-pointer">
@@ -173,7 +205,7 @@
                             </td>
                             <td class="px-4 py-4">
                                 <div class="flex items-center gap-3">
-                                    <img src="{{ $product->thumbnail_url }}" class="w-10 h-10 rounded-lg object-cover bg-gray-100 border border-gray-100">
+                                    <img src="{{ $product->thumbnail_url }}" class="w-10 h-10 rounded object-cover bg-gray-50 border border-gray-200">
                                     <div class="min-w-0">
                                         <div class="font-bold text-gray-900 truncate max-w-[200px]">{{ $product->name }}</div>
                                         <div class="text-[10px] text-gray-400 mt-0.5 truncate">{{ $product->sku }} | {{ $product->brand }}</div>
@@ -181,9 +213,18 @@
                                 </div>
                             </td>
                             <td class="px-4 py-4">
-                                <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider" style="background: {{ $product->category->color }}15; color: {{ $product->category->color }}">
-                                    {{ $product->category->name }}
-                                </span>
+                                <div class="flex flex-wrap gap-1.5 max-w-[150px]">
+                                    @if($product->category)
+                                        <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider shrink-0" style="background: {{ $product->category->color }}15; color: {{ $product->category->color }}">
+                                            {{ $product->category->name }}
+                                        </span>
+                                    @endif
+                                    @foreach($product->linkedCategories as $linkedCat)
+                                        <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider border border-dashed shrink-0" style="border-color: {{ $linkedCat->color }}; color: {{ $linkedCat->color }}; background: {{ $linkedCat->color }}08" title="Linked Category">
+                                            {{ $linkedCat->name }}
+                                        </span>
+                                    @endforeach
+                                </div>
                             </td>
                             <td class="px-4 py-4">
                                 <div class="font-bold text-gray-900">৳{{ number_format($product->effective_price) }}</div>
@@ -213,13 +254,13 @@
                             @endforeach
 
                             <td class="px-4 py-4 text-right">
-                                <div class="flex justify-end gap-2">
-                                    <a href="{{ route('admin.products.edit', $product) }}" class="p-1.5 text-blue-600 hover:bg-blue-50 rounded-lg transition" title="Edit">
+                                <div class="flex justify-end gap-1">
+                                    <a href="{{ route('admin.products.edit', $product) }}" class="w-8 h-8 flex items-center justify-center text-blue-600 bg-blue-50 border border-blue-100 hover:bg-blue-600 hover:text-white rounded transition" title="Edit">
                                         <i data-lucide="edit" class="w-4 h-4"></i>
                                     </a>
                                     <form action="{{ route('admin.products.destroy', $product) }}" method="POST" onsubmit="return confirm('Are you sure?')">
                                         @csrf @method('DELETE')
-                                        <button type="submit" class="p-1.5 text-red-600 hover:bg-red-50 rounded-lg transition" title="Delete">
+                                        <button type="submit" class="w-8 h-8 flex items-center justify-center text-rose-500 bg-rose-50 border border-rose-100 hover:bg-rose-600 hover:text-white rounded transition" title="Delete">
                                             <i data-lucide="trash-2" class="w-4 h-4"></i>
                                         </button>
                                     </form>

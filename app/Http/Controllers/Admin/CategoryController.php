@@ -22,6 +22,18 @@ class CategoryController extends Controller
             $query->where('target_page', $request->target_page);
         }
 
+        if ($request->filled('status')) {
+            $query->where('is_active', $request->status == 'active');
+        }
+
+        if ($request->filled('gender')) {
+            $genderVal = $request->gender;
+            $query->where(function($q) use ($genderVal) {
+                $q->whereJsonContains('target_gender', $genderVal)
+                  ->orWhere('target_gender', $genderVal);
+            });
+        }
+
         $categories = $query->orderBy('target_box')->orderBy('sort_order')->get();
         return view('admin.categories.index', compact('categories'));
     }

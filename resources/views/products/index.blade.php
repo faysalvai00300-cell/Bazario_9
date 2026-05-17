@@ -83,7 +83,9 @@
             }
 
             .mobile-filters-btn {
-                display: none !important;
+                display: flex !important;
+                height: 42px !important;
+                border-radius: 4px !important;
             }
         }
 
@@ -263,33 +265,172 @@
             <div class="flex-1 lg:pl-6 xl:pl-8 px-4 lg:px-0 py-4 lg:py-4">
 
                 {{-- Search & Mobile Toggle --}}
-                <div
-                    class="mobile-sticky-search flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 mt-0 mb-3 sm:mb-5 w-full z-40 bg-white py-2 sm:py-0">
-                    <div class="flex-1 w-full">
-                        <form action="{{ route('products.index') }}" method="GET" class="w-full">
+                <div class="mobile-sticky-search flex items-center gap-2 mt-0 mb-3 w-full z-40 bg-white py-2">
+                    <div class="flex-1 min-w-0">
+                        <form action="{{ request()->url() }}" method="GET" class="w-full">
                             @foreach(request()->except(['q', 'page']) as $key => $value)
                                 <input type="hidden" name="{{ $key }}" value="{{ $value }}">
                             @endforeach
-                            <div id="search-wrapper">
-                                <svg class="w-5 h-5 text-gray-400 shrink-0" fill="none" stroke="currentColor"
+                            <div id="search-wrapper" style="height: 42px !important; display: flex !important; align-items: center !important; border: 1px solid #D1D5DB !important; border-radius: 4px !important;">
+                                <svg class="w-4 h-4 text-gray-400 shrink-0 ml-3" fill="none" stroke="currentColor"
                                     viewBox="0 0 24 24" stroke-width="2">
                                     <path stroke-linecap="round" stroke-linejoin="round"
                                         d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                                 </svg>
-                                <input type="text" name="q" value="{{ request('q') }}" placeholder="Search a product"
-                                    autocomplete="off" style="padding-left: 10px !important; width: 100% !important;">
+                                <input type="text" name="q" value="{{ request('q') }}" placeholder="Search in this category..."
+                                    autocomplete="off" style="padding-left: 8px !important; width: 100% !important; font-size: 13px !important; height: 100% !important; border: none !important; outline: none !important; background: transparent !important;">
                             </div>
                         </form>
                     </div>
 
                     <button @click="mobileFiltersOpen = true"
-                        class="mobile-filters-btn lg:hidden w-full sm:w-auto h-[45px] px-6 bg-black text-white rounded-[4px] text-[13px] font-bold flex items-center justify-center gap-2 shrink-0">
+                        class="mobile-filters-btn lg:hidden h-[42px] px-4 bg-black text-white rounded font-bold flex items-center justify-center gap-1.5 shrink-0 text-xs tracking-wider uppercase transition-all hover:bg-gray-900 shadow-sm" style="border-radius: 4px !important; border: none !important;">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
                             <path stroke-linecap="round" stroke-linejoin="round"
                                 d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
                         </svg>
-                        Filters
+                        <span>Filters</span>
                     </button>
+                </div>
+
+                <!-- Mobile Filters Slide-over Drawer -->
+                <div x-show="mobileFiltersOpen" 
+                     x-transition:enter="transition ease-out duration-300"
+                     x-transition:enter-start="opacity-0"
+                     x-transition:enter-end="opacity-100"
+                     x-transition:leave="transition ease-in duration-200"
+                     x-transition:leave-start="opacity-100"
+                     x-transition:leave-end="opacity-0"
+                     class="fixed inset-0 z-[99999] lg:hidden" 
+                     style="display: none;" 
+                     role="dialog" 
+                     aria-modal="true">
+                    
+                    <!-- Backdrop with Blur -->
+                    <div @click="mobileFiltersOpen = false" class="fixed inset-0 bg-black/50 backdrop-blur-sm"></div>
+
+                    <!-- Slide-over panel -->
+                    <div x-show="mobileFiltersOpen"
+                         x-transition:enter="transition ease-out duration-300 transform"
+                         x-transition:enter-start="translate-x-full"
+                         x-transition:enter-end="translate-x-0"
+                         x-transition:leave="transition ease-in duration-200 transform"
+                         x-transition:leave-start="translate-x-0"
+                         x-transition:leave-end="translate-x-full"
+                         class="fixed inset-y-0 right-0 w-full max-w-xs bg-white shadow-2xl flex flex-col z-[100000] overflow-hidden">
+                        
+                        <!-- Header -->
+                        <div class="px-4 py-4 border-b border-gray-150 flex items-center justify-between bg-slate-50">
+                            <div class="flex items-center gap-2">
+                                <svg class="w-4 h-4 text-[#ff3f6c]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+                                </svg>
+                                <span class="text-xs font-black uppercase tracking-wider text-gray-800">Filter Options</span>
+                            </div>
+                            <button @click="mobileFiltersOpen = false" class="p-1 rounded-full hover:bg-gray-200 text-gray-500 hover:text-gray-800 transition">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                                </svg>
+                            </button>
+                        </div>
+
+                        <!-- Content (Scrollable) -->
+                        <div class="flex-1 overflow-y-auto px-4 py-4 space-y-6 custom-scrollbar pb-28">
+                            {{-- Special Offers Section --}}
+                            <div>
+                                <h3 class="text-[10px] font-black uppercase tracking-[0.15em] text-gray-400 mb-3">Special Offers</h3>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <a href="{{ route('products.index', ['featured' => 1]) }}"
+                                       class="px-2 py-2 rounded text-center text-[11px] font-black transition-all {{ request('featured') ? 'bg-[#ff3f6c] text-white border border-[#ff3f6c]' : 'bg-gray-50 text-gray-700 border border-gray-200' }}">
+                                        ⚡ Mega Deal
+                                    </a>
+                                    <a href="{{ route('products.index', ['new' => 1]) }}"
+                                       class="px-2 py-2 rounded text-center text-[11px] font-black transition-all {{ request('new') ? 'bg-[#ff3f6c] text-white border border-[#ff3f6c]' : 'bg-gray-50 text-gray-700 border border-gray-200' }}">
+                                        🔥 New Arrival
+                                    </a>
+                                    <a href="{{ route('products.index', ['featured' => 1, 'sort' => 'best_selling']) }}"
+                                       class="px-2 py-2 rounded text-center text-[11px] font-black bg-gray-50 text-gray-700 border border-gray-200">
+                                        ⭐ Top Selling
+                                    </a>
+                                    <a href="{{ route('products.index', ['free_shipping' => 1]) }}"
+                                       class="px-2 py-2 rounded text-center text-[11px] font-black transition-all {{ request('free_shipping') ? 'bg-[#ff3f6c] text-white border border-[#ff3f6c]' : 'bg-gray-50 text-gray-700 border border-gray-200' }}">
+                                        🚚 Free Delivery
+                                    </a>
+                                </div>
+                            </div>
+
+                            {{-- Price Range Filter --}}
+                            <div>
+                                <h3 class="text-[10px] font-black uppercase tracking-[0.15em] text-gray-400 mb-3">Price Range</h3>
+                                <form method="GET" action="{{ request()->url() }}" class="space-y-4">
+                                    @foreach(request()->except(['min_price', 'max_price', 'page']) as $key => $value)
+                                        <input type="hidden" name="{{ $key }}" value="{{ $value }}">
+                                    @endforeach
+                                    <div class="grid grid-cols-2 gap-2">
+                                        <div>
+                                            <span class="text-[9px] uppercase font-bold text-gray-400 mb-0.5 block">Min Price</span>
+                                            <input type="number" name="min_price" value="{{ request('min_price', $minPrice ?? 0) }}" class="w-full text-xs font-bold p-2 bg-gray-50 border border-gray-250 rounded focus:ring-1 focus:ring-black focus:outline-none">
+                                        </div>
+                                        <div>
+                                            <span class="text-[9px] uppercase font-bold text-gray-400 mb-0.5 block">Max Price</span>
+                                            <input type="number" name="max_price" value="{{ request('max_price', $maxPrice ?? 10000) }}" class="w-full text-xs font-bold p-2 bg-gray-50 border border-gray-250 rounded focus:ring-1 focus:ring-black focus:outline-none">
+                                        </div>
+                                    </div>
+                                    <button type="submit" class="w-full bg-[#ff3f6c] hover:bg-rose-700 text-white font-black py-2.5 rounded text-[11px] transition uppercase tracking-wider">
+                                        Apply Price Filter
+                                    </button>
+                                </form>
+                            </div>
+
+                            {{-- Gender Filter --}}
+                            <div>
+                                <h3 class="text-[10px] font-black uppercase tracking-[0.15em] text-gray-400 mb-3">Target Collection</h3>
+                                <div class="flex flex-col gap-1.5">
+                                    <a href="{{ route('products.index', ['gender' => 'Men']) }}" class="flex items-center justify-between p-2.5 rounded text-[11px] font-black transition {{ request('gender') === 'Men' ? 'bg-[#0066FF] text-white' : 'bg-gray-50 text-gray-700 border border-gray-200' }}">
+                                        <span>Men</span>
+                                        <span>♂</span>
+                                    </a>
+                                    <a href="{{ route('products.index', ['gender' => 'Women']) }}" class="flex items-center justify-between p-2.5 rounded text-[11px] font-black transition {{ request('gender') === 'Women' ? 'bg-[#db2777] text-white' : 'bg-gray-50 text-gray-700 border border-gray-200' }}">
+                                        <span>Women</span>
+                                        <span>♀</span>
+                                    </a>
+                                    <a href="{{ route('products.index', ['gender' => 'Kids']) }}" class="flex items-center justify-between p-2.5 rounded text-[11px] font-black transition {{ request('gender') === 'Kids' ? 'bg-[#059669] text-white' : 'bg-gray-50 text-gray-700 border border-gray-200' }}">
+                                        <span>Kids</span>
+                                        <span>👶</span>
+                                    </a>
+                                </div>
+                            </div>
+
+                            {{-- Categories Section --}}
+                            <div>
+                                <h3 class="text-[10px] font-black uppercase tracking-[0.15em] text-gray-400 mb-3">Shop Categories</h3>
+                                <ul class="divide-y divide-gray-100 border border-gray-200 rounded overflow-hidden">
+                                    @foreach($categories as $cat)
+                                        @php
+                                            $isCatActive = (request('category') === $cat->slug) || (isset($activeCategory) && $activeCategory->id === $cat->id);
+                                        @endphp
+                                        <li>
+                                            <a href="{{ route('products.index', ['category' => $cat->slug]) }}"
+                                               class="flex items-center justify-between p-3 transition text-xs {{ $isCatActive ? 'bg-amber-50 font-black text-[#FF6A00]' : 'bg-white hover:bg-gray-50 text-gray-700 font-semibold' }}">
+                                                <span>{{ $cat->name }}</span>
+                                                <span class="px-2 py-0.5 rounded-full text-[9px] bg-gray-100 text-gray-500 font-bold">{{ $cat->products_count }}</span>
+                                            </a>
+                                        </li>
+                                    @endforeach
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Sticky Footer Actions -->
+                        <div class="absolute bottom-0 inset-x-0 bg-white border-t border-gray-150 p-4 flex gap-3 z-10 shadow-lg">
+                            <a href="{{ request()->url() }}" class="flex-1 bg-gray-100 hover:bg-gray-200 text-gray-700 text-center font-black py-3 rounded text-[11px] transition uppercase tracking-wider" style="border: 1px solid rgba(0,0,0,0.15) !important;">
+                                Reset
+                            </a>
+                            <button @click="mobileFiltersOpen = false" class="flex-1 bg-black hover:bg-gray-900 text-white text-center font-black py-3 rounded text-[11px] transition uppercase tracking-wider">
+                                View Results
+                            </button>
+                        </div>
+                    </div>
                 </div>
 
                 {{-- Gender Selection Pills --}}
