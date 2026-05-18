@@ -113,7 +113,7 @@ class CustomerController extends Controller
 
         Message::create([
             'user_id' => $customer->id,
-            'sender_id' => auth()->id(),
+            'sender_id' => auth('admin')->id() ?? 1, // Fallback to 1 if testing locally without proper admin auth setup
             'message' => $request->message,
             'has_gift' => $request->has('has_gift')
         ]);

@@ -612,10 +612,10 @@
             </div>
 
             <div @click="adminMenuOpen = !adminMenuOpen" @click.away="adminMenuOpen = false" class="relative flex items-center gap-2 cursor-pointer sm:border-l sm:border-gray-700 sm:pl-4 sm:ml-2 select-none">
-                <div class="w-8 h-8 rounded-full bg-gray-300 overflow-hidden ring-2 ring-gray-700">
-                    <img src="https://ui-avatars.com/api/?name=Admin&background=random" class="w-full h-full object-cover">
+                <div class="w-8 h-8 rounded-full bg-gray-300 overflow-hidden ring-2 ring-gray-750">
+                    <img src="{{ auth()->check() ? auth()->user()->profile_image_url : 'https://ui-avatars.com/api/?name=Admin&background=FF6A00&color=fff&bold=true' }}" class="w-full h-full object-cover">
                 </div>
-                <span class="text-xs font-medium text-gray-200 hidden sm:block">Admin</span>
+                <span class="text-xs font-medium text-gray-200 hidden sm:block">{{ auth()->check() ? auth()->user()->name : 'Admin' }}</span>
                 <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-gray-400 hidden sm:block transition-transform duration-200" :class="adminMenuOpen ? 'rotate-180' : ''"></i>
 
                 <!-- Admin Dropdown Menu -->
@@ -691,7 +691,7 @@
                          x-transition:leave="transition-all ease-in-out duration-300" 
                          x-transition:leave-start="opacity-100 max-h-96" 
                          x-transition:leave-end="opacity-0 max-h-0" 
-                         class="bg-[#070720] border-l-2 border-purple-900/40 ml-4 mt-1 rounded-bl-lg pb-1 overflow-hidden">
+                         class="bg-[#070720] border-l-2 border-purple-900/40 ml-4 mt-1 pb-1 overflow-hidden">
                         <a href="{{ route('admin.categories.index') }}" class="block px-6 py-2.5 text-xs font-medium text-gray-400 hover:text-[#ffb822] hover:bg-gray-800 transition-colors {{ request()->routeIs('admin.categories.index') && !request()->has('target_page') ? 'text-[#ffb822] bg-gray-800' : '' }}">
                             <div class="flex items-center gap-2"><div class="w-1.5 h-1.5 rounded-full bg-gray-400"></div> {{ __('All Categories') }}</div>
                         </a>
@@ -728,7 +728,7 @@
                          x-transition:leave="transition-all ease-in-out duration-300" 
                          x-transition:leave-start="opacity-100 max-h-96" 
                          x-transition:leave-end="opacity-0 max-h-0" 
-                         class="bg-[#070720] border-l-2 border-purple-900/40 ml-4 mt-1 rounded-bl-lg pb-1 overflow-hidden">
+                         class="bg-[#070720] border-l-2 border-purple-900/40 ml-4 mt-1 pb-1 overflow-hidden">
                         <a href="{{ route('admin.orders.index') }}" class="block px-6 py-2.5 text-xs font-medium text-gray-400 hover:text-yellow-500 hover:bg-gray-800 transition-colors {{ request()->routeIs('admin.orders.index') && !request()->has('status') ? 'text-yellow-500 bg-gray-800' : '' }}">
                             <div class="flex items-center gap-2"><div class="w-1.5 h-1.5 rounded-full bg-gray-400"></div> {{ __('All Orders') }}</div>
                         </a>
@@ -784,7 +784,7 @@
                          x-transition:leave="transition-all ease-in-out duration-300" 
                          x-transition:leave-start="opacity-100 max-h-96" 
                          x-transition:leave-end="opacity-0 max-h-0" 
-                         class="bg-[#070720] border-l-2 border-purple-900/40 ml-4 mt-1 rounded-bl-lg pb-1 overflow-hidden">
+                         class="bg-[#070720] border-l-2 border-purple-900/40 ml-4 mt-1 pb-1 overflow-hidden">
                         <a href="{{ route('admin.ads-analytics.index') }}" class="block px-6 py-2.5 text-xs font-medium text-gray-400 hover:text-[#ffb822] hover:bg-gray-800 transition-colors {{ request()->routeIs('admin.ads-analytics.index') && request('platform') == null ? 'text-[#ffb822] bg-gray-800' : '' }}">
                             <div class="flex items-center gap-2"><i data-lucide="layout" class="w-3.5 h-3.5"></i> {{ __('Overview') }}</div>
                         </a>
@@ -876,7 +876,7 @@
             <div class="p-4 border-t border-white/5">
                 <form action="{{ session('admin_authenticated') ? route('admin.logout') : route('logout') }}" method="POST">
                     @csrf
-                    <button type="submit" class="flex items-center gap-3 px-4 py-2.5 w-full rounded-md text-sm font-semibold text-red-400 bg-red-500/10 hover:text-white hover:bg-red-500 transition-colors duration-200">
+                    <button type="submit" class="flex items-center gap-3 px-4 py-2.5 w-full text-sm font-semibold text-red-400 bg-red-500/10 hover:text-white hover:bg-red-500 transition-colors duration-200">
                         <i data-lucide="log-out" class="w-5 h-5"></i> {{ __('Logout') }}
                     </button>
                 </form>

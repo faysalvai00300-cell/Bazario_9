@@ -19,6 +19,7 @@ class User extends Authenticatable
      */
     protected $fillable = [
         'name',
+        'profile_image',
         'email',
         'phone',
         'password',
@@ -63,5 +64,22 @@ class User extends Authenticatable
     public function messages()
     {
         return $this->hasMany(Message::class, 'user_id');
+    }
+
+    public function getProfileImageUrlAttribute()
+    {
+        if (!$this->profile_image) {
+            return 'https://ui-avatars.com/api/?name=' . urlencode($this->name) . '&background=FF6A00&color=fff&bold=true&size=128';
+        }
+        
+        if (\Illuminate\Support\Str::startsWith($this->profile_image, ['http://', 'https://'])) {
+            return $this->profile_image;
+        }
+
+        if (\Illuminate\Support\Str::startsWith($this->profile_image, '/')) {
+            return asset(ltrim($this->profile_image, '/'));
+        }
+
+        return asset('storage/' . $this->profile_image);
     }
 }

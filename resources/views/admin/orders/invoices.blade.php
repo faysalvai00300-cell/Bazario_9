@@ -328,9 +328,26 @@
         @endforeach
     </div>
 
+    <!-- html2pdf.js Bundle from CDNjs -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     <script>
         window.onload = function() {
-            // Optional: window.print();
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.has('print')) {
+                window.print();
+            } else if (urlParams.has('download')) {
+                var element = document.querySelector('.invoice-wrapper');
+                var opt = {
+                    margin:       [10, 10, 10, 10],
+                    filename:     'Invoice-' + '{{ $orders->first()->order_number ?? "POS" }}' + '.pdf',
+                    image:        { type: 'jpeg', quality: 0.98 },
+                    html2canvas:  { scale: 2, useCORS: true },
+                    jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
+                };
+                html2pdf().set(opt).from(element).save().then(function() {
+                    setTimeout(() => window.close(), 1000);
+                });
+            }
         }
     </script>
 </body>

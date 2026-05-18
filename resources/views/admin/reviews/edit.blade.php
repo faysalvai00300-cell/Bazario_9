@@ -1,29 +1,37 @@
 @extends('layouts.admin')
 @section('title', 'Edit Review')
 @section('content')
-<div class="max-w-4xl mx-auto">
-    <div class="mb-6 flex items-center justify-between">
-        <div class="flex items-center gap-3">
-            <a href="{{ route('admin.reviews.index') }}" class="w-10 h-10 flex items-center justify-center rounded-xl bg-white border border-gray-100 text-gray-400 hover:text-orange-500 transition-colors shadow-sm dark:bg-gray-800 dark:border-gray-700">
-                <i data-lucide="arrow-left" class="w-5 h-5"></i>
-            </a>
-            <h2 class="text-xl font-bold text-gray-900 dark:text-white">Edit Review</h2>
-        </div>
-    </div>
 
-    <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 dark:bg-gray-800 dark:border-gray-700">
-        <form action="{{ route('admin.reviews.update', $review) }}" method="POST" class="space-y-4">
+<div style="padding-top: 120px !important; padding-bottom: 60px !important;">
+    <div class="bg-white rounded border border-gray-200 shadow-sm p-8 max-w-3xl mx-auto">
+        <!-- Beautiful Header inside the Box -->
+        <div class="flex items-center justify-between pb-6 mb-6 border-b border-gray-100">
+            <h3 class="text-sm font-black text-gray-900 uppercase tracking-wider flex items-center gap-2">
+                <i data-lucide="star" class="w-4 h-4 text-indigo-600"></i>
+                রিভিউ এডিট করুন
+            </h3>
+            <a href="{{ route('admin.reviews.index') }}" class="text-gray-500 hover:text-gray-900 text-[11px] font-bold uppercase tracking-wider flex items-center gap-1 group">
+                <i data-lucide="arrow-left" class="w-3.5 h-3.5 group-hover:-translate-x-1 transition-transform"></i> Back to Reviews
+            </a>
+        </div>
+
+        <form action="{{ route('admin.reviews.update', $review) }}" method="POST">
             @csrf
             @method('PUT')
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                <!-- Customer Name -->
                 <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">কাস্টমার নাম *</label>
-                    <input type="text" name="reviewer_name" required value="{{ old('reviewer_name', $review->reviewer_name) }}" class="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-orange-400 focus:outline-none dark:bg-gray-900 dark:border-gray-700 dark:text-white">
+                    <label class="block text-[10px] font-black text-gray-900 uppercase tracking-widest mb-1.5">কাস্টমার নাম *</label>
+                    <input type="text" name="reviewer_name" required value="{{ old('reviewer_name', $review->reviewer_name) }}" 
+                        class="w-full border border-gray-200 rounded px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 transition-all @error('reviewer_name') border-red-500 @enderror">
                     @error('reviewer_name') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
                 </div>
+
+                <!-- Rating -->
                 <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">রেটিং *</label>
-                    <select name="rating" required class="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-orange-400 focus:outline-none bg-white dark:bg-gray-900 dark:border-gray-700 dark:text-white">
+                    <label class="block text-[10px] font-black text-gray-900 uppercase tracking-widest mb-1.5">রেটিং *</label>
+                    <select name="rating" required class="w-full border border-gray-200 rounded px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 transition-all bg-white">
                         <option value="5" {{ old('rating', $review->rating) == 5 ? 'selected' : '' }}>★★★★★ (5)</option>
                         <option value="4" {{ old('rating', $review->rating) == 4 ? 'selected' : '' }}>★★★★☆ (4)</option>
                         <option value="3" {{ old('rating', $review->rating) == 3 ? 'selected' : '' }}>★★★☆☆ (3)</option>
@@ -32,23 +40,34 @@
                     </select>
                     @error('rating') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
                 </div>
-                <div class="sm:col-span-2">
-                    <label class="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">রিভিউ শিরোনাম *</label>
-                    <input type="text" name="title" required value="{{ old('title', $review->title) }}" class="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-orange-400 focus:outline-none dark:bg-gray-900 dark:border-gray-700 dark:text-white">
+
+                <!-- Review Title -->
+                <div class="md:col-span-2">
+                    <label class="block text-[10px] font-black text-gray-900 uppercase tracking-widest mb-1.5">রিভিউ শিরোনাম *</label>
+                    <input type="text" name="title" required value="{{ old('title', $review->title) }}" 
+                        class="w-full border border-gray-200 rounded px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 transition-all @error('title') border-red-500 @enderror">
                     @error('title') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
                 </div>
-                <div class="sm:col-span-2">
-                    <label class="block text-sm font-medium text-gray-700 mb-1 dark:text-gray-300">রিভিউ বিবরণ *</label>
-                    <textarea name="body" required rows="5" class="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-orange-400 focus:outline-none resize-none dark:bg-gray-900 dark:border-gray-700 dark:text-white">{{ old('body', $review->body) }}</textarea>
+
+                <!-- Review Body -->
+                <div class="md:col-span-2">
+                    <label class="block text-[10px] font-black text-gray-900 uppercase tracking-widest mb-1.5">রিভিউ বিবরণ *</label>
+                    <textarea name="body" required rows="5" 
+                        class="w-full border border-gray-200 rounded px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 transition-all resize-none @error('body') border-red-500 @enderror">{{ old('body', $review->body) }}</textarea>
                     @error('body') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
                 </div>
             </div>
-            <div class="flex justify-end pt-4">
-                <button type="submit" class="btn-primary px-8 py-3 rounded-xl font-bold shadow-lg shadow-orange-200 transition-all hover:scale-105 active:scale-95">
+
+            <!-- Footer Buttons -->
+            <div class="flex justify-end gap-3 mt-8">
+                <a href="{{ route('admin.reviews.index') }}" class="px-6 py-2 rounded border border-gray-200 text-gray-700 text-[12px] font-bold hover:bg-gray-50 transition shadow-sm">Cancel</a>
+                <button type="submit" class="px-8 py-2 rounded text-white text-[12px] font-bold transition-all hover:scale-[1.02] active:scale-95 shadow-sm border-none cursor-pointer" 
+                    style="background-color: #FF6A00 !important;">
                     Update Review
                 </button>
             </div>
         </form>
     </div>
 </div>
+
 @endsection

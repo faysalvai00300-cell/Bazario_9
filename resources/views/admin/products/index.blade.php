@@ -16,23 +16,23 @@
                     
                     <form action="{{ route('admin.products.index') }}" method="GET" class="flex items-center gap-5 flex-1 min-w-max">
                         <!-- Search -->
-                        <div class="relative group w-[150px] shrink-0 bg-white rounded focus-within:ring-2 focus-within:ring-blue-500/20 transition-all" style="border: 1px solid rgba(0,0,0,0.25) !important;">
+                        <div class="relative group w-[150px] shrink-0 bg-[#f1f5f9] rounded focus-within:ring-2 focus-within:ring-blue-500/20 transition-all" style="border: 1px solid rgba(0,0,0,0.15) !important;">
                             <div class="absolute inset-y-0 right-0 pr-2 flex items-center pointer-events-none">
                                 <i data-lucide="search" class="w-3.5 h-3.5 text-gray-400"></i>
                             </div>
-                            <input type="text" name="search" value="{{ request('search') }}" placeholder="Search..." style="border: 0px !important; background: transparent; outline: none !important; box-shadow: none !important;"
+                            <input type="text" name="search" value="{{ request('search') }}" placeholder="Search..." style="border: 0px !important; background-color: #f1f5f9 !important; outline: none !important; box-shadow: none !important;"
                                 class="w-full h-[34px] rounded pl-3 pr-8 text-[13px] text-gray-700 focus:outline-none focus:ring-0">
                         </div>
 
                         <!-- Category Page -->
-                        <div class="relative w-[130px] shrink-0 bg-white rounded focus-within:ring-2 focus-within:ring-blue-500/20 transition-all" style="border: 1px solid rgba(0,0,0,0.25) !important;">
-                            <select name="target_page" onchange="this.form.submit()" style="border: 0px !important; background: transparent; -webkit-appearance: none; -moz-appearance: none; appearance: none; outline: none !important; box-shadow: none !important;" class="w-full h-[34px] pl-2.5 pr-7 text-[12px] text-gray-700 font-medium focus:outline-none focus:ring-0 cursor-pointer">
-                                <option value="">Category Pages</option>
-                                <option value="1" {{ request('target_page') == '1' ? 'selected' : '' }}>Page 1</option>
-                                <option value="2" {{ request('target_page') == '2' ? 'selected' : '' }}>Page 2</option>
-                                <option value="3" {{ request('target_page') == '3' ? 'selected' : '' }}>Page 3</option>
-                                <option value="4" {{ request('target_page') == '4' ? 'selected' : '' }}>Page 4</option>
-                                <option value="5" {{ request('target_page') == '5' ? 'selected' : '' }}>Page 5</option>
+                        <div class="relative w-[130px] shrink-0 bg-[#f1f5f9] rounded focus-within:ring-2 focus-within:ring-blue-500/20 transition-all" style="border: 1px solid rgba(0,0,0,0.15) !important;">
+                            <select name="target_page" onchange="this.form.submit()" style="border: 0px !important; background-color: #f1f5f9 !important; -webkit-appearance: none; -moz-appearance: none; appearance: none; outline: none !important; box-shadow: none !important;" class="w-full h-[34px] pl-2.5 pr-7 text-[12px] text-gray-700 font-medium focus:outline-none focus:ring-0 cursor-pointer">
+                                <option value="" style="background-color: #ffffff; color: #374151;">Category Pages</option>
+                                <option value="1" {{ request('target_page') == '1' ? 'selected' : '' }} style="background-color: #ffffff; color: #374151;">Page 1</option>
+                                <option value="2" {{ request('target_page') == '2' ? 'selected' : '' }} style="background-color: #ffffff; color: #374151;">Page 2</option>
+                                <option value="3" {{ request('target_page') == '3' ? 'selected' : '' }} style="background-color: #ffffff; color: #374151;">Page 3</option>
+                                <option value="4" {{ request('target_page') == '4' ? 'selected' : '' }} style="background-color: #ffffff; color: #374151;">Page 4</option>
+                                <option value="5" {{ request('target_page') == '5' ? 'selected' : '' }} style="background-color: #ffffff; color: #374151;">Page 5</option>
                             </select>
                             <div class="absolute inset-y-0 right-0 flex items-center px-2 pointer-events-none">
                                 <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-gray-400"></i>
@@ -40,11 +40,11 @@
                         </div>
 
                         <!-- Category -->
-                        <div class="relative w-[125px] shrink-0 bg-white rounded focus-within:ring-2 focus-within:ring-blue-500/20 transition-all" style="border: 1px solid rgba(0,0,0,0.25) !important;">
-                            <select name="category_id" onchange="this.form.submit()" style="border: 0px !important; background: transparent; -webkit-appearance: none; -moz-appearance: none; appearance: none; outline: none !important; box-shadow: none !important;" class="w-full h-[34px] pl-2.5 pr-7 text-[12px] text-gray-700 font-medium focus:outline-none focus:ring-0 cursor-pointer">
-                                <option value="">Categories</option>
+                        <div class="relative w-[125px] shrink-0 bg-[#f1f5f9] rounded focus-within:ring-2 focus-within:ring-blue-500/20 transition-all" style="border: 1px solid rgba(0,0,0,0.15) !important;">
+                            <select name="category_id" onchange="this.form.submit()" style="border: 0px !important; background-color: #f1f5f9 !important; -webkit-appearance: none; -moz-appearance: none; appearance: none; outline: none !important; box-shadow: none !important;" class="w-full h-[34px] pl-2.5 pr-7 text-[12px] text-gray-700 font-medium focus:outline-none focus:ring-0 cursor-pointer">
+                                <option value="" style="background-color: #ffffff; color: #374151;">Categories</option>
                                 @foreach($categories as $category)
-                                    <option value="{{ $category->id }}" {{ request('category_id') == $category->id ? 'selected' : '' }}>{{ $category->name }}</option>
+                                    <option value="{{ $category->id }}" {{ request('category_id') == $category->id ? 'selected' : '' }} style="background-color: #ffffff; color: #374151;">{{ $category->name }}</option>
                                 @endforeach
                             </select>
                             <div class="absolute inset-y-0 right-0 flex items-center px-2 pointer-events-none">
@@ -53,11 +53,11 @@
                         </div>
 
                         <!-- Status -->
-                        <div class="relative w-[100px] shrink-0 bg-white rounded focus-within:ring-2 focus-within:ring-blue-500/20 transition-all" style="border: 1px solid rgba(0,0,0,0.25) !important;">
-                            <select name="status" onchange="this.form.submit()" style="border: 0px !important; background: transparent; -webkit-appearance: none; -moz-appearance: none; appearance: none; outline: none !important; box-shadow: none !important;" class="w-full h-[34px] pl-2.5 pr-7 text-[12px] text-gray-700 font-medium focus:outline-none focus:ring-0 cursor-pointer">
-                                <option value="">Status</option>
-                                <option value="active" {{ request('status') == 'active' ? 'selected' : '' }}>Active</option>
-                                <option value="inactive" {{ request('status') == 'inactive' ? 'selected' : '' }}>Inactive</option>
+                        <div class="relative w-[100px] shrink-0 bg-[#f1f5f9] rounded focus-within:ring-2 focus-within:ring-blue-500/20 transition-all" style="border: 1px solid rgba(0,0,0,0.15) !important;">
+                            <select name="status" onchange="this.form.submit()" style="border: 0px !important; background-color: #f1f5f9 !important; -webkit-appearance: none; -moz-appearance: none; appearance: none; outline: none !important; box-shadow: none !important;" class="w-full h-[34px] pl-2.5 pr-7 text-[12px] text-gray-700 font-medium focus:outline-none focus:ring-0 cursor-pointer">
+                                <option value="" style="background-color: #ffffff; color: #374151;">Status</option>
+                                <option value="active" {{ request('status') == 'active' ? 'selected' : '' }} style="background-color: #ffffff; color: #374151;">Active</option>
+                                <option value="inactive" {{ request('status') == 'inactive' ? 'selected' : '' }} style="background-color: #ffffff; color: #374151;">Inactive</option>
                             </select>
                             <div class="absolute inset-y-0 right-0 flex items-center px-2 pointer-events-none">
                                 <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-gray-400"></i>
@@ -65,12 +65,12 @@
                         </div>
 
                         <!-- Stock Status -->
-                        <div class="relative w-[100px] shrink-0 bg-white rounded focus-within:ring-2 focus-within:ring-blue-500/20 transition-all" style="border: 1px solid rgba(0,0,0,0.25) !important;">
-                            <select name="stock_status" onchange="this.form.submit()" style="border: 0px !important; background: transparent; -webkit-appearance: none; -moz-appearance: none; appearance: none; outline: none !important; box-shadow: none !important;" class="w-full h-[34px] pl-2.5 pr-7 text-[12px] text-gray-700 font-medium focus:outline-none focus:ring-0 cursor-pointer">
-                                <option value="">Stock</option>
-                                <option value="instock" {{ request('stock_status') == 'instock' ? 'selected' : '' }}>In Stock</option>
-                                <option value="lowstock" {{ request('stock_status') == 'lowstock' ? 'selected' : '' }}>Low Stock</option>
-                                <option value="outofstock" {{ request('stock_status') == 'outofstock' ? 'selected' : '' }}>Out</option>
+                        <div class="relative w-[100px] shrink-0 bg-[#f1f5f9] rounded focus-within:ring-2 focus-within:ring-blue-500/20 transition-all" style="border: 1px solid rgba(0,0,0,0.15) !important;">
+                            <select name="stock_status" onchange="this.form.submit()" style="border: 0px !important; background-color: #f1f5f9 !important; -webkit-appearance: none; -moz-appearance: none; appearance: none; outline: none !important; box-shadow: none !important;" class="w-full h-[34px] pl-2.5 pr-7 text-[12px] text-gray-700 font-medium focus:outline-none focus:ring-0 cursor-pointer">
+                                <option value="" style="background-color: #ffffff; color: #374151;">Stock</option>
+                                <option value="instock" {{ request('stock_status') == 'instock' ? 'selected' : '' }} style="background-color: #ffffff; color: #374151;">In Stock</option>
+                                <option value="lowstock" {{ request('stock_status') == 'lowstock' ? 'selected' : '' }} style="background-color: #ffffff; color: #374151;">Low Stock</option>
+                                <option value="outofstock" {{ request('stock_status') == 'outofstock' ? 'selected' : '' }} style="background-color: #ffffff; color: #374151;">Out</option>
                             </select>
                             <div class="absolute inset-y-0 right-0 flex items-center px-2 pointer-events-none">
                                 <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-gray-400"></i>
@@ -78,12 +78,12 @@
                         </div>
 
                         <!-- Type Flags -->
-                        <div class="relative w-[100px] shrink-0 bg-white rounded focus-within:ring-2 focus-within:ring-blue-500/20 transition-all" style="border: 1px solid rgba(0,0,0,0.25) !important;">
-                            <select name="type" onchange="this.form.submit()" style="border: 0px !important; background: transparent; -webkit-appearance: none; -moz-appearance: none; appearance: none; outline: none !important; box-shadow: none !important;" class="w-full h-[34px] pl-2.5 pr-7 text-[12px] text-gray-700 font-medium focus:outline-none focus:ring-0 cursor-pointer">
-                                <option value="">Types</option>
-                                <option value="new" {{ request('type') == 'new' ? 'selected' : '' }}>New</option>
-                                <option value="featured" {{ request('type') == 'featured' ? 'selected' : '' }}>Featured</option>
-                                <option value="top_sell" {{ request('type') == 'top_sell' ? 'selected' : '' }}>Top Sell</option>
+                        <div class="relative w-[100px] shrink-0 bg-[#f1f5f9] rounded focus-within:ring-2 focus-within:ring-blue-500/20 transition-all" style="border: 1px solid rgba(0,0,0,0.15) !important;">
+                            <select name="type" onchange="this.form.submit()" style="border: 0px !important; background-color: #f1f5f9 !important; -webkit-appearance: none; -moz-appearance: none; appearance: none; outline: none !important; box-shadow: none !important;" class="w-full h-[34px] pl-2.5 pr-7 text-[12px] text-gray-700 font-medium focus:outline-none focus:ring-0 cursor-pointer">
+                                <option value="" style="background-color: #ffffff; color: #374151;">Types</option>
+                                <option value="new" {{ request('type') == 'new' ? 'selected' : '' }} style="background-color: #ffffff; color: #374151;">New</option>
+                                <option value="featured" {{ request('type') == 'featured' ? 'selected' : '' }} style="background-color: #ffffff; color: #374151;">Featured</option>
+                                <option value="top_sell" {{ request('type') == 'top_sell' ? 'selected' : '' }} style="background-color: #ffffff; color: #374151;">Top Sell</option>
                             </select>
                             <div class="absolute inset-y-0 right-0 flex items-center px-2 pointer-events-none">
                                 <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-gray-400"></i>
@@ -91,11 +91,11 @@
                         </div>
 
                         <!-- Sorting -->
-                        <div class="relative w-[105px] shrink-0 bg-white rounded focus-within:ring-2 focus-within:ring-blue-500/20 transition-all" style="border: 1px solid rgba(0,0,0,0.25) !important;">
-                            <select name="sort" onchange="this.form.submit()" style="border: 0px !important; background: transparent; -webkit-appearance: none; -moz-appearance: none; appearance: none; outline: none !important; box-shadow: none !important;" class="w-full h-[34px] pl-2.5 pr-7 text-[12px] text-gray-700 font-medium focus:outline-none focus:ring-0 cursor-pointer">
-                                <option value="latest" {{ request('sort') == 'latest' ? 'selected' : '' }}>Latest</option>
-                                <option value="price_low" {{ request('sort') == 'price_low' ? 'selected' : '' }}>Lowest</option>
-                                <option value="price_high" {{ request('sort') == 'price_high' ? 'selected' : '' }}>Highest</option>
+                        <div class="relative w-[105px] shrink-0 bg-[#f1f5f9] rounded focus-within:ring-2 focus-within:ring-blue-500/20 transition-all" style="border: 1px solid rgba(0,0,0,0.15) !important;">
+                            <select name="sort" onchange="this.form.submit()" style="border: 0px !important; background-color: #f1f5f9 !important; -webkit-appearance: none; -moz-appearance: none; appearance: none; outline: none !important; box-shadow: none !important;" class="w-full h-[34px] pl-2.5 pr-7 text-[12px] text-gray-700 font-medium focus:outline-none focus:ring-0 cursor-pointer">
+                                <option value="latest" {{ request('sort') == 'latest' ? 'selected' : '' }} style="background-color: #ffffff; color: #374151;">Latest</option>
+                                <option value="price_low" {{ request('sort') == 'price_low' ? 'selected' : '' }} style="background-color: #ffffff; color: #374151;">Lowest</option>
+                                <option value="price_high" {{ request('sort') == 'price_high' ? 'selected' : '' }} style="background-color: #ffffff; color: #374151;">Highest</option>
                             </select>
                             <div class="absolute inset-y-0 right-0 flex items-center px-2 pointer-events-none">
                                 <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-gray-400"></i>

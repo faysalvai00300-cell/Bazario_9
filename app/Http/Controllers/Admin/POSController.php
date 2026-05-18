@@ -45,6 +45,24 @@ class POSController extends Controller
         return response()->json($products);
     }
 
+    public function searchCustomers(Request $request)
+    {
+        $phone = $request->query('phone');
+        if (empty($phone)) {
+            return response()->json([]);
+        }
+
+        $customers = Order::select('name', 'phone', 'address')
+            ->where('phone', 'like', '%' . $phone . '%')
+            ->orderBy('id', 'desc')
+            ->get()
+            ->unique('phone')
+            ->take(10)
+            ->values();
+
+        return response()->json($customers);
+    }
+
     public function store(Request $request)
     {
         $request->validate([
@@ -115,7 +133,8 @@ class POSController extends Controller
                 return response()->json([
                     'success' => true,
                     'message' => 'POS Order Created Successfully!',
-                    'order_id' => $order->order_id
+                    'order_id' => $order->order_number,
+                    'id' => $order->id
                 ]);
             });
         } catch (\Exception $e) {

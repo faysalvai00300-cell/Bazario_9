@@ -238,6 +238,7 @@ Route::prefix('admin')->name('admin.')->group(function() {
         // POS System
         Route::get('/pos', [\App\Http\Controllers\Admin\POSController::class, 'index'])->name('pos.index');
         Route::get('/pos/products', [\App\Http\Controllers\Admin\POSController::class, 'searchProducts'])->name('pos.products');
+        Route::get('/pos/customers', [\App\Http\Controllers\Admin\POSController::class, 'searchCustomers'])->name('pos.customers');
         Route::post('/pos/order', [\App\Http\Controllers\Admin\POSController::class, 'store'])->name('pos.store');
         // IP Blocking
         Route::resource('/ip-blocks', \App\Http\Controllers\Admin\IpBlockController::class)->only(['index', 'store', 'destroy']);

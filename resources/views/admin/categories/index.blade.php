@@ -20,22 +20,22 @@
                         @endif
 
                         <!-- Search -->
-                        <div class="relative group w-[180px] shrink-0 bg-white rounded focus-within:ring-2 focus-within:ring-blue-500/20 transition-all" style="border: 1px solid rgba(0,0,0,0.25) !important;">
+                        <div class="relative group w-[180px] shrink-0 bg-[#f1f5f9] rounded focus-within:ring-2 focus-within:ring-blue-500/20 transition-all" style="border: 1px solid rgba(0,0,0,0.15) !important;">
                             <div class="absolute inset-y-0 right-0 pr-2 flex items-center pointer-events-none">
                                 <i data-lucide="search" class="w-3.5 h-3.5 text-gray-400"></i>
                             </div>
-                            <input type="text" name="search" value="{{ request('search') }}" placeholder="Search..." style="border: 0px !important; background: transparent; outline: none !important; box-shadow: none !important;"
+                            <input type="text" name="search" value="{{ request('search') }}" placeholder="Search..." style="border: 0px !important; background-color: #f1f5f9 !important; outline: none !important; box-shadow: none !important;"
                                 class="w-full h-[34px] rounded pl-3 pr-8 text-[13px] text-gray-700 focus:outline-none focus:ring-0">
                         </div>
 
                         <!-- Target Gender Selector -->
-                        <div class="relative w-[130px] shrink-0 bg-white rounded focus-within:ring-2 focus-within:ring-blue-500/20 transition-all" style="border: 1px solid rgba(0,0,0,0.25) !important;">
-                            <select name="gender" onchange="this.form.submit()" style="border: 0px !important; background: transparent; -webkit-appearance: none; -moz-appearance: none; appearance: none; outline: none !important; box-shadow: none !important;" class="w-full h-[34px] pl-2.5 pr-7 text-[12px] text-gray-700 font-medium focus:outline-none focus:ring-0 cursor-pointer">
-                                <option value="">All Genders</option>
-                                <option value="Men" {{ request('gender') == 'Men' ? 'selected' : '' }}>Men</option>
-                                <option value="Women" {{ request('gender') == 'Women' ? 'selected' : '' }}>Women</option>
-                                <option value="Kids" {{ request('gender') == 'Kids' ? 'selected' : '' }}>Kids</option>
-                                <option value="Sports" {{ request('gender') == 'Sports' ? 'selected' : '' }}>Sports</option>
+                        <div class="relative w-[130px] shrink-0 bg-[#f1f5f9] rounded focus-within:ring-2 focus-within:ring-blue-500/20 transition-all" style="border: 1px solid rgba(0,0,0,0.15) !important;">
+                            <select name="gender" onchange="this.form.submit()" style="border: 0px !important; background-color: #f1f5f9 !important; -webkit-appearance: none; -moz-appearance: none; appearance: none; outline: none !important; box-shadow: none !important;" class="w-full h-[34px] pl-2.5 pr-7 text-[12px] text-gray-700 font-medium focus:outline-none focus:ring-0 cursor-pointer">
+                                <option value="" style="background-color: #ffffff; color: #374151;">All Genders</option>
+                                <option value="Men" {{ request('gender') == 'Men' ? 'selected' : '' }} style="background-color: #ffffff; color: #374151;">Men</option>
+                                <option value="Women" {{ request('gender') == 'Women' ? 'selected' : '' }} style="background-color: #ffffff; color: #374151;">Women</option>
+                                <option value="Kids" {{ request('gender') == 'Kids' ? 'selected' : '' }} style="background-color: #ffffff; color: #374151;">Kids</option>
+                                <option value="Sports" {{ request('gender') == 'Sports' ? 'selected' : '' }} style="background-color: #ffffff; color: #374151;">Sports</option>
                             </select>
                             <div class="absolute inset-y-0 right-0 flex items-center px-2 pointer-events-none">
                                 <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-gray-400"></i>
@@ -43,11 +43,11 @@
                         </div>
 
                         <!-- Status Selector -->
-                        <div class="relative w-[120px] shrink-0 bg-white rounded focus-within:ring-2 focus-within:ring-blue-500/20 transition-all" style="border: 1px solid rgba(0,0,0,0.25) !important;">
-                            <select name="status" onchange="this.form.submit()" style="border: 0px !important; background: transparent; -webkit-appearance: none; -moz-appearance: none; appearance: none; outline: none !important; box-shadow: none !important;" class="w-full h-[34px] pl-2.5 pr-7 text-[12px] text-gray-700 font-medium focus:outline-none focus:ring-0 cursor-pointer">
-                                <option value="">All Status</option>
-                                <option value="active" {{ request('status') == 'active' ? 'selected' : '' }}>Active</option>
-                                <option value="inactive" {{ request('status') == 'inactive' ? 'selected' : '' }}>Inactive</option>
+                        <div class="relative w-[120px] shrink-0 bg-[#f1f5f9] rounded focus-within:ring-2 focus-within:ring-blue-500/20 transition-all" style="border: 1px solid rgba(0,0,0,0.15) !important;">
+                            <select name="status" onchange="this.form.submit()" style="border: 0px !important; background-color: #f1f5f9 !important; -webkit-appearance: none; -moz-appearance: none; appearance: none; outline: none !important; box-shadow: none !important;" class="w-full h-[34px] pl-2.5 pr-7 text-[12px] text-gray-700 font-medium focus:outline-none focus:ring-0 cursor-pointer">
+                                <option value="" style="background-color: #ffffff; color: #374151;">All Status</option>
+                                <option value="active" {{ request('status') == 'active' ? 'selected' : '' }} style="background-color: #ffffff; color: #374151;">Active</option>
+                                <option value="inactive" {{ request('status') == 'inactive' ? 'selected' : '' }} style="background-color: #ffffff; color: #374151;">Inactive</option>
                             </select>
                             <div class="absolute inset-y-0 right-0 flex items-center px-2 pointer-events-none">
                                 <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-gray-400"></i>
