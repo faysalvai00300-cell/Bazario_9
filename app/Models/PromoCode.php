@@ -32,6 +32,7 @@ class PromoCode extends Model
     public function calculateDiscount($subtotal)
     {
         if ($subtotal < $this->min_order) return 0;
+        if ($this->type === 'free_shipping') return 0;
         if ($this->type === 'percentage') {
             $discount = ($subtotal * $this->value) / 100;
             if ($this->max_discount) $discount = min($discount, $this->max_discount);

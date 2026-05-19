@@ -613,9 +613,9 @@
 
             <div @click="adminMenuOpen = !adminMenuOpen" @click.away="adminMenuOpen = false" class="relative flex items-center gap-2 cursor-pointer sm:border-l sm:border-gray-700 sm:pl-4 sm:ml-2 select-none">
                 <div class="w-8 h-8 rounded-full bg-gray-300 overflow-hidden ring-2 ring-gray-750">
-                    <img src="{{ auth()->check() ? auth()->user()->profile_image_url : 'https://ui-avatars.com/api/?name=Admin&background=FF6A00&color=fff&bold=true' }}" class="w-full h-full object-cover">
+                    <img src="{{ auth('admin')->check() ? auth('admin')->user()->profile_image_url : (auth()->check() ? auth()->user()->profile_image_url : 'https://ui-avatars.com/api/?name=Admin&background=FF6A00&color=fff&bold=true') }}" class="w-full h-full object-cover">
                 </div>
-                <span class="text-xs font-medium text-gray-200 hidden sm:block">{{ auth()->check() ? auth()->user()->name : 'Admin' }}</span>
+                <span class="text-xs font-medium text-gray-200 hidden sm:block">{{ auth('admin')->check() ? auth('admin')->user()->name : (auth()->check() ? auth()->user()->name : 'Admin') }}</span>
                 <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-gray-400 hidden sm:block transition-transform duration-200" :class="adminMenuOpen ? 'rotate-180' : ''"></i>
 
                 <!-- Admin Dropdown Menu -->
@@ -668,14 +668,19 @@
                     <i data-lucide="refresh-cw" class="sidebar-icon"></i> {{ __('Refresh Page') }}
                 </button>
 
+                @if(optional(auth('admin')->user())->hasPermission('pos'))
                 <a href="{{ route('admin.pos.index') }}" class="sidebar-link {{ request()->routeIs('admin.pos.*') ? 'active' : '' }}">
                     <i data-lucide="monitor-dot" class="sidebar-icon"></i> {{ __('POS System') }}
                 </a>
+                @endif
                 
+                @if(optional(auth('admin')->user())->hasPermission('products'))
                 <a href="{{ route('admin.products.index') }}" class="sidebar-link {{ request()->routeIs('admin.products.*') ? 'active' : '' }}">
                     <i data-lucide="box" class="sidebar-icon"></i> {{ __('Products') }}
                 </a>
+                @endif
                 
+                @if(optional(auth('admin')->user())->hasPermission('categories'))
                 <div x-data="{ isCategoriesOpen: {{ request()->routeIs('admin.categories.*') ? 'true' : 'false' }} }">
                     <button @click="isCategoriesOpen = !isCategoriesOpen" class="w-full flex items-center justify-between sidebar-link {{ request()->routeIs('admin.categories.*') ? 'active' : '' }} border-none cursor-pointer focus:outline-none">
                         <div class="flex items-center gap-[0.75rem]">
@@ -712,7 +717,9 @@
                         </a>
                     </div>
                 </div>
+                @endif
                 
+                @if(optional(auth('admin')->user())->hasPermission('orders'))
                 <div x-data="{ isOrdersOpen: {{ request()->routeIs('admin.orders.*') ? 'true' : 'false' }} }">
                     <button @click="isOrdersOpen = !isOrdersOpen" class="w-full flex items-center justify-between sidebar-link {{ request()->routeIs('admin.orders.*') ? 'active' : '' }} border-none cursor-pointer focus:outline-none">
                         <div class="flex items-center gap-[0.75rem]">
@@ -760,11 +767,21 @@
                         </a>
                     </div>
                 </div>
+                @endif
+
+                @if(optional(auth('admin')->user())->hasPermission('orders'))
+                <a href="{{ route('admin.manual-fraud-check.index') }}" class="sidebar-link {{ request()->routeIs('admin.manual-fraud-check.*') ? 'active' : '' }}">
+                    <i data-lucide="shield-alert" class="sidebar-icon" style="color: #ea580c !important;"></i> {{ __('Manual Fraud Check') }}
+                </a>
+                @endif
                 
+                @if(optional(auth('admin')->user())->hasPermission('customers'))
                 <a href="{{ route('admin.customers.index') }}" class="sidebar-link {{ request()->routeIs('admin.customers.*') ? 'active' : '' }}">
                     <i data-lucide="users" class="sidebar-icon"></i> {{ __('Customers') }}
                 </a>
+                @endif
 
+                @if(optional(auth('admin')->user())->hasPermission('sales'))
                 <a href="{{ route('admin.sales.index') }}" class="sidebar-link {{ request()->routeIs('admin.sales.*') ? 'active' : '' }}">
                     <i data-lucide="pie-chart" class="sidebar-icon"></i> {{ __('Sales Report') }}
                 </a>
@@ -789,7 +806,12 @@
                             <div class="flex items-center gap-2"><i data-lucide="layout" class="w-3.5 h-3.5"></i> {{ __('Overview') }}</div>
                         </a>
                         <a href="{{ route('admin.ads-analytics.index', ['platform' => 'facebook']) }}" class="block px-6 py-2.5 text-xs font-medium text-gray-400 hover:text-blue-400 hover:bg-gray-800 transition-colors {{ request('platform') === 'facebook' ? 'text-blue-400 bg-gray-800' : '' }}">
-                            <div class="flex items-center gap-2"><i data-lucide="facebook" class="w-3.5 h-3.5"></i> {{ __('Facebook Ads') }}</div>
+                            <div class="flex items-center gap-2">
+                                <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                                </svg>
+                                {{ __('Facebook Ads') }}
+                            </div>
                         </a>
                         <a href="{{ route('admin.ads-analytics.index', ['platform' => 'google']) }}" class="block px-6 py-2.5 text-xs font-medium text-gray-400 hover:text-yellow-500 hover:bg-gray-800 transition-colors {{ request('platform') === 'google' ? 'text-yellow-500 bg-gray-800' : '' }}">
                             <div class="flex items-center gap-2"><i data-lucide="globe" class="w-3.5 h-3.5"></i> {{ __('Google Ads') }}</div>
@@ -799,53 +821,92 @@
                         </a>
                     </div>
                 </div>
+                @endif
 
-                <a href="{{ route('admin.banners.index') }}" class="sidebar-link {{ request()->routeIs('admin.banners.*') ? 'active' : '' }}">
-                    <i data-lucide="image" class="sidebar-icon"></i> {{ __('Hero Banners') }}
-                </a>
+                @if(optional(auth('admin')->user())->hasPermission('banners'))
+                <div x-data="{ isBannersOpen: {{ (request()->routeIs('admin.banners.*') || request()->routeIs('admin.middle-banners.*')) ? 'true' : 'false' }} }">
+                    <button @click="isBannersOpen = !isBannersOpen" class="w-full flex items-center justify-between sidebar-link {{ (request()->routeIs('admin.banners.*') || request()->routeIs('admin.middle-banners.*')) ? 'active' : '' }} border-none cursor-pointer focus:outline-none bg-transparent">
+                        <div class="flex items-center gap-[0.75rem]">
+                            <i data-lucide="image" class="sidebar-icon"></i> <span class="font-medium text-[0.85rem]">{{ __('Banners') }}</span>
+                        </div>
+                        <i data-lucide="chevron-down" class="w-4 h-4 transition-transform duration-300" :class="isBannersOpen ? 'rotate-180' : ''"></i>
+                    </button>
+                    
+                    <div x-show="isBannersOpen" {!! (request()->routeIs('admin.banners.*') || request()->routeIs('admin.middle-banners.*')) ? '' : 'style="display: none;"' !!} 
+                         x-transition:enter="transition-all ease-in-out duration-300" 
+                         x-transition:enter-start="opacity-0 max-h-0" 
+                         x-transition:enter-end="opacity-100 max-h-96" 
+                         x-transition:leave="transition-all ease-in-out duration-300" 
+                         x-transition:leave-start="opacity-100 max-h-96" 
+                         x-transition:leave-end="opacity-0 max-h-0" 
+                         class="bg-[#070720] border-l-2 border-purple-900/40 ml-4 mt-1 pb-1 overflow-hidden" style="border-radius: 4px !important;">
+                        <a href="{{ route('admin.banners.index') }}" class="block px-6 py-2.5 text-xs font-medium text-gray-400 hover:text-[#ffb822] hover:bg-gray-800 transition-colors {{ request()->routeIs('admin.banners.*') ? 'text-[#ffb822] bg-gray-800' : '' }}">
+                            <div class="flex items-center gap-2"><i data-lucide="image" class="w-3.5 h-3.5"></i> {{ __('Hero Banners') }}</div>
+                        </a>
+                        <a href="{{ route('admin.middle-banners.index') }}" class="block px-6 py-2.5 text-xs font-medium text-gray-400 hover:text-[#ffb822] hover:bg-gray-800 transition-colors {{ request()->routeIs('admin.middle-banners.*') ? 'text-[#ffb822] bg-gray-800' : '' }}">
+                            <div class="flex items-center gap-2"><i data-lucide="gallery-horizontal" class="w-3.5 h-3.5"></i> {{ __('Middle Banners') }}</div>
+                        </a>
+                    </div>
+                </div>
+                @endif
                 
-                <a href="{{ route('admin.middle-banners.index') }}" class="sidebar-link {{ request()->routeIs('admin.middle-banners.*') ? 'active' : '' }}">
-                    <i data-lucide="gallery-horizontal" class="sidebar-icon"></i> {{ __('Middle Banners') }}
-                </a>
-                
+                @if(optional(auth('admin')->user())->hasPermission('promo'))
                 <a href="{{ route('admin.promo-codes.index') }}" class="sidebar-link {{ request()->routeIs('admin.promo-codes.*') ? 'active' : '' }}">
                     <i data-lucide="ticket" class="sidebar-icon"></i> {{ __('Promo Codes') }}
                 </a>
+                @endif
                 
+                @if(optional(auth('admin')->user())->hasPermission('reviews'))
                 <a href="{{ route('admin.reviews.index') }}" class="sidebar-link {{ request()->routeIs('admin.reviews.*') ? 'active' : '' }}">
                     <i data-lucide="star" class="sidebar-icon"></i> {{ __('Reviews') }}
                 </a>
+                @endif
 
+                @if(optional(auth('admin')->user())->hasPermission('analytics'))
                 <a href="{{ route('admin.advanced.index') }}" class="sidebar-link {{ request()->routeIs('admin.advanced.*') ? 'active' : '' }}">
                     <i data-lucide="pie-chart" class="sidebar-icon"></i> {{ __('Advance') }}
                 </a>
+                @endif
                 
-                <a href="{{ route('admin.profile.index') }}" class="sidebar-link {{ request()->routeIs('admin.profile.*') ? 'active' : '' }}">
-                    <i data-lucide="user-cog" class="sidebar-icon"></i> {{ __('Profile Setting') }}
+                @if(optional(auth('admin')->user())->is_super_admin)
+                <a href="{{ route('admin.sub-admins.index') }}" class="sidebar-link {{ request()->routeIs('admin.sub-admins.*') ? 'active' : '' }}">
+                    <i data-lucide="shield-check" class="sidebar-icon"></i> {{ __('Manage Admins') }}
                 </a>
-                <a href="{{ route('admin.settings.index') }}" class="sidebar-link {{ request()->routeIs('admin.settings.*') ? 'active' : '' }}">
+                @endif
+                
+                @if(optional(auth('admin')->user())->hasPermission('settings'))
+                <a href="{{ route('admin.settings.index') }}" class="sidebar-link {{ (request()->routeIs('admin.settings.index') && request('tab') !== 'slider') || (request()->routeIs('admin.settings.*') && !request()->routeIs('admin.settings.index') && !request()->routeIs('admin.settings.slider.*')) ? 'active' : '' }}">
                     <i data-lucide="settings" class="sidebar-icon"></i> {{ __('Settings') }}
                 </a>
-                <a href="{{ route('admin.delivery-charges.index') }}" class="sidebar-link {{ request()->routeIs('admin.delivery-charges.*') ? 'active' : '' }}">
-                    <i data-lucide="truck" class="sidebar-icon"></i> {{ __('Delivery Charge') }}
-                </a>
-                <a href="{{ route('admin.delivery-areas.index') }}" class="sidebar-link {{ request()->routeIs('admin.delivery-areas.*') ? 'active' : '' }}">
-                    <i data-lucide="map-pin" class="sidebar-icon"></i> {{ __('Delivery Areas') }}
-                </a>
-                <a href="{{ route('admin.facebook-pixel.index') }}" class="sidebar-link {{ request()->routeIs('admin.facebook-pixel.*') ? 'active' : '' }}">
-                    <i data-lucide="target" class="sidebar-icon"></i> {{ __('Facebook Pixel') }}
-                </a>
-                <a href="{{ route('admin.tiktok-pixel.index') }}" class="sidebar-link {{ request()->routeIs('admin.tiktok-pixel.*') ? 'active' : '' }}">
-                    <i data-lucide="video" class="sidebar-icon"></i> {{ __('TikTok Pixel') }}
-                </a>
-                <a href="{{ route('admin.google-ads.index') }}" class="sidebar-link {{ request()->routeIs('admin.google-ads.*') ? 'active' : '' }}">
-                    <i data-lucide="globe" class="sidebar-icon"></i> {{ __('Google Ads Setup') }}
-                </a>
+                <div x-data="{ isAdsSetupOpen: {{ (request()->routeIs('admin.facebook-pixel.*') || request()->routeIs('admin.tiktok-pixel.*') || request()->routeIs('admin.google-ads.*')) ? 'true' : 'false' }} }">
+                    <button @click="isAdsSetupOpen = !isAdsSetupOpen" class="w-full flex items-center justify-between sidebar-link {{ (request()->routeIs('admin.facebook-pixel.*') || request()->routeIs('admin.tiktok-pixel.*') || request()->routeIs('admin.google-ads.*')) ? 'active' : '' }} border-none cursor-pointer focus:outline-none">
+                        <div class="flex items-center gap-[0.75rem]">
+                            <i data-lucide="target" class="sidebar-icon"></i> <span class="font-medium text-[0.85rem]">{{ __('Ads Settings') }}</span>
+                        </div>
+                        <i data-lucide="chevron-down" class="w-4 h-4 transition-transform duration-300" :class="isAdsSetupOpen ? 'rotate-180' : ''"></i>
+                    </button>
+                    
+                    <div x-show="isAdsSetupOpen" x-cloak
+                         x-transition:enter="transition-all ease-in-out duration-300" 
+                         x-transition:enter-start="opacity-0 max-h-0" 
+                         x-transition:enter-end="opacity-100 max-h-96" 
+                         x-transition:leave="transition-all ease-in-out duration-300" 
+                         x-transition:leave-start="opacity-100 max-h-96" 
+                         x-transition:leave-end="opacity-0 max-h-0" 
+                         class="bg-[#070720] border-l-2 border-purple-900/40 ml-4 mt-1 pb-1 overflow-hidden">
+                        <a href="{{ route('admin.facebook-pixel.index') }}" class="block px-6 py-2.5 text-xs font-medium text-gray-400 hover:text-[#ffb822] hover:bg-gray-800 transition-colors {{ request()->routeIs('admin.facebook-pixel.*') ? 'text-[#ffb822] bg-gray-800' : '' }}">
+                            <div class="flex items-center gap-2"><i data-lucide="target" class="w-3.5 h-3.5" style="color: #1877f2 !important;"></i> {{ __('Facebook Pixel') }}</div>
+                        </a>
+                        <a href="{{ route('admin.tiktok-pixel.index') }}" class="block px-6 py-2.5 text-xs font-medium text-gray-400 hover:text-[#ffb822] hover:bg-gray-800 transition-colors {{ request()->routeIs('admin.tiktok-pixel.*') ? 'text-[#ffb822] bg-gray-800' : '' }}">
+                            <div class="flex items-center gap-2"><i data-lucide="video" class="w-3.5 h-3.5" style="color: #ff0050 !important;"></i> {{ __('TikTok Pixel') }}</div>
+                        </a>
+                        <a href="{{ route('admin.google-ads.index') }}" class="block px-6 py-2.5 text-xs font-medium text-gray-400 hover:text-[#ffb822] hover:bg-gray-800 transition-colors {{ request()->routeIs('admin.google-ads.*') ? 'text-[#ffb822] bg-gray-800' : '' }}">
+                            <div class="flex items-center gap-2"><i data-lucide="globe" class="w-3.5 h-3.5" style="color: #4285f4 !important;"></i> {{ __('Google Ads Setup') }}</div>
+                        </a>
+                    </div>
+                </div>
                 <a href="{{ route('admin.popup.index') }}" class="sidebar-link {{ request()->routeIs('admin.popup.*') ? 'active' : '' }}">
                     <i data-lucide="image" class="sidebar-icon"></i> {{ __('Show Pop Up') }}
-                </a>
-                <a href="{{ route('admin.settings.seo.index') }}" class="sidebar-link {{ request()->routeIs('admin.settings.seo.*') ? 'active' : '' }}">
-                    <i data-lucide="search" class="sidebar-icon"></i> {{ __('Global SEO Settings') }}
                 </a>
 
                 <a href="{{ route('admin.settings.payment.index') }}" class="sidebar-link {{ request()->routeIs('admin.settings.payment.*') ? 'active' : '' }}">
@@ -860,15 +921,13 @@
                     <i data-lucide="truck" class="sidebar-icon"></i> {{ __('Courier Settings') }}
                 </a>
 
-                <a href="{{ route('admin.settings.slider.index') }}" class="sidebar-link {{ request()->routeIs('admin.settings.slider.*') ? 'active' : '' }}">
-                    <i data-lucide="monitor-play" class="sidebar-icon"></i> {{ __('Product Image Slider') }}
-                </a>
                 <a href="{{ route('admin.settings.model-notification.index') }}" class="sidebar-link {{ request()->routeIs('admin.settings.model-notification.*') ? 'active' : '' }}">
                     <i data-lucide="bell" class="sidebar-icon"></i> {{ __('Model Notification') }}
                 </a>
                 <a href="{{ route('admin.ip-blocks.index') }}" class="sidebar-link {{ request()->routeIs('admin.ip-blocks.*') ? 'active' : '' }}">
                     <i data-lucide="shield-alert" class="sidebar-icon"></i> {{ __('IP Blocking') }}
                 </a>
+                @endif
                 <a href="{{ route('admin.guide') }}" class="sidebar-link {{ request()->routeIs('admin.guide') ? 'active' : '' }}">
                     <i data-lucide="help-circle" class="sidebar-icon"></i> {{ __('Instruction Guide') }}
                 </a>

@@ -64,22 +64,22 @@
                     <!-- Name -->
                     <div>
                         <label class="text-[10px] font-black uppercase text-gray-400 mb-2 block tracking-widest">Full Name</label>
-                        <div class="relative" style="position: relative; display: block; width: 100%;">
-                            <i data-lucide="user" class="absolute text-gray-400" style="position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; pointer-events: none;"></i>
+                        <div class="flex items-center w-full border border-gray-300 rounded focus-within:ring-2 focus-within:ring-orange-400 focus-within:border-transparent dark:bg-gray-900 dark:border-gray-700 transition-all px-3 py-1 bg-white">
+                            <i data-lucide="user" class="text-gray-400 flex-shrink-0 mr-2" style="width: 16px; height: 16px;"></i>
                             <input type="text" name="name" value="{{ old('name', $user->name ?? '') }}" required 
-                                class="w-full border border-gray-300 rounded pr-4 py-2.5 text-sm focus:ring-2 focus:ring-orange-400 focus:outline-none dark:bg-gray-900 dark:border-gray-700 dark:text-white transition-all"
-                                style="padding-left: 38px !important;">
+                                class="w-full text-sm bg-transparent border-none outline-none focus:outline-none focus:ring-0 dark:text-white py-1.5"
+                                style="border: none !important; outline: none !important; box-shadow: none !important; background: transparent !important; padding-left: 4px !important;">
                         </div>
                     </div>
 
                     <!-- Email -->
                     <div>
                         <label class="text-[10px] font-black uppercase text-gray-400 mb-2 block tracking-widest">Login Email (Username)</label>
-                        <div class="relative" style="position: relative; display: block; width: 100%;">
-                            <i data-lucide="mail" class="absolute text-gray-400" style="position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; pointer-events: none;"></i>
+                        <div class="flex items-center w-full border border-gray-300 rounded focus-within:ring-2 focus-within:ring-orange-400 focus-within:border-transparent dark:bg-gray-900 dark:border-gray-700 transition-all px-3 py-1 bg-white">
+                            <i data-lucide="mail" class="text-gray-400 flex-shrink-0 mr-2" style="width: 16px; height: 16px;"></i>
                             <input type="email" name="email" value="{{ old('email', $user->email ?? '') }}" required 
-                                class="w-full border border-gray-300 rounded pr-4 py-2.5 text-sm focus:ring-2 focus:ring-orange-400 focus:outline-none dark:bg-gray-900 dark:border-gray-700 dark:text-white transition-all"
-                                style="padding-left: 38px !important;">
+                                class="w-full text-sm bg-transparent border-none outline-none focus:outline-none focus:ring-0 dark:text-white py-1.5"
+                                style="border: none !important; outline: none !important; box-shadow: none !important; background: transparent !important; padding-left: 4px !important;">
                         </div>
                     </div>
 
@@ -91,13 +91,29 @@
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
                                 <label class="text-[10px] font-black uppercase text-gray-400 mb-2 block tracking-widest">New Password</label>
-                                <input type="password" name="password" placeholder="Leave blank to keep current"
-                                    class="w-full border border-gray-300 rounded px-4 py-2.5 text-sm focus:ring-2 focus:ring-orange-400 focus:outline-none dark:bg-gray-900 dark:border-gray-700 dark:text-white transition-all">
+                                <div x-data="{ show: false }" class="flex items-center w-full border border-gray-300 rounded focus-within:ring-2 focus-within:ring-orange-400 focus-within:border-transparent dark:bg-gray-900 dark:border-gray-700 transition-all px-3 py-1 bg-white">
+                                    <i data-lucide="key-round" class="text-gray-400 flex-shrink-0 mr-2" style="width: 16px; height: 16px;"></i>
+                                    <input :type="show ? 'text' : 'password'" name="password" placeholder="Leave blank to keep current"
+                                        class="w-full text-sm bg-transparent border-none outline-none focus:outline-none focus:ring-0 dark:text-white py-1.5"
+                                        style="border: none !important; outline: none !important; box-shadow: none !important; background: transparent !important; padding-left: 4px !important;">
+                                    <button type="button" @click="show = !show" class="text-gray-400 hover:text-gray-600 focus:outline-none flex items-center justify-center p-1 bg-transparent border-none cursor-pointer">
+                                        <i x-show="!show" data-lucide="eye" style="width: 16px; height: 16px;"></i>
+                                        <i x-show="show" data-lucide="eye-off" style="width: 16px; height: 16px;" x-cloak></i>
+                                    </button>
+                                </div>
                             </div>
                             <div>
                                 <label class="text-[10px] font-black uppercase text-gray-400 mb-2 block tracking-widest">Confirm Password</label>
-                                <input type="password" name="password_confirmation" placeholder="Confirm new password"
-                                    class="w-full border border-gray-300 rounded px-4 py-2.5 text-sm focus:ring-2 focus:ring-orange-400 focus:outline-none dark:bg-gray-900 dark:border-gray-700 dark:text-white transition-all">
+                                <div x-data="{ show: false }" class="flex items-center w-full border border-gray-300 rounded focus-within:ring-2 focus-within:ring-orange-400 focus-within:border-transparent dark:bg-gray-900 dark:border-gray-700 transition-all px-3 py-1 bg-white">
+                                    <i data-lucide="key-round" class="text-gray-400 flex-shrink-0 mr-2" style="width: 16px; height: 16px;"></i>
+                                    <input :type="show ? 'text' : 'password'" name="password_confirmation" placeholder="Confirm new password"
+                                        class="w-full text-sm bg-transparent border-none outline-none focus:outline-none focus:ring-0 dark:text-white py-1.5"
+                                        style="border: none !important; outline: none !important; box-shadow: none !important; background: transparent !important; padding-left: 4px !important;">
+                                    <button type="button" @click="show = !show" class="text-gray-400 hover:text-gray-600 focus:outline-none flex items-center justify-center p-1 bg-transparent border-none cursor-pointer">
+                                        <i x-show="!show" data-lucide="eye" style="width: 16px; height: 16px;"></i>
+                                        <i x-show="show" data-lucide="eye-off" style="width: 16px; height: 16px;" x-cloak></i>
+                                    </button>
+                                </div>
                             </div>
                         </div>
                     </div>

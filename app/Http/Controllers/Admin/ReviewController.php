@@ -40,7 +40,7 @@ class ReviewController extends Controller
             'title'         => $request->title,
             'body'          => $request->body,
             'rating'        => $request->rating,
-            'is_approved'   => true,
+            'is_approved'   => $request->has('is_approved'),
         ]);
 
         return back()->with('success', 'Review added successfully!');
@@ -65,9 +65,18 @@ class ReviewController extends Controller
             'title'         => $request->title,
             'body'          => $request->body,
             'rating'        => $request->rating,
+            'is_approved'   => $request->has('is_approved'),
         ]);
 
         return redirect()->route('admin.reviews.index')->with('success', 'Review updated successfully!');
+    }
+
+    public function toggleStatus(Review $review)
+    {
+        $review->update([
+            'is_approved' => !$review->is_approved
+        ]);
+        return back()->with('success', 'Review status updated successfully!');
     }
 
     public function destroy(Review $review)

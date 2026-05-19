@@ -29,7 +29,7 @@ class PromoCodeController extends Controller
     {
         $data = $request->validate([
             'code' => 'required|string|unique:promo_codes|max:50',
-            'type' => 'required|in:percentage,fixed',
+            'type' => 'required|in:percentage,fixed,free_shipping',
             'value' => 'required|numeric|min:0',
             'min_order' => 'nullable|numeric|min:0',
             'max_discount' => 'nullable|numeric|min:0',
@@ -40,6 +40,7 @@ class PromoCodeController extends Controller
 
         $data['code'] = strtoupper($data['code']);
         $data['is_active'] = $request->boolean('is_active');
+        $data['min_order'] = $data['min_order'] ?? 0;
 
         PromoCode::create($data);
         return redirect()->route('admin.promo-codes.index')->with('success', 'Promo code created successfully!');
@@ -54,7 +55,7 @@ class PromoCodeController extends Controller
     {
         $data = $request->validate([
             'code' => 'required|string|max:50|unique:promo_codes,code,' . $promoCode->id,
-            'type' => 'required|in:percentage,fixed',
+            'type' => 'required|in:percentage,fixed,free_shipping',
             'value' => 'required|numeric|min:0',
             'min_order' => 'nullable|numeric|min:0',
             'max_discount' => 'nullable|numeric|min:0',
@@ -65,6 +66,7 @@ class PromoCodeController extends Controller
 
         $data['code'] = strtoupper($data['code']);
         $data['is_active'] = $request->boolean('is_active');
+        $data['min_order'] = $data['min_order'] ?? 0;
 
         $promoCode->update($data);
         return redirect()->route('admin.promo-codes.index')->with('success', 'Promo code updated successfully!');

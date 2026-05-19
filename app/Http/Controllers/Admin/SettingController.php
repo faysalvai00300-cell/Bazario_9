@@ -12,7 +12,15 @@ class SettingController extends Controller
     public function index()
     {
         $settings = Setting::first();
-        return view('admin.settings.index', compact('settings'));
+        $deliveryAreas = \App\Models\DeliveryArea::orderBy('sort_order', 'asc')->get();
+        
+        // Use the currently authenticated admin user
+        $user = auth('admin')->user() ?? auth()->user();
+        if (!$user) {
+            $user = \App\Models\User::where('role', 'admin')->first();
+        }
+        
+        return view('admin.settings.index', compact('settings', 'deliveryAreas', 'user'));
     }
 
     public function update(Request $request)
@@ -173,34 +181,70 @@ class SettingController extends Controller
 
     public function popupIndex()
     {
-        $settings = Setting::first();
-        return view('admin.settings.popup', compact('settings'));
+        $popups = \App\Models\Popup::latest()->get();
+        return view('admin.settings.popup', compact('popups'));
     }
 
-    public function popupUpdate(Request $request)
+    public function popupStore(Request $request)
     {
         $request->validate([
-            'is_popup_active' => 'nullable|boolean',
-            'popup_image' => 'nullable|image|max:10240',
+            'name' => 'nullable|string|max:255',
+            'popup_image' => 'required|image|max:10240',
             'popup_link' => 'nullable|string|max:255',
+            'page_target' => 'required|string|in:all,home,shop,checkout',
+            'is_active' => 'nullable|boolean',
         ]);
 
-        $settings = Setting::first() ?? new Setting();
-        
-        $settings->is_popup_active = $request->has('is_popup_active');
-        $settings->popup_link = $request->popup_link;
+        $popup = new \App\Models\Popup();
+        $popup->name = $request->name;
+        $popup->popup_link = $request->popup_link;
+        $popup->page_target = $request->page_target;
+        $popup->is_active = $request->has('is_active');
 
         if ($request->hasFile('popup_image')) {
-            if ($settings->popup_image) {
-                \Illuminate\Support\Facades\Storage::disk('public')->delete($settings->popup_image);
-            }
-            $settings->popup_image = $request->file('popup_image')->store('popups', 'public');
+            $popup->popup_image = $request->file('popup_image')->store('popups', 'public');
         }
 
-        $settings->save();
-        
-        Cache::forget('site_settings');
-        return back()->with('success', 'Show Pop Up settings updated successfully.');
+        $popup->save();
+
+        return back()->with('success', 'নতুন পপ-আপ সফলভাবে যোগ করা হয়েছে।');
+    }
+
+    public function popupUpdate(Request $request, \App\Models\Popup $popup)
+    {
+        $request->validate([
+            'name' => 'nullable|string|max:255',
+            'popup_image' => 'nullable|image|max:10240',
+            'popup_link' => 'nullable|string|max:255',
+            'page_target' => 'required|string|in:all,home,shop,checkout',
+            'is_active' => 'nullable|boolean',
+        ]);
+
+        $popup->name = $request->name;
+        $popup->popup_link = $request->popup_link;
+        $popup->page_target = $request->page_target;
+        $popup->is_active = $request->has('is_active');
+
+        if ($request->hasFile('popup_image')) {
+            if ($popup->popup_image) {
+                \Illuminate\Support\Facades\Storage::disk('public')->delete($popup->popup_image);
+            }
+            $popup->popup_image = $request->file('popup_image')->store('popups', 'public');
+        }
+
+        $popup->save();
+
+        return back()->with('success', 'পপ-আপ সফলভাবে আপডেট করা হয়েছে।');
+    }
+
+    public function popupDelete(\App\Models\Popup $popup)
+    {
+        if ($popup->popup_image) {
+            \Illuminate\Support\Facades\Storage::disk('public')->delete($popup->popup_image);
+        }
+        $popup->delete();
+
+        return back()->with('success', 'পপ-আপ ডিলিট করা হয়েছে।');
     }
 
     public function seoIndex()
@@ -460,6 +504,88 @@ class SettingController extends Controller
 
         Cache::forget('site_settings');
         return back()->with('success', 'Courier settings updated successfully.');
+    }
+
+    public function testCourierConnection($courier)
+    {
+        $settings = Setting::first();
+        if (!$settings) {
+            return response()->json(['success' => false, 'message' => 'Settings not found.']);
+        }
+
+        switch ($courier) {
+            case 'steadfast':
+                if (empty($settings->steadfast_api_key) || empty($settings->steadfast_secret_key)) {
+                    return response()->json(['success' => false, 'message' => 'API Key or Secret is missing. Please configure them below first.']);
+                }
+                try {
+                    $res = \Illuminate\Support\Facades\Http::timeout(10)->withoutVerifying()->withHeaders([
+                        'Api-Key' => $settings->steadfast_api_key,
+                        'Secret-Key' => $settings->steadfast_secret_key,
+                        'Content-Type' => 'application/json'
+                    ])->get('https://portal.steadfast.com.bd/api/v1/check_parcel/phone/01700000000');
+                    
+                    $data = $res->json();
+                    if ($res->status() == 200 || (isset($data['status']) && $data['status'] == 200)) {
+                        return response()->json(['success' => true, 'message' => 'Connected successfully!']);
+                    }
+                    if ($res->status() == 401 || (isset($data['status']) && $data['status'] == 401)) {
+                        return response()->json(['success' => false, 'message' => 'Invalid API Key or Secret Key.']);
+                    }
+                    return response()->json(['success' => false, 'message' => $data['errors'][0] ?? $data['message'] ?? 'Steadfast connection error.']);
+                } catch (\Exception $e) {
+                    return response()->json(['success' => false, 'message' => 'Connection failed: ' . $e->getMessage()]);
+                }
+
+            case 'redx':
+                if (empty($settings->redx_api_token)) {
+                    return response()->json(['success' => false, 'message' => 'API Token is missing. Please configure it below first.']);
+                }
+                try {
+                    $res = \Illuminate\Support\Facades\Http::timeout(10)->withoutVerifying()->withToken($settings->redx_api_token)
+                        ->get('https://api.redx.com.bd/v1/areas');
+                    
+                    if ($res->status() == 200) {
+                        return response()->json(['success' => true, 'message' => 'Connected successfully!']);
+                    }
+                    if ($res->status() == 401) {
+                        return response()->json(['success' => false, 'message' => 'Invalid RedX API Token.']);
+                    }
+                    $data = $res->json();
+                    return response()->json(['success' => false, 'message' => $data['message'] ?? 'RedX connection error.']);
+                } catch (\Exception $e) {
+                    return response()->json(['success' => false, 'message' => 'Connection failed: ' . $e->getMessage()]);
+                }
+
+            case 'pathao':
+                if (empty($settings->pathao_client_id) || empty($settings->pathao_client_secret) || empty($settings->pathao_username) || empty($settings->pathao_password) || empty($settings->pathao_store_id)) {
+                    return response()->json(['success' => false, 'message' => 'Some Pathao credentials are missing. Please fill all fields below.']);
+                }
+                try {
+                    $baseUrl = $settings->pathao_is_test ? 'https://api-hermes-sandbox.pathao.com' : 'https://api-hermes.pathao.com';
+                    $res = \Illuminate\Support\Facades\Http::timeout(10)->withoutVerifying()->post($baseUrl . '/uaa/oauth/token', [
+                        'client_id' => $settings->pathao_client_id,
+                        'client_secret' => $settings->pathao_client_secret,
+                        'username' => $settings->pathao_username,
+                        'password' => $settings->pathao_password,
+                        'grant_type' => 'password',
+                    ]);
+
+                    if ($res->successful()) {
+                        $token = $res->json()['access_token'] ?? null;
+                        if ($token) {
+                            return response()->json(['success' => true, 'message' => 'Connected successfully!']);
+                        }
+                    }
+                    $data = $res->json();
+                    return response()->json(['success' => false, 'message' => $data['error_description'] ?? $data['message'] ?? 'Authentication failed. Check client ID, secret, merchant email, or password.']);
+                } catch (\Exception $e) {
+                    return response()->json(['success' => false, 'message' => 'Connection failed: ' . $e->getMessage()]);
+                }
+
+            default:
+                return response()->json(['success' => false, 'message' => 'Invalid courier.']);
+        }
     }
 
     public function paymentIndex()

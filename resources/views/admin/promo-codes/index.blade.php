@@ -115,6 +115,8 @@
                                 @if($code->max_discount)
                                 <span class="block text-[10px] text-gray-400 font-bold uppercase tracking-tighter mt-0.5">Up to ৳{{ number_format($code->max_discount) }}</span>
                                 @endif
+                            @elseif($code->type === 'free_shipping')
+                                <span class="text-pink-600 text-[14px]">Free Delivery</span>
                             @else
                                 <span class="text-emerald-600 text-[14px]">৳{{ number_format($code->value) }} OFF</span>
                             @endif
@@ -230,6 +232,7 @@
                         <select name="type" x-model="modal.type" class="w-full border border-gray-200 rounded px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 transition-all">
                             <option value="percentage">Percentage (%)</option>
                             <option value="fixed">Fixed Amount (Tk)</option>
+                            <option value="free_shipping">Free Delivery</option>
                         </select>
                     </div>
 

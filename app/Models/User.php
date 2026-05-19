@@ -24,6 +24,8 @@ class User extends Authenticatable
         'phone',
         'password',
         'role',
+        'is_super_admin',
+        'permissions',
         'otp',
         'otp_expires_at',
         'last_ip',
@@ -50,7 +52,24 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
             'otp_expires_at' => 'datetime',
+            'permissions' => 'array',
         ];
+    }
+
+    /**
+     * Check if user has permission for a specific module
+     */
+    public function hasPermission($permission)
+    {
+        if ($this->is_super_admin || $this->role === 'super_admin') {
+            return true;
+        }
+
+        if (empty($this->permissions)) {
+            return false;
+        }
+
+        return in_array($permission, $this->permissions);
     }
 
     /**

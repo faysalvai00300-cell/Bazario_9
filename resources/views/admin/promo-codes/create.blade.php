@@ -35,6 +35,7 @@
                 <select name="type" class="w-full border border-gray-200 rounded px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 transition-all">
                     <option value="percentage" {{ old('type', $promoCode->type ?? '') === 'percentage' ? 'selected' : '' }}>Percentage (%)</option>
                     <option value="fixed" {{ old('type', $promoCode->type ?? '') === 'fixed' ? 'selected' : '' }}>Fixed Amount (Tk)</option>
+                    <option value="free_shipping" {{ old('type', $promoCode->type ?? '') === 'free_shipping' ? 'selected' : '' }}>Free Delivery</option>
                 </select>
             </div>
 

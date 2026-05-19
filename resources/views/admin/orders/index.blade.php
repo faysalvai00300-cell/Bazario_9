@@ -390,8 +390,8 @@
                         </td>
                         <td class="px-4 py-8">
                             <div class="flex flex-col gap-1.5">
-                                <span class="text-[11px] font-mono font-bold text-gray-900 bg-gray-50 px-1.5 py-0.5 rounded w-fit">{{ $order->ip_address ?? '127.0.0.1' }}</span>
                                 @if($order->ip_address)
+                                    <span class="text-[11px] font-mono font-bold text-gray-900 bg-gray-50 px-1.5 py-0.5 rounded w-fit">{{ $order->ip_address }}</span>
                                     @if(isset($blockedIps) && isset($blockedIps[$order->ip_address]))
                                         <form action="{{ route('admin.ip-blocks.destroy', $blockedIps[$order->ip_address]) }}" method="POST">
                                             @csrf
@@ -409,6 +409,8 @@
                                             </button>
                                         </form>
                                     @endif
+                                @else
+                                    <span class="text-[9px] font-black uppercase tracking-widest bg-slate-100 text-slate-400 px-2 py-0.5 rounded border border-slate-200/60 shadow-sm w-fit" title="POS or Manually created order">POS / Manual</span>
                                 @endif
                             </div>
                         </td>

@@ -136,117 +136,161 @@ Route::prefix('admin')->name('admin.')->group(function() {
         Route::get('/', [\App\Http\Controllers\Admin\DashboardController::class, 'index'])->name('dashboard');
         Route::get('/dashboard', [\App\Http\Controllers\Admin\DashboardController::class, 'index']);
 
-        Route::resource('/products', \App\Http\Controllers\Admin\ProductController::class);
-        Route::post('/products-bulk-delete', [\App\Http\Controllers\Admin\ProductController::class, 'bulkDestroy'])->name('products.bulk-delete');
-        Route::post('/products/{id}/toggle-status', [\App\Http\Controllers\Admin\ProductController::class, 'toggleStatus'])->name('products.toggle-status');
-        Route::delete('/products/images/{productImage}', [\App\Http\Controllers\Admin\ProductController::class, 'destroyImage'])->name('products.images.destroy');
-        Route::resource('/categories', \App\Http\Controllers\Admin\CategoryController::class);
-        Route::resource('/orders', \App\Http\Controllers\Admin\OrderController::class);
-        Route::post('/orders-bulk-delete', [\App\Http\Controllers\Admin\OrderController::class, 'bulkDestroy'])->name('orders.bulk-delete');
-        Route::post('/orders-bulk-status', [\App\Http\Controllers\Admin\OrderController::class, 'bulkUpdateStatus'])->name('orders.bulk-status');
-        Route::post('/orders-bulk-courier', [\App\Http\Controllers\Admin\OrderController::class, 'bulkSendToCourier'])->name('orders.bulk-courier');
-        Route::get('/orders-bulk-invoices', [\App\Http\Controllers\Admin\OrderController::class, 'bulkPrintInvoices'])->name('orders.bulk-invoices');
-        Route::get('/orders-bulk-courier', function() { return redirect()->route('admin.orders.index'); });
-        Route::get('/get-courier-locations', [\App\Http\Controllers\Admin\OrderController::class, 'getCourierLocations'])->name('orders.courier-locations');
-        Route::post('/orders/{order}/notes', [\App\Http\Controllers\Admin\OrderController::class, 'updateNotes'])->name('orders.notes-update');
-        Route::match(['PUT', 'PATCH'], '/orders/{order}/status', [\App\Http\Controllers\Admin\OrderController::class, 'update'])->name('orders.status');
-        Route::patch('/orders/{order}/payment-status', [\App\Http\Controllers\Admin\OrderController::class, 'updatePaymentStatus'])->name('orders.update-payment-status');
-        Route::post('/orders/{order}/send-to-courier', [\App\Http\Controllers\Admin\OrderController::class, 'sendToCourier'])->name('orders.send-to-courier');
-        Route::get('/orders/{order}/fraud-check', [\App\Http\Controllers\Admin\OrderController::class, 'fraudCheck'])->name('orders.fraud-check');
-        Route::patch('/order-items/{item}/update', [\App\Http\Controllers\Admin\OrderController::class, 'updateItem'])->name('order-items.update');
-        Route::delete('/order-items/{item}/remove', [\App\Http\Controllers\Admin\OrderController::class, 'removeItem'])->name('order-items.remove');
-        Route::resource('/promo-codes', \App\Http\Controllers\Admin\PromoCodeController::class);
-        Route::resource('/banners', \App\Http\Controllers\Admin\BannerController::class);
-        Route::resource('/middle-banners', \App\Http\Controllers\Admin\MiddleBannerController::class);
+        // Sub-Admins Management
+        Route::resource('/sub-admins', \App\Http\Controllers\Admin\SubAdminController::class);
 
-        // Customers list
-        Route::get('/customers', [\App\Http\Controllers\Admin\CustomerController::class, 'index'])->name('customers.index');
-        Route::get('/customers/{customer}', [\App\Http\Controllers\Admin\CustomerController::class, 'show'])->name('customers.show');
-        Route::post('/customers/{customer}/message', [\App\Http\Controllers\Admin\CustomerController::class, 'sendMessage'])->name('customers.message');
-        Route::delete('/customers/message/{message}', [\App\Http\Controllers\Admin\CustomerController::class, 'deleteMessage'])->name('customers.message.destroy');
-        Route::delete('/customers/{customer}', [\App\Http\Controllers\Admin\CustomerController::class, 'destroy'])->name('customers.destroy');
+        // Products
+        Route::middleware('permission:products')->group(function() {
+            Route::resource('/products', \App\Http\Controllers\Admin\ProductController::class);
+            Route::post('/products-bulk-delete', [\App\Http\Controllers\Admin\ProductController::class, 'bulkDestroy'])->name('products.bulk-delete');
+            Route::post('/products/{id}/toggle-status', [\App\Http\Controllers\Admin\ProductController::class, 'toggleStatus'])->name('products.toggle-status');
+            Route::delete('/products/images/{productImage}', [\App\Http\Controllers\Admin\ProductController::class, 'destroyImage'])->name('products.images.destroy');
+        });
 
-        Route::get('/reviews/{review}/delete', [\App\Http\Controllers\Admin\ReviewController::class, 'destroy'])->name('reviews.delete');
-        Route::resource('/reviews', \App\Http\Controllers\Admin\ReviewController::class)->except(['create', 'show']);
+        // Categories
+        Route::middleware('permission:categories')->group(function() {
+            Route::resource('/categories', \App\Http\Controllers\Admin\CategoryController::class);
+        });
+
+        // Orders
+        Route::middleware('permission:orders')->group(function() {
+            Route::resource('/orders', \App\Http\Controllers\Admin\OrderController::class);
+            Route::post('/orders-bulk-delete', [\App\Http\Controllers\Admin\OrderController::class, 'bulkDestroy'])->name('orders.bulk-delete');
+            Route::post('/orders-bulk-status', [\App\Http\Controllers\Admin\OrderController::class, 'bulkUpdateStatus'])->name('orders.bulk-status');
+            Route::post('/orders-bulk-courier', [\App\Http\Controllers\Admin\OrderController::class, 'bulkSendToCourier'])->name('orders.bulk-courier');
+            Route::get('/orders-bulk-invoices', [\App\Http\Controllers\Admin\OrderController::class, 'bulkPrintInvoices'])->name('orders.bulk-invoices');
+            Route::get('/orders-bulk-courier', function() { return redirect()->route('admin.orders.index'); });
+            Route::get('/get-courier-locations', [\App\Http\Controllers\Admin\OrderController::class, 'getCourierLocations'])->name('orders.courier-locations');
+            Route::post('/orders/{order}/notes', [\App\Http\Controllers\Admin\OrderController::class, 'updateNotes'])->name('orders.notes-update');
+            Route::match(['PUT', 'PATCH'], '/orders/{order}/status', [\App\Http\Controllers\Admin\OrderController::class, 'update'])->name('orders.status');
+            Route::patch('/orders/{order}/payment-status', [\App\Http\Controllers\Admin\OrderController::class, 'updatePaymentStatus'])->name('orders.update-payment-status');
+            Route::post('/orders/{order}/send-to-courier', [\App\Http\Controllers\Admin\OrderController::class, 'sendToCourier'])->name('orders.send-to-courier');
+            Route::get('/orders/{order}/fraud-check', [\App\Http\Controllers\Admin\OrderController::class, 'fraudCheck'])->name('orders.fraud-check');
+            Route::patch('/order-items/{item}/update', [\App\Http\Controllers\Admin\OrderController::class, 'updateItem'])->name('order-items.update');
+            Route::delete('/order-items/{item}/remove', [\App\Http\Controllers\Admin\OrderController::class, 'removeItem'])->name('order-items.remove');
+        });
+
+        // Promo Codes
+        Route::middleware('permission:promo')->group(function() {
+            Route::resource('/promo-codes', \App\Http\Controllers\Admin\PromoCodeController::class);
+        });
+
+        // Banners
+        Route::middleware('permission:banners')->group(function() {
+            Route::resource('/banners', \App\Http\Controllers\Admin\BannerController::class);
+            Route::resource('/middle-banners', \App\Http\Controllers\Admin\MiddleBannerController::class);
+        });
+
+        // Customers
+        Route::middleware('permission:customers')->group(function() {
+            Route::get('/customers', [\App\Http\Controllers\Admin\CustomerController::class, 'index'])->name('customers.index');
+            Route::get('/customers/{customer}', [\App\Http\Controllers\Admin\CustomerController::class, 'show'])->name('customers.show');
+            Route::post('/customers/{customer}/message', [\App\Http\Controllers\Admin\CustomerController::class, 'sendMessage'])->name('customers.message');
+            Route::delete('/customers/message/{message}', [\App\Http\Controllers\Admin\CustomerController::class, 'deleteMessage'])->name('customers.message.destroy');
+            Route::delete('/customers/{customer}', [\App\Http\Controllers\Admin\CustomerController::class, 'destroy'])->name('customers.destroy');
+        });
+
+        // Reviews
+        Route::middleware('permission:reviews')->group(function() {
+            Route::get('/reviews/{review}/delete', [\App\Http\Controllers\Admin\ReviewController::class, 'destroy'])->name('reviews.delete');
+            Route::post('/reviews/{review}/toggle', [\App\Http\Controllers\Admin\ReviewController::class, 'toggleStatus'])->name('reviews.toggle');
+            Route::resource('/reviews', \App\Http\Controllers\Admin\ReviewController::class)->except(['create', 'show']);
+        });
 
         // Real-time ping
         Route::get('/stats-ping', [\App\Http\Controllers\Admin\DashboardController::class, 'ping'])->name('stats-ping');
 
         // Site Settings
-        Route::get('/settings', [\App\Http\Controllers\Admin\SettingController::class, 'index'])->name('settings.index');
-        Route::post('/settings', [\App\Http\Controllers\Admin\SettingController::class, 'update'])->name('settings.update');
+        Route::middleware('permission:settings')->group(function() {
+            Route::get('/settings', [\App\Http\Controllers\Admin\SettingController::class, 'index'])->name('settings.index');
+            Route::post('/settings', [\App\Http\Controllers\Admin\SettingController::class, 'update'])->name('settings.update');
 
-        // Delivery Charges
-        Route::get('/delivery-charges', [\App\Http\Controllers\Admin\SettingController::class, 'deliveryIndex'])->name('delivery-charges.index');
-        Route::post('/delivery-charges', [\App\Http\Controllers\Admin\SettingController::class, 'deliveryUpdate'])->name('delivery-charges.update');
+            // Delivery Charges
+            Route::get('/delivery-charges', [\App\Http\Controllers\Admin\SettingController::class, 'deliveryIndex'])->name('delivery-charges.index');
+            Route::post('/delivery-charges', [\App\Http\Controllers\Admin\SettingController::class, 'deliveryUpdate'])->name('delivery-charges.update');
 
-        // Facebook Pixel & CAPI
-        Route::get('/facebook-pixel', [\App\Http\Controllers\Admin\SettingController::class, 'facebookPixelIndex'])->name('facebook-pixel.index');
-        Route::post('/facebook-pixel', [\App\Http\Controllers\Admin\SettingController::class, 'facebookPixelUpdate'])->name('facebook-pixel.update');
+            // Facebook Pixel & CAPI
+            Route::get('/facebook-pixel', [\App\Http\Controllers\Admin\SettingController::class, 'facebookPixelIndex'])->name('facebook-pixel.index');
+            Route::post('/facebook-pixel', [\App\Http\Controllers\Admin\SettingController::class, 'facebookPixelUpdate'])->name('facebook-pixel.update');
 
-        // TikTok Pixel
-        Route::get('/tiktok-pixel', [\App\Http\Controllers\Admin\SettingController::class, 'tiktokPixelIndex'])->name('tiktok-pixel.index');
-        Route::post('/tiktok-pixel', [\App\Http\Controllers\Admin\SettingController::class, 'tiktokPixelUpdate'])->name('tiktok-pixel.update');
+            // TikTok Pixel
+            Route::get('/tiktok-pixel', [\App\Http\Controllers\Admin\SettingController::class, 'tiktokPixelIndex'])->name('tiktok-pixel.index');
+            Route::post('/tiktok-pixel', [\App\Http\Controllers\Admin\SettingController::class, 'tiktokPixelUpdate'])->name('tiktok-pixel.update');
 
-        // Google Ads
-        Route::get('/google-ads', [\App\Http\Controllers\Admin\SettingController::class, 'googleAdsIndex'])->name('google-ads.index');
-        Route::post('/google-ads', [\App\Http\Controllers\Admin\SettingController::class, 'googleAdsUpdate'])->name('google-ads.update');
+            // Google Ads
+            Route::get('/google-ads', [\App\Http\Controllers\Admin\SettingController::class, 'googleAdsIndex'])->name('google-ads.index');
+            Route::post('/google-ads', [\App\Http\Controllers\Admin\SettingController::class, 'googleAdsUpdate'])->name('google-ads.update');
 
-        // Show Pop Up
-        Route::get('/show-popup', [\App\Http\Controllers\Admin\SettingController::class, 'popupIndex'])->name('popup.index');
-        Route::post('/show-popup', [\App\Http\Controllers\Admin\SettingController::class, 'popupUpdate'])->name('popup.update');
+            // Show Pop Up (Multi-popup system)
+            Route::get('/show-popup', [\App\Http\Controllers\Admin\SettingController::class, 'popupIndex'])->name('popup.index');
+            Route::post('/show-popup', [\App\Http\Controllers\Admin\SettingController::class, 'popupStore'])->name('popup.store');
+            Route::put('/show-popup/{popup}', [\App\Http\Controllers\Admin\SettingController::class, 'popupUpdate'])->name('popup.update');
+            Route::get('/show-popup/{popup}/delete', [\App\Http\Controllers\Admin\SettingController::class, 'popupDelete'])->name('popup.delete');
 
-        // Global SEO Settings
-        Route::get('/settings/seo', [\App\Http\Controllers\Admin\SettingController::class, 'seoIndex'])->name('settings.seo.index');
-        Route::put('/settings/seo', [\App\Http\Controllers\Admin\SettingController::class, 'seoUpdate'])->name('settings.seo.update');
+            // Global SEO Settings
+            Route::get('/settings/seo', [\App\Http\Controllers\Admin\SettingController::class, 'seoIndex'])->name('settings.seo.index');
+            Route::put('/settings/seo', [\App\Http\Controllers\Admin\SettingController::class, 'seoUpdate'])->name('settings.seo.update');
 
-        // Announcement Bar
-        Route::get('/settings/announcement', [\App\Http\Controllers\Admin\SettingController::class, 'announcementIndex'])->name('settings.announcement.index');
-        Route::put('/settings/announcement', [\App\Http\Controllers\Admin\SettingController::class, 'announcementUpdate'])->name('settings.announcement.update');
+            // Announcement Bar
+            Route::get('/settings/announcement', [\App\Http\Controllers\Admin\SettingController::class, 'announcementIndex'])->name('settings.announcement.index');
+            Route::put('/settings/announcement', [\App\Http\Controllers\Admin\SettingController::class, 'announcementUpdate'])->name('settings.announcement.update');
 
-        // Product Image Slider
-        Route::get('/settings/slider', [\App\Http\Controllers\Admin\SettingController::class, 'sliderIndex'])->name('settings.slider.index');
-        Route::put('/settings/slider', [\App\Http\Controllers\Admin\SettingController::class, 'sliderUpdate'])->name('settings.slider.update');
+            // Product Image Slider
+            Route::get('/settings/slider', [\App\Http\Controllers\Admin\SettingController::class, 'sliderIndex'])->name('settings.slider.index');
+            Route::put('/settings/slider', [\App\Http\Controllers\Admin\SettingController::class, 'sliderUpdate'])->name('settings.slider.update');
 
-        // Model Notification
-        Route::get('/settings/model-notification', [\App\Http\Controllers\Admin\SettingController::class, 'modelNotificationIndex'])->name('settings.model-notification.index');
-        Route::put('/settings/model-notification', [\App\Http\Controllers\Admin\SettingController::class, 'modelNotificationUpdate'])->name('settings.model-notification.update');
+            // Model Notification
+            Route::get('/settings/model-notification', [\App\Http\Controllers\Admin\SettingController::class, 'modelNotificationIndex'])->name('settings.model-notification.index');
+            Route::put('/settings/model-notification', [\App\Http\Controllers\Admin\SettingController::class, 'modelNotificationUpdate'])->name('settings.model-notification.update');
 
-        // Communication Gateway Settings
-        Route::get('/settings/sms', [\App\Http\Controllers\Admin\SettingController::class, 'smsIndex'])->name('settings.sms.index');
-        Route::put('/settings/sms', [\App\Http\Controllers\Admin\SettingController::class, 'smsUpdate'])->name('settings.sms.update');
-        Route::post('/settings/test-smtp', [\App\Http\Controllers\Admin\SettingController::class, 'testSmtp'])->name('settings.test-smtp');
-        Route::post('/settings/test-sms', [\App\Http\Controllers\Admin\SettingController::class, 'testSms'])->name('settings.test-sms');
+            // Communication Gateway Settings
+            Route::get('/settings/sms', [\App\Http\Controllers\Admin\SettingController::class, 'smsIndex'])->name('settings.sms.index');
+            Route::put('/settings/sms', [\App\Http\Controllers\Admin\SettingController::class, 'smsUpdate'])->name('settings.sms.update');
+            Route::post('/settings/test-smtp', [\App\Http\Controllers\Admin\SettingController::class, 'testSmtp'])->name('settings.test-smtp');
+            Route::post('/settings/test-sms', [\App\Http\Controllers\Admin\SettingController::class, 'testSms'])->name('settings.test-sms');
 
-        // Courier Settings
-        Route::get('/settings/courier', [\App\Http\Controllers\Admin\SettingController::class, 'courierIndex'])->name('settings.courier.index');
-        Route::put('/settings/courier', [\App\Http\Controllers\Admin\SettingController::class, 'courierUpdate'])->name('settings.courier.update');
+            // Courier Settings
+            Route::get('/settings/courier', [\App\Http\Controllers\Admin\SettingController::class, 'courierIndex'])->name('settings.courier.index');
+            Route::put('/settings/courier', [\App\Http\Controllers\Admin\SettingController::class, 'courierUpdate'])->name('settings.courier.update');
+            Route::get('/settings/courier/test/{courier}', [\App\Http\Controllers\Admin\SettingController::class, 'testCourierConnection'])->name('settings.courier.test');
 
-        // Payment Gateway Settings
-        Route::get('/settings/payment', [\App\Http\Controllers\Admin\SettingController::class, 'paymentIndex'])->name('settings.payment.index');
-        Route::put('/settings/payment', [\App\Http\Controllers\Admin\SettingController::class, 'paymentUpdate'])->name('settings.payment.update');
+            // Payment Gateway Settings
+            Route::get('/settings/payment', [\App\Http\Controllers\Admin\SettingController::class, 'paymentIndex'])->name('settings.payment.index');
+            Route::put('/settings/payment', [\App\Http\Controllers\Admin\SettingController::class, 'paymentUpdate'])->name('settings.payment.update');
 
-        // Ads Analytics
-        Route::get('/ads-analytics', [\App\Http\Controllers\Admin\MarketingController::class, 'adsAnalytics'])->name('ads-analytics.index');
+            // Delivery Areas
+            Route::resource('/delivery-areas', \App\Http\Controllers\Admin\DeliveryAreaController::class)->only(['index', 'store', 'update', 'destroy']);
 
-        // Sales Report
-        Route::get('/sales', [\App\Http\Controllers\Admin\SalesController::class, 'index'])->name('sales.index');
+            // IP Blocking
+            Route::resource('/ip-blocks', \App\Http\Controllers\Admin\IpBlockController::class)->only(['index', 'store', 'destroy']);
+        });
+
+        // Ads Analytics & Sales
+        Route::middleware('permission:sales')->group(function() {
+            Route::get('/ads-analytics', [\App\Http\Controllers\Admin\MarketingController::class, 'adsAnalytics'])->name('ads-analytics.index');
+            Route::get('/sales', [\App\Http\Controllers\Admin\SalesController::class, 'index'])->name('sales.index');
+        });
 
         // Advanced Statistics
-        Route::get('/advanced', [\App\Http\Controllers\Admin\AdvancedController::class, 'index'])->name('advanced.index');
+        Route::middleware('permission:analytics')->group(function() {
+            Route::get('/advanced', [\App\Http\Controllers\Admin\AdvancedController::class, 'index'])->name('advanced.index');
+        });
 
         // POS System
-        Route::get('/pos', [\App\Http\Controllers\Admin\POSController::class, 'index'])->name('pos.index');
-        Route::get('/pos/products', [\App\Http\Controllers\Admin\POSController::class, 'searchProducts'])->name('pos.products');
-        Route::get('/pos/customers', [\App\Http\Controllers\Admin\POSController::class, 'searchCustomers'])->name('pos.customers');
-        Route::post('/pos/order', [\App\Http\Controllers\Admin\POSController::class, 'store'])->name('pos.store');
-        // IP Blocking
-        Route::resource('/ip-blocks', \App\Http\Controllers\Admin\IpBlockController::class)->only(['index', 'store', 'destroy']);
+        Route::middleware('permission:pos')->group(function() {
+            Route::get('/pos', [\App\Http\Controllers\Admin\POSController::class, 'index'])->name('pos.index');
+            Route::get('/pos/products', [\App\Http\Controllers\Admin\POSController::class, 'searchProducts'])->name('pos.products');
+            Route::get('/pos/customers', [\App\Http\Controllers\Admin\POSController::class, 'searchCustomers'])->name('pos.customers');
+            Route::post('/pos/order', [\App\Http\Controllers\Admin\POSController::class, 'store'])->name('pos.store');
+        });
+
         // Admin Profile
         Route::get('/profile', [\App\Http\Controllers\Admin\ProfileController::class, 'index'])->name('profile.index');
         Route::put('/profile', [\App\Http\Controllers\Admin\ProfileController::class, 'update'])->name('profile.update');
 
-        Route::resource('/delivery-areas', \App\Http\Controllers\Admin\DeliveryAreaController::class)->only(['index', 'store', 'update', 'destroy']);
+        // Manual Fraud Check
+        Route::get('/manual-fraud-check', [\App\Http\Controllers\Admin\OrderController::class, 'manualFraudCheckIndex'])->name('manual-fraud-check.index');
+        Route::get('/manual-fraud-check/api', [\App\Http\Controllers\Admin\OrderController::class, 'manualFraudCheckApi'])->name('manual-fraud-check.api');
 
         // Instruction Guide
         Route::get('/guide', function() {

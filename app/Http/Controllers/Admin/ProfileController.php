@@ -11,8 +11,8 @@ class ProfileController extends Controller
 {
     public function index()
     {
-        // Use the currently authenticated user
-        $user = auth()->user();
+        // Use the currently authenticated admin user
+        $user = auth('admin')->user() ?? auth()->user();
         
         // Final fallback if somehow auth() is missing but middleware passed (env-based login)
         if (!$user) {
@@ -25,7 +25,11 @@ class ProfileController extends Controller
     public function update(Request $request)
     {
         /** @var User $user */
-        $user = auth()->user();
+        $user = auth('admin')->user() ?? auth()->user();
+        
+        if (!$user) {
+            $user = User::where('role', 'admin')->first();
+        }
         
         if (!$user) {
             return redirect()->route('admin.loginform')->with('error', 'Please login to continue.');

@@ -8,9 +8,19 @@ use Illuminate\Http\Request;
 
 class IpBlockController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $blockedIps = IpBlock::latest()->paginate(20);
+        $query = IpBlock::latest();
+
+        if ($request->filled('search')) {
+            $search = $request->input('search');
+            $query->where(function($q) use ($search) {
+                $q->where('ip_address', 'like', "%{$search}%")
+                  ->orWhere('reason', 'like', "%{$search}%");
+            });
+        }
+
+        $blockedIps = $query->paginate(20)->withQueryString();
         return view('admin.ip_blocks.index', compact('blockedIps'));
     }
 

@@ -284,9 +284,9 @@
                                 <span>Subtotal</span>
                                 <span class="font-semibold text-gray-900">Tk{{ number_format($subtotal) }}</span>
                             </div>
-                            <div x-show="discount > 0" class="flex justify-between text-sm text-green-600">
-                                <span>Discount</span>
-                                <span x-text="'-Tk' + discount.toLocaleString()" class="font-bold"></span>
+                            <div x-show="applied" class="flex justify-between text-sm text-green-600">
+                                <span x-text="discount > 0 ? 'Discount' : 'Coupon Applied'"></span>
+                                <span x-text="discount > 0 ? '-Tk' + discount.toLocaleString() : 'Free Delivery'" class="font-bold"></span>
                             </div>
                             <div class="flex justify-between text-sm text-gray-600">
                                 <span>Delivery</span>
@@ -330,7 +330,7 @@
                 method: 'cod',
                 isGatewayConfigured: {{ $isGatewayConfigured ? 'true' : 'false' }},
                 coupon: '{{ session('coupon_code', '') }}',
-                applied: {{ (session('promo_discount') ?? 0) > 0 ? 'true' : 'false' }},
+                applied: {{ session('promo_code') ? 'true' : 'false' }},
                 loading: false,
                 discount: {{ (float) (session('promo_discount') ?? 0) }},
                 subtotal: {{ (float) $subtotal }},
@@ -432,12 +432,22 @@
                     if (this.applied) {
                         fetch('/remove-coupon', { method: 'POST', headers: { 'X-CSRF-TOKEN': '{{ csrf_token() }}' } })
                             .then(r => r.json()).then(d => {
-                                this.applied = false; this.discount = 0; this.updateTotals();
+                                this.applied = false; 
+                                this.discount = 0; 
+                                this.hasFreeShipping = {{ $hasFreeShipping ? 'true' : 'false' }};
+                                this.updateTotals();
                             });
                     } else if (this.coupon) {
                         fetch('/apply-coupon', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-CSRF-TOKEN': '{{ csrf_token() }}' }, body: JSON.stringify({ coupon_code: this.coupon }) })
                             .then(r => r.json()).then(d => {
-                                if (d.success) { this.applied = true; this.discount = d.discount; this.updateTotals(); }
+                                if (d.success) { 
+                                    this.applied = true; 
+                                    this.discount = d.discount; 
+                                    if (d.shipping === 0) {
+                                        this.hasFreeShipping = true;
+                                    }
+                                    this.updateTotals(); 
+                                }
                             });
                     }
                 },

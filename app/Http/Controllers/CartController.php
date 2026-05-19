@@ -79,11 +79,22 @@ class CartController extends Controller
         $freeThreshold = $settings->free_delivery_threshold ?? 1000;
 
         $promoDiscount = session('promo_discount', 0);
+        
+        $hasFreeShippingPromo = false;
+        if (session('promo_code')) {
+            $promo = PromoCode::where('code', session('promo_code'))->first();
+            if ($promo && $promo->isValid() && $promo->type === 'free_shipping') {
+                if ($subtotal >= ($promo->min_order ?? 0)) {
+                    $hasFreeShippingPromo = true;
+                }
+            }
+        }
+
         $isFreeByThreshold = $settings && $settings->is_free_delivery_active && ($subtotal - $promoDiscount) >= ($settings->free_delivery_threshold ?? 0);
-        $shipping = $this->hasFreeShipping($cartItems) || $isFreeByThreshold ? 0 : $deliveryCharge;
+        $shipping = $this->hasFreeShipping($cartItems) || $isFreeByThreshold || $hasFreeShippingPromo ? 0 : $deliveryCharge;
         $total = $subtotal - $promoDiscount + $shipping;
 
-        return view('cart.index', compact('cartItems', 'subtotal', 'total', 'deliveryCharge', 'shipping'));
+        return view('cart.index', compact('cartItems', 'subtotal', 'total', 'deliveryCharge', 'shipping', 'settings'));
     }
 
     public function add(Request $request)
@@ -201,12 +212,22 @@ class CartController extends Controller
         $subtotal = $this->getSubtotal($cartItems);
         $discount = $promo->calculateDiscount($subtotal);
 
-        if ($discount == 0) {
+        if ($promo->type !== 'free_shipping' && $discount == 0) {
             session(['promo_message' => "Minimum order of Tk{$promo->min_order} required."]);
             return redirect()->route('cart.index');
         }
+        if ($promo->type === 'free_shipping' && $subtotal < ($promo->min_order ?? 0)) {
+            session(['promo_message' => "Minimum order of Tk{$promo->min_order} required for Free Shipping."]);
+            return redirect()->route('cart.index');
+        }
 
-        session(['promo_discount' => $discount, 'promo_code' => $code, 'promo_message' => "Promo applied! You saved Tk{$discount}."]);
+        if ($promo->type === 'free_shipping') {
+            $msg = "Free shipping promo applied successfully!";
+        } else {
+            $msg = "Promo applied! You saved Tk{$discount}.";
+        }
+
+        session(['promo_discount' => $discount, 'promo_code' => $code, 'promo_message' => $msg]);
         return redirect()->route('cart.index');
     }
 
@@ -260,8 +281,11 @@ class CartController extends Controller
         $subtotal = $this->getSubtotal($cartItems);
         $discount = $promo->calculateDiscount($subtotal);
 
-        if ($discount == 0) {
+        if ($promo->type !== 'free_shipping' && $discount == 0) {
             return response()->json(['success' => false, 'message' => "Minimum order of Tk{$promo->min_order} required."]);
+        }
+        if ($promo->type === 'free_shipping' && $subtotal < ($promo->min_order ?? 0)) {
+            return response()->json(['success' => false, 'message' => "Minimum order of Tk{$promo->min_order} required for Free Shipping."]);
         }
 
         session(['promo_discount' => $discount, 'promo_code' => $code, 'coupon_code' => $code]);
@@ -269,13 +293,18 @@ class CartController extends Controller
         // Calculate final totals for immediate UI update
         $settings = \App\Models\Setting::first();
         $deliveryCharge = $settings->delivery_charge ?? 60;
+        
+        $hasFreeShippingPromo = ($promo->type === 'free_shipping' && $subtotal >= ($promo->min_order ?? 0));
+
         $isFreeByThreshold = $settings && $settings->is_free_delivery_active && ($subtotal - $discount) >= ($settings->free_delivery_threshold ?? 0);
-        $shipping = $this->hasFreeShipping($cartItems) || $isFreeByThreshold ? 0 : $deliveryCharge;
+        $shipping = $this->hasFreeShipping($cartItems) || $isFreeByThreshold || $hasFreeShippingPromo ? 0 : $deliveryCharge;
         $total = ($subtotal - $discount) + $shipping;
+
+        $msg = $promo->type === 'free_shipping' ? "Free shipping applied!" : "Coupon applied! You saved Tk{$discount}.";
 
         return response()->json([
             'success' => true,
-            'message' => "Coupon applied! You saved Tk{$discount}.",
+            'message' => $msg,
             'discount' => $discount,
             'subtotal' => $subtotal,
             'shipping' => $shipping,

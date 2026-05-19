@@ -73,20 +73,26 @@
                         <span>Subtotal ({{ array_sum(array_column($cartItems, 'quantity')) }} items)</span>
                         <span>Tk{{ number_format($subtotal) }}</span>
                     </div>
-                    @if(session('promo_discount') > 0)
+                    @if(session('promo_code'))
                     <div class="flex justify-between text-sm text-green-600">
-                        <span>Discount ({{ session('promo_code') }})</span>
-                        <span>−Tk{{ number_format(session('promo_discount')) }}</span>
+                        <span>Coupon ({{ session('promo_code') }})</span>
+                        <span>
+                            @if(session('promo_discount') > 0)
+                                −Tk{{ number_format(session('promo_discount')) }}
+                            @else
+                                Applied
+                            @endif
+                        </span>
                     </div>
                     @endif
                     <div class="flex justify-between text-sm text-gray-600">
                         <span>Shipping</span>
-                        <span class="{{ $subtotal >= 1000 ? 'text-green-600' : '' }}">
-                            {{ $subtotal >= 1000 ? 'FREE' : 'Tk60' }}
+                        <span class="{{ $shipping == 0 ? 'text-green-600 font-bold' : '' }}">
+                            {{ $shipping == 0 ? 'FREE' : 'Tk' . number_format($shipping) }}
                         </span>
                     </div>
-                    @if($subtotal < 1000)
-                    <p class="text-xs text-[#45b86f] bg-green-50 rounded-lg px-3 py-2">Add Tk{{ number_format(1000 - $subtotal) }} more for free shipping!</p>
+                    @if($shipping > 0 && isset($settings) && $settings->is_free_delivery_active)
+                    <p class="text-xs text-[#45b86f] bg-green-50 rounded-lg px-3 py-2">Add Tk{{ number_format(max(0, ($settings->free_delivery_threshold ?? 1000) - $subtotal)) }} more for free shipping!</p>
                     @endif
                     <hr class="border-gray-100">
                     <div class="flex justify-between font-black text-gray-900 text-lg">

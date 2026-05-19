@@ -260,6 +260,21 @@ class OrderController extends Controller
         return response()->json($result);
     }
 
+    public function manualFraudCheckIndex()
+    {
+        return view('admin.orders.manual_fraud_check');
+    }
+
+    public function manualFraudCheckApi(Request $request, \App\Services\CourierService $courierService)
+    {
+        $phone = $request->input('phone');
+        if (empty($phone)) {
+            return response()->json(['success' => false, 'message' => 'Phone number is required.']);
+        }
+        $result = $courierService->checkFraud($phone);
+        return response()->json($result);
+    }
+
     private function recalculateOrder(Order $order)
     {
         $subtotal = $order->items()->sum('total');

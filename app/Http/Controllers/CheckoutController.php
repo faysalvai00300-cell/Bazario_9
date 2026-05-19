@@ -60,6 +60,15 @@ class CheckoutController extends Controller
             return 0;
         }
 
+        if (session('promo_code')) {
+            $promo = \App\Models\PromoCode::where('code', session('promo_code'))->first();
+            if ($promo && $promo->isValid() && $promo->type === 'free_shipping') {
+                if ($subtotal >= ($promo->min_order ?? 0)) {
+                    return 0;
+                }
+            }
+        }
+
         if (is_numeric($area)) {
             $customArea = DeliveryArea::find($area);
             if ($customArea) return $customArea->charge;

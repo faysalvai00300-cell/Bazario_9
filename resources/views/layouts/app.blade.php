@@ -878,8 +878,76 @@
         </script>
     @endif
 
-@if(isset($siteSettings) && $siteSettings->is_popup_active && !empty($siteSettings->popup_image))
-    <!-- Entry Popup Modal -->
+@php
+    $targets = ['all'];
+    if (request()->is('/') || request()->routeIs('home')) {
+        $targets[] = 'home';
+    }
+    if (request()->is('shop*') || request()->is('products*') || request()->routeIs('products.*') || request()->routeIs('category.show') || request()->routeIs('categories.index')) {
+        $targets[] = 'shop';
+    }
+    if (request()->is('cart*') || request()->is('checkout*') || request()->routeIs('checkout.*')) {
+        $targets[] = 'checkout';
+    }
+
+    $activePopup = \App\Models\Popup::where('is_active', true)
+        ->whereIn('page_target', $targets)
+        ->latest()
+        ->first();
+@endphp
+
+@if($activePopup)
+    <!-- Entry Popup Modal (New Dynamic Multi-Popup System) -->
+    <div x-data="{ showPopup: false }" 
+         x-init="setTimeout(() => { if (!sessionStorage.getItem('welcomePopupShown_' + {{ $activePopup->id }})) showPopup = true; }, 800);"
+         x-show="showPopup" 
+         x-cloak
+         class="fixed inset-0 flex items-center justify-center p-4 sm:p-6"
+         style="display: none; z-index: 999999999;">
+
+        <!-- Backdrop -->
+        <div x-show="showPopup"
+             x-transition:enter="transition ease-out duration-300"
+             x-transition:enter-start="opacity-0"
+             x-transition:enter-end="opacity-100"
+             x-transition:leave="transition ease-in duration-200"
+             x-transition:leave-start="opacity-100"
+             x-transition:leave-end="opacity-0"
+             class="absolute inset-0"
+             style="z-index: 999999998; background-color: rgba(0, 0, 0, 0.55); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);"
+             @click="showPopup = false; sessionStorage.setItem('welcomePopupShown_' + {{ $activePopup->id }}, 'true')"></div>
+
+        <!-- Modal Content -->
+        <div x-show="showPopup"
+             x-transition:enter="transition ease-out duration-400 delay-100"
+             x-transition:enter-start="opacity-0 scale-95 translate-y-8"
+             x-transition:enter-end="opacity-100 scale-100 translate-y-0"
+             x-transition:leave="transition ease-in duration-200"
+             x-transition:leave-start="opacity-100 scale-100 translate-y-0"
+             x-transition:leave-end="opacity-0 scale-95 translate-y-4"
+             class="relative mx-auto bg-transparent flex flex-col items-center justify-center pointer-events-auto rounded-md"
+             style="z-index: 999999999; width: 90vw; max-width: 500px; box-shadow: 0 30px 100px rgba(0,0,0,0.8);">
+
+            <!-- Close Button -->
+            <button type="button" @click="showPopup = false; sessionStorage.setItem('welcomePopupShown_' + {{ $activePopup->id }}, 'true')" 
+                    class="absolute flex items-center justify-center text-white hover:text-red-500 transition-all rounded-full p-2"
+                    style="z-index: 999999999; top: -50px; right: 0px; background: rgba(0, 0, 0, 0.4); border: 1px solid rgba(255, 255, 255, 0.2); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+
+            <div class="block w-full">
+                @if(!empty($activePopup->popup_link))
+                    <a href="{{ $activePopup->popup_link }}" class="block w-full h-full" @click="sessionStorage.setItem('welcomePopupShown_' + {{ $activePopup->id }}, 'true')">
+                        <img src="{{ asset('storage/' . $activePopup->popup_image) }}" alt="Welcome Banner" class="w-full h-auto object-contain rounded-md block pointer-events-auto" style="max-height: 70vh;">
+                    </a>
+                @else
+                    <img src="{{ asset('storage/' . $activePopup->popup_image) }}" alt="Welcome Banner" class="w-full h-auto object-contain rounded-md block pointer-events-auto" style="max-height: 70vh;">
+                @endif
+            </div>
+        </div>
+    </div>
+@elseif(isset($siteSettings) && $siteSettings->is_popup_active && !empty($siteSettings->popup_image))
+    <!-- Entry Popup Modal (Legacy Single Fallback) -->
     <div x-data="{ showPopup: false }" 
          x-init="setTimeout(() => { if (!sessionStorage.getItem('welcomePopupShown')) showPopup = true; }, 800);"
          x-show="showPopup" 
