@@ -5,30 +5,35 @@
     <div class="mb-8">
         {{-- ===== STICKY TOP ACTION BAR ===== --}}
         <div style="position:sticky;top:64px;z-index:50;background:#f5f6f8;padding-top:12px;padding-bottom:12px;margin-top:-12px;margin-bottom:16px;">
-            <div class="bg-white border border-gray-200 rounded shadow-sm px-5 py-3">
+            <div class="bg-white border border-gray-200 shadow-sm px-5 py-3" style="border-radius: 4px !important;">
                 <div class="flex flex-wrap items-center justify-between gap-4">
 
                     {{-- Left: Back + Customer Info --}}
                     <div class="flex items-center gap-4">
                         <a href="{{ route('admin.customers.index') }}"
-                           class="w-9 h-9 bg-indigo-50 text-indigo-600 rounded flex items-center justify-center hover:bg-indigo-600 hover:text-white transition shadow-sm border border-indigo-100">
+                           class="w-9 h-9 bg-indigo-50 text-indigo-600 flex items-center justify-center hover:bg-indigo-600 hover:text-white transition shadow-sm border border-indigo-100" style="border-radius: 4px !important;">
                             <i data-lucide="arrow-left" class="w-4 h-4"></i>
                         </a>
 
-                        <div>
-                            <div class="flex items-center gap-2">
-                                <span class="text-[14px] font-black text-gray-900 uppercase tracking-tight">Customer: {{ $customer->name }}</span>
-                                <span class="text-[9px] font-black uppercase px-2 py-0.5 rounded tracking-widest border bg-green-100 text-green-600 border-green-200">
-                                    Verified
-                                </span>
+                        <div class="flex items-center gap-4">
+                            <div class="shadow-sm" style="width: 36px; height: 36px; background-color: #FF6A00 !important; border: none !important; border-radius: 4px !important; display: flex; align-items: center; justify-content: center; shrink-0: 0;">
+                                <i data-lucide="user" style="width: 16px; height: 16px; color: #ffffff !important;"></i>
                             </div>
-                            <span class="text-[10px] text-gray-400 font-bold">Joined {{ $customer->created_at->format('d M, Y') }}</span>
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-[14px] font-black text-gray-900 uppercase tracking-tight">Customer: {{ $customer->name }}</span>
+                                    <span class="text-[9px] font-black uppercase px-2 py-0.5 rounded tracking-widest border bg-green-100 text-green-600 border-green-200">
+                                        Verified
+                                    </span>
+                                </div>
+                                <span class="text-[10px] text-gray-400 font-bold">Joined {{ $customer->created_at->format('d M, Y') }}</span>
+                            </div>
                         </div>
                     </div>
 
                     {{-- Right: Actions --}}
                     <div class="flex flex-wrap items-center gap-3">
-                        <button onclick="location.reload()" class="w-9 h-9 bg-indigo-50 text-indigo-600 rounded flex items-center justify-center hover:bg-indigo-600 hover:text-white transition shadow-sm border border-indigo-100" title="Reload Page">
+                        <button onclick="location.reload()" class="w-9 h-9 bg-indigo-50 text-indigo-600 flex items-center justify-center hover:bg-indigo-600 hover:text-white transition shadow-sm border border-indigo-100" style="border-radius: 4px !important;" title="Reload Page">
                             <i data-lucide="refresh-cw" class="w-4 h-4"></i>
                         </button>
                         <form action="{{ route('admin.customers.destroy', $customer) }}" method="POST" onsubmit="return confirm('⚠️ Are you sure you want to delete this customer? This action cannot be undone.')" class="inline">
@@ -47,7 +52,7 @@
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
             <!-- Customer Info Card -->
             <div class="lg:col-span-1 space-y-6 min-w-0">
-                <div class="bg-white rounded border border-gray-200 shadow-sm p-6 dark:bg-gray-800 dark:border-gray-700">
+                <div class="bg-white border border-gray-200 shadow-sm p-6 dark:bg-gray-800 dark:border-gray-700" style="border-radius: 4px !important;">
                     <div class="flex flex-col items-center text-center mb-6">
                         <div class="w-24 h-24 rounded-full bg-orange-50 text-orange-600 flex items-center justify-center mb-4 ring-8 ring-orange-50/50 border-2 border-orange-200 shadow-sm flex-shrink-0 aspect-square mx-auto">
                             <i data-lucide="user" class="w-10 h-10"></i>
@@ -78,7 +83,7 @@
                         </div>
 
                         <!-- Account Status Alert -->
-                        <div class="bg-orange-50 rounded p-4 border border-orange-200 dark:bg-orange-900/10 dark:border-orange-900/20">
+                        <div class="bg-orange-50 p-4 border border-orange-200 dark:bg-orange-900/10 dark:border-orange-900/20" style="border-radius: 4px !important;">
                             <h4 class="text-[9px] font-black text-orange-800 uppercase tracking-widest mb-1.5 dark:text-orange-400">Account Status</h4>
                             <p class="text-xs text-orange-700 leading-relaxed dark:text-orange-300/80">
                                 @if(isset($customer->is_guest) && $customer->is_guest)
@@ -97,12 +102,12 @@
                 <!-- Messaging Section (Moved to Left Column) -->
                 @if(!(isset($customer->is_guest) && $customer->is_guest))
                 <!-- Send Message Accordion -->
-                <div x-data="{ showMessageForm: true }" class="bg-white rounded border border-gray-200 shadow-sm overflow-hidden dark:bg-gray-800 dark:border-gray-700 min-w-0 flex flex-col h-fit transition-all duration-300">
+                <div x-data="{ showMessageForm: true }" class="bg-white border border-gray-200 shadow-sm overflow-hidden dark:bg-gray-800 dark:border-gray-700 min-w-0 flex flex-col h-fit transition-all duration-300" style="border-radius: 4px !important;">
                     <!-- Toggle Button -->
                     <button type="button" @click="showMessageForm = !showMessageForm" class="w-full p-4 flex items-center justify-between hover:bg-orange-50/50 transition-colors cursor-pointer group text-left border-b border-transparent outline-none" :class="showMessageForm ? 'border-gray-100 bg-orange-50/30' : ''">
                         <div class="flex items-center gap-3">
-                            <div class="w-9 h-9 rounded-full bg-orange-100 text-orange-600 flex items-center justify-center group-hover:scale-110 group-hover:bg-orange-500 group-hover:text-white transition-all duration-300 shadow-sm border border-orange-200">
-                                <i data-lucide="message-square-plus" class="w-4 h-4"></i>
+                            <div class="shadow-sm flex items-center justify-center group-hover:scale-110 group-hover:bg-orange-500 transition-all duration-300" style="width: 28px; height: 28px; background-color: #ea580c !important; border: none !important; border-radius: 4px !important;">
+                                <i data-lucide="message-square-plus" class="w-3.5 h-3.5" style="color: #ffffff !important;"></i>
                             </div>
                             <div>
                                 <h4 class="text-xs font-black text-gray-900 uppercase tracking-widest dark:text-white transition-colors group-hover:text-orange-600">Send New Message</h4>
@@ -128,18 +133,18 @@
                             @csrf
                             <div class="mb-3">
                                 <textarea name="message" rows="2" required
-                                    style="border: 1.5px solid #94a3b8 !important;"
-                                    class="w-full px-3 py-2 rounded bg-white text-xs focus:outline-none focus:ring-2 focus:ring-orange-400/20 focus:border-orange-500 transition-all shadow-sm dark:bg-gray-900 dark:border-gray-700 dark:text-white"
+                                    style="border: 1.5px solid #94a3b8 !important; border-radius: 4px !important;"
+                                    class="w-full px-3 py-2 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-orange-400/20 focus:border-orange-500 transition-all shadow-sm dark:bg-gray-900 dark:border-gray-700 dark:text-white"
                                     placeholder="Write your message to the customer..."></textarea>
                             </div>
                             <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                                <label for="has_gift" style="display: flex !important; flex-direction: row !important; align-items: center !important; justify-content: center !important; gap: 6px !important; white-space: nowrap !important; margin: 0 !important; width: 100% !important;" class="sm:col-span-1 bg-white text-orange-700 px-4 py-2 rounded border border-orange-200 text-[10px] font-black uppercase tracking-widest cursor-pointer hover:bg-orange-50 transition shadow-sm">
+                                <label for="has_gift" style="display: flex !important; flex-direction: row !important; align-items: center !important; justify-content: center !important; gap: 6px !important; white-space: nowrap !important; margin: 0 !important; width: 100% !important; border-radius: 4px !important;" class="sm:col-span-1 bg-white text-orange-700 px-4 py-2 border border-orange-200 text-[10px] font-black uppercase tracking-widest cursor-pointer hover:bg-orange-50 transition shadow-sm">
                                     <input type="checkbox" name="has_gift" id="has_gift" value="1" class="w-3.5 h-3.5 text-orange-500 border-orange-300 rounded focus:ring-orange-500 cursor-pointer" style="margin: 0 !important;">
                                     <i data-lucide="gift" class="w-3.5 h-3.5"></i>
                                     <span>Send with Gift</span>
                                 </label>
-                                <button type="submit" style="width: 100% !important; margin: 0 !important; display: block !important;"
-                                    class="sm:col-span-2 py-2 bg-gray-900 text-white rounded font-black text-[10px] uppercase tracking-widest hover:bg-[#FF6A00] transition-all duration-300 shadow-md shadow-gray-200 hover:shadow-orange-200">
+                                <button type="submit" style="width: 100% !important; margin: 0 !important; display: block !important; border-radius: 4px !important;"
+                                    class="sm:col-span-2 py-2 bg-gray-900 text-white font-black text-[10px] uppercase tracking-widest hover:bg-[#FF6A00] transition-all duration-300 shadow-md shadow-gray-200 hover:shadow-orange-200">
                                     Send Message
                                 </button>
                             </div>
@@ -149,12 +154,12 @@
                 @endif
 
                 <!-- Message History Accordion -->
-                <div x-data="{ showHistory: false }" class="bg-white rounded border border-gray-200 shadow-sm overflow-hidden dark:bg-gray-800 dark:border-gray-700 min-w-0 flex flex-col h-fit transition-all duration-300">
+                <div x-data="{ showHistory: false }" class="bg-white border border-gray-200 shadow-sm overflow-hidden dark:bg-gray-800 dark:border-gray-700 min-w-0 flex flex-col h-fit transition-all duration-300" style="border-radius: 4px !important;">
                     <!-- Toggle Button -->
                     <button type="button" @click="showHistory = !showHistory" class="w-full p-4 flex items-center justify-between hover:bg-orange-50/50 transition-colors cursor-pointer group text-left border-b border-transparent outline-none" :class="showHistory ? 'border-gray-100 bg-orange-50/30' : ''">
                         <div class="flex items-center gap-3">
-                            <div class="w-9 h-9 rounded-full bg-orange-100 text-orange-600 flex items-center justify-center group-hover:scale-110 group-hover:bg-orange-500 group-hover:text-white transition-all duration-300 shadow-sm border border-orange-200">
-                                <i data-lucide="history" class="w-4 h-4"></i>
+                            <div class="shadow-sm flex items-center justify-center group-hover:scale-110 group-hover:bg-orange-500 transition-all duration-300" style="width: 28px; height: 28px; background-color: #ea580c !important; border: none !important; border-radius: 4px !important;">
+                                <i data-lucide="history" class="w-3.5 h-3.5" style="color: #ffffff !important;"></i>
                             </div>
                             <div>
                                 <h4 class="text-xs font-black text-gray-900 uppercase tracking-widest dark:text-white transition-colors group-hover:text-orange-600">Communication History <span class="text-gray-400">({{ $customer->messages->count() }})</span></h4>
@@ -178,7 +183,7 @@
                          class="p-4 sm:p-5 bg-gray-50/30">
                         <div class="space-y-4 max-h-[450px] overflow-y-auto pr-2 custom-scrollbar">
                             @forelse($customer->messages as $msg)
-                            <div class="p-4 sm:p-5 rounded bg-gray-50 border border-gray-200 dark:bg-gray-900 dark:border-gray-700 relative group transition-all hover:border-orange-200">
+                            <div class="p-4 sm:p-5 bg-gray-50 border border-gray-200 dark:bg-gray-900 dark:border-gray-700 relative group transition-all hover:border-orange-200" style="border-radius: 4px !important;">
                                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
                                     <span class="text-[10px] font-black text-orange-500 uppercase tracking-widest flex items-center gap-1.5">
                                         <span class="w-1.5 h-1.5 rounded-full bg-orange-500"></span>
@@ -214,7 +219,7 @@
 
             <!-- Orders History -->
             <div class="lg:col-span-2 min-w-0">
-                <div class="bg-white rounded border border-gray-200 shadow-sm overflow-hidden dark:bg-gray-800 dark:border-gray-700">
+                <div class="bg-white border border-gray-200 shadow-sm overflow-hidden dark:bg-gray-800 dark:border-gray-700" style="border-radius: 4px !important;">
                     <div class="px-5 py-3 border-b border-gray-100 bg-white">
                         <span class="text-[10px] font-black text-gray-900 uppercase tracking-widest">
                             Order History <span class="text-gray-400">({{ $customer->orders->count() }})</span>
@@ -266,8 +271,8 @@
                                         </td>
                                         <td class="px-4 py-6 pr-6">
                                             <div class="flex items-center justify-end">
-                                                <a href="{{ route('admin.orders.show', $order) }}" class="w-8 h-8 rounded bg-blue-50 text-blue-600 flex items-center justify-center hover:bg-blue-600 hover:text-white transition shadow-sm" title="View Order">
-                                                    <i data-lucide="eye" class="w-4 h-4"></i>
+                                                <a href="{{ route('admin.orders.show', $order) }}" class="w-8 h-8 text-white flex items-center justify-center transition shadow-sm cursor-pointer" style="background-color: #3b82f6 !important; border: none !important; border-radius: 4px !important;" title="View Order">
+                                                    <i data-lucide="eye" class="w-4 h-4" style="color: #ffffff !important;"></i>
                                                 </a>
                                             </div>
                                         </td>

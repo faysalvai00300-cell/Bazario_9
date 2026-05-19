@@ -337,10 +337,10 @@
                         <td class="px-2 py-8 text-[12px] font-bold text-gray-400 no-print">{{ ($orders->currentPage() - 1) * $orders->perPage() + $index + 1 }}</td>
                         <td class="px-4 py-8 no-print">
                             <div class="flex items-center gap-2">
-                                <a href="{{ route('admin.orders.show', $order) }}" class="w-8 h-8 rounded bg-blue-50 text-blue-600 flex items-center justify-center hover:bg-blue-600 hover:text-white transition shadow-sm" title="View"><i data-lucide="eye" class="w-4 h-4"></i></a>
+                                <a href="{{ route('admin.orders.show', $order) }}" class="w-8 h-8 flex items-center justify-center text-white transition shadow-sm" style="background-color: #3b82f6 !important; border: none !important; border-radius: 4px !important;" title="View"><i data-lucide="eye" class="w-4 h-4" style="color: #ffffff !important;"></i></a>
                                 <div class="relative" x-data="{ open: false }">
-                                    <button @click="open = !open" class="w-8 h-8 rounded bg-indigo-50 text-indigo-600 flex items-center justify-center hover:bg-indigo-600 hover:text-white transition shadow-sm" title="Quick Status">
-                                        <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+                                    <button @click="open = !open" class="w-8 h-8 flex items-center justify-center text-white transition shadow-sm border-none cursor-pointer" style="background-color: #10b981 !important; border: none !important; border-radius: 4px !important;" title="Quick Status">
+                                        <i data-lucide="refresh-cw" class="w-4 h-4" style="color: #ffffff !important;"></i>
                                     </button>
                                     <div x-show="open" @click.away="open = false" x-cloak class="absolute left-0 mt-2 w-40 bg-white rounded shadow-2xl border border-gray-100 z-[2000] py-2">
                                         @foreach(['pending', 'confirmed', 'processing', 'shipped', 'delivered', 'cancelled', 'returned'] as $st)
@@ -354,7 +354,7 @@
                                 </div>
                                 <form action="{{ route('admin.orders.destroy', $order) }}" method="POST" onsubmit="return confirm('Delete this order?')" class="inline">
                                     @csrf @method('DELETE')
-                                    <button type="submit" class="w-8 h-8 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center hover:bg-rose-600 hover:text-white transition shadow-sm" title="Delete"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                                    <button type="submit" class="w-8 h-8 flex items-center justify-center text-white transition shadow-sm border-none cursor-pointer" style="background-color: #ef4444 !important; border: none !important; border-radius: 4px !important;" title="Delete"><i data-lucide="trash-2" class="w-4 h-4" style="color: #ffffff !important;"></i></button>
                                 </form>
                             </div>
                         </td>
@@ -396,16 +396,16 @@
                                         <form action="{{ route('admin.ip-blocks.destroy', $blockedIps[$order->ip_address]) }}" method="POST">
                                             @csrf
                                             @method('DELETE')
-                                            <button type="submit" class="text-white text-[9px] px-1 py-0.5 rounded flex items-center justify-center gap-0.5 transition font-black uppercase tracking-tighter shadow-sm" style="background-color: #10b981; width: 75px; white-space: nowrap;">
-                                                <i data-lucide="shield" class="w-2.5 h-2.5"></i> Unblock IP
+                                            <button type="submit" class="text-white text-[9px] px-1 py-0.5 flex items-center justify-center gap-0.5 transition font-black uppercase tracking-tighter shadow-sm border-none cursor-pointer" style="background-color: #10b981 !important; border-radius: 4px !important; width: 75px; white-space: nowrap;">
+                                                <i data-lucide="shield" class="w-2.5 h-2.5" style="color: #ffffff !important;"></i> Unblock IP
                                             </button>
                                         </form>
                                     @else
                                         <form action="{{ route('admin.ip-blocks.store') }}" method="POST">
                                             @csrf
                                             <input type="hidden" name="ip_address" value="{{ $order->ip_address }}">
-                                            <button type="submit" class="bg-rose-500 text-white text-[9px] px-1 py-0.5 rounded flex items-center justify-center gap-0.5 transition font-black uppercase tracking-tighter" style="width: 75px; white-space: nowrap;">
-                                                <i data-lucide="shield-off" class="w-2.5 h-2.5"></i> Block IP
+                                            <button type="submit" class="text-white text-[9px] px-1 py-0.5 flex items-center justify-center gap-0.5 transition font-black uppercase tracking-tighter border-none cursor-pointer" style="background-color: #ef4444 !important; border-radius: 4px !important; width: 75px; white-space: nowrap;">
+                                                <i data-lucide="shield-off" class="w-2.5 h-2.5" style="color: #ffffff !important;"></i> Block IP
                                             </button>
                                         </form>
                                     @endif
@@ -416,17 +416,17 @@
                         </td>
                         <td class="px-4 py-8 text-center">
                             <button @click="openNote('{{ $order->id }}', 'notes', {{ json_encode($order->notes) }})" 
-                                    class="text-[10px] font-black px-3 py-1.5 rounded transition border shadow-sm
-                                    {{ $order->notes ? 'bg-sky-50 text-sky-600 border-sky-200' : 'bg-white border-gray-200 text-gray-400 hover:bg-gray-50' }}">
-                                <i data-lucide="{{ $order->notes ? 'file-text' : 'plus' }}" class="w-3 h-3 inline mr-1"></i>
+                                    class="text-[10px] font-black px-3 py-1.5 transition shadow-sm cursor-pointer"
+                                    style="{{ $order->notes ? 'background-color: #0ea5e9 !important; color: #ffffff !important; border: none !important; border-radius: 4px !important;' : 'background-color: #ffffff !important; border: 1px solid #cbd5e1 !important; color: #64748b !important; border-radius: 4px !important;' }}">
+                                <i data-lucide="{{ $order->notes ? 'file-text' : 'plus' }}" class="w-3 h-3 inline mr-1" style="{{ $order->notes ? 'color: #ffffff !important;' : '' }}"></i>
                                 {{ $order->notes ? 'View' : 'Add' }}
                             </button>
                         </td>
                         <td class="px-4 py-8 text-center">
                             <button @click="openNote('{{ $order->id }}', 'admin_note', {{ json_encode($order->admin_note) }})" 
-                                    class="text-[10px] font-black px-3 py-1.5 rounded transition border shadow-sm
-                                    {{ $order->admin_note ? 'bg-amber-50 text-amber-600 border-amber-200' : 'bg-white border-gray-200 text-gray-400 hover:bg-gray-50' }}">
-                                <i data-lucide="{{ $order->admin_note ? 'shield-check' : 'plus' }}" class="w-3 h-3 inline mr-1"></i>
+                                    class="text-[10px] font-black px-3 py-1.5 transition shadow-sm cursor-pointer"
+                                    style="{{ $order->admin_note ? 'background-color: #f59e0b !important; color: #ffffff !important; border: none !important; border-radius: 4px !important;' : 'background-color: #ffffff !important; border: 1px solid #cbd5e1 !important; color: #64748b !important; border-radius: 4px !important;' }}">
+                                <i data-lucide="{{ $order->admin_note ? 'shield-check' : 'plus' }}" class="w-3 h-3 inline mr-1" style="{{ $order->admin_note ? 'color: #ffffff !important;' : '' }}"></i>
                                 {{ $order->admin_note ? 'View' : 'Add' }}
                             </button>
                         </td>
@@ -467,11 +467,11 @@
                                             $trackingUrl = "https://merchant.pathao.com/tracking/" . $order->courier_tracking_id;
                                         }
                                     @endphp
-                                    <a href="{{ $trackingUrl }}" target="_blank" class="bg-indigo-600 text-white text-[10px] font-black px-4 py-1.5 rounded-lg flex items-center justify-center gap-1.5 hover:bg-indigo-700 transition shadow-lg shadow-indigo-600/20">
+                                    <a href="{{ $trackingUrl }}" target="_blank" class="bg-indigo-600 text-white text-[10px] font-black px-4 py-1.5 flex items-center justify-center gap-1.5 hover:bg-indigo-700 transition shadow-lg shadow-indigo-600/20" style="border-radius: 4px !important;">
                                         <i data-lucide="map-pinned" class="w-3 h-3 text-white"></i> Track
                                     </a>
                                 @else
-                                    <button class="bg-gray-50 text-gray-300 text-[10px] font-black px-4 py-1.5 rounded-lg flex items-center justify-center gap-1.5 border border-gray-100 cursor-not-allowed">
+                                    <button class="bg-gray-50 text-gray-300 text-[10px] font-black px-4 py-1.5 flex items-center justify-center gap-1.5 border border-gray-100 cursor-not-allowed" style="border-radius: 4px !important;">
                                         <i data-lucide="map-pin-off" class="w-3 h-3"></i> Track
                                     </button>
                                 @endif
@@ -498,22 +498,23 @@
                                                     alert('Could not connect to server.');
                                                 })" 
                                         :disabled="checking"
-                                        class="bg-indigo-50 text-indigo-600 text-[10px] font-black px-3 py-1.5 rounded border border-indigo-100 hover:bg-indigo-600 hover:text-white transition flex items-center gap-1.5 shadow-sm disabled:opacity-50">
+                                        class="text-white text-[10px] font-black px-3 py-1.5 flex items-center gap-1.5 shadow-sm disabled:opacity-50 transition border-none cursor-pointer"
+                                        style="background-color: #6366f1 !important; border-radius: 4px !important;">
                                     <template x-if="checking">
-                                        <i data-lucide="refresh-cw" class="w-3 h-3 animate-spin text-indigo-600 group-hover:text-white"></i>
+                                        <i data-lucide="refresh-cw" class="w-3 h-3 animate-spin text-white"></i>
                                     </template>
                                     <template x-if="!checking">
-                                        <i data-lucide="shield-check" class="w-3 h-3"></i>
+                                        <i data-lucide="shield-check" class="w-3 h-3" style="color: #ffffff !important;"></i>
                                     </template>
                                     <span x-text="checking ? 'Checking...' : 'Check Fraud'"></span>
                                 </button>
                                 
                                 <!-- Result Display (Compact) -->
                                 <div x-show="checked" x-cloak class="flex items-center gap-1 animate-in fade-in zoom-in duration-300">
-                                    <div class="flex items-center bg-emerald-50 border border-emerald-100 px-1.5 py-0.5 rounded shadow-sm">
+                                    <div class="flex items-center bg-emerald-50 border border-emerald-100 px-1.5 py-0.5 rounded shadow-sm" style="border-radius: 4px !important;">
                                         <span class="text-[9px] font-black text-emerald-600 uppercase" x-text="'S:' + fraudData?.rate + '%'"></span>
                                     </div>
-                                    <div class="flex items-center bg-rose-50 border border-rose-100 px-1.5 py-0.5 rounded shadow-sm">
+                                    <div class="flex items-center bg-rose-50 border border-rose-100 px-1.5 py-0.5 rounded shadow-sm" style="border-radius: 4px !important;">
                                         <span class="text-[9px] font-black text-rose-600 uppercase" x-text="'R:' + fraudData?.return_count"></span>
                                     </div>
                                 </div>

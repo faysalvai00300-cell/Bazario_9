@@ -256,13 +256,18 @@ class SettingController extends Controller
     public function seoUpdate(Request $request)
     {
         $request->validate([
-            'seo_meta_title' => 'nullable|string|max:255',
-            'seo_meta_description' => 'nullable|string',
-            'seo_meta_keywords' => 'nullable|string',
-            'custom_html_tags' => 'nullable|string',
+            'seo_meta_title'           => 'nullable|string|max:255',
+            'seo_meta_description'     => 'nullable|string|max:500',
+            'seo_meta_keywords'        => 'nullable|string|max:1000',
+            'google_site_verification' => 'nullable|string|max:255',
+            'bing_site_verification'   => 'nullable|string|max:255',
+            'custom_html_tags'         => 'nullable|string',
         ]);
 
-        $data = $request->only(['seo_meta_title', 'seo_meta_description', 'seo_meta_keywords', 'custom_html_tags']);
+        $data = $request->only([
+            'seo_meta_title', 'seo_meta_description', 'seo_meta_keywords',
+            'google_site_verification', 'bing_site_verification', 'custom_html_tags',
+        ]);
 
         $settings = Setting::first();
         if (!$settings) {
@@ -272,7 +277,7 @@ class SettingController extends Controller
         }
 
         Cache::forget('site_settings');
-        return back()->with('success', 'Global SEO Settings updated successfully.');
+        return back()->with('success', 'SEO settings updated successfully.');
     }
 
     public function announcementIndex()

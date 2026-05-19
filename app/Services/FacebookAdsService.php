@@ -129,6 +129,7 @@ class FacebookAdsService
             case '30': return 'last_30d';
             case 'this_month': return 'this_month';
             case 'last_month': return 'last_month';
+            case 'lifetime': return 'lifetime';
             default: return 'last_7d';
         }
     }

@@ -97,7 +97,7 @@
     .premium-header-card {
         display: block !important;
         padding: 16px 20px !important;
-        border-radius: 8px !important;
+        border-radius: 4px !important;
         margin-bottom: 24px !important;
         box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02) !important;
         transition: all 0.2s ease-in-out !important;
@@ -189,10 +189,10 @@
     @endif
 
     {{-- ===== PREMIUM TOP BANNER HEADER (SHARP 4PX CORNERS) ===== --}}
-    <div class="bg-white border border-gray-100 rounded p-5 shadow-sm mb-6 flex flex-wrap items-center justify-between gap-4">
+    <div class="bg-white border border-gray-100 p-5 shadow-sm mb-6 flex flex-wrap items-center justify-between gap-4" style="border-radius: 4px !important;">
         <div class="flex items-center gap-4">
-            <div class="w-12 h-12 bg-orange-50 text-[#FF6A00] rounded flex items-center justify-center border border-orange-100">
-                <i data-lucide="sliders" class="w-6 h-6"></i>
+            <div class="shadow-sm" style="width: 48px; height: 48px; background-color: #FF6A00 !important; border: none !important; border-radius: 4px !important; display: flex; align-items: center; justify-content: center; shrink-0: 0;">
+                <i data-lucide="sliders" style="width: 20px; height: 20px; color: #ffffff !important;"></i>
             </div>
             <div>
                 <h2 class="text-lg font-black text-gray-900 uppercase tracking-tight leading-none">Store Preferences</h2>
@@ -201,10 +201,10 @@
         </div>
         
         <div class="flex items-center gap-3">
-            <button type="button" onclick="location.reload()" class="w-10 h-10 bg-slate-50 hover:bg-slate-100 text-slate-500 rounded flex items-center justify-center transition border border-gray-200 shadow-sm cursor-pointer" title="Reload Settings">
+            <button type="button" onclick="location.reload()" class="w-10 h-10 bg-slate-50 hover:bg-slate-100 text-slate-500 flex items-center justify-center transition border border-gray-200 shadow-sm cursor-pointer" style="border-radius: 4px !important;" title="Reload Settings">
                 <i data-lucide="refresh-cw" class="w-5 h-5"></i>
             </button>
-            <button type="button" @click="document.getElementById('form-' + activeTab).submit()" class="px-6 py-2.5 bg-[#FF6A00] hover:bg-orange-600 text-white rounded text-xs font-black uppercase tracking-widest transition shadow-md border-none cursor-pointer flex items-center gap-2">
+            <button type="button" @click="document.getElementById('form-' + activeTab).submit()" class="px-6 py-2.5 bg-[#FF6A00] hover:bg-orange-600 text-white text-xs font-black uppercase tracking-widest transition shadow-md border-none cursor-pointer flex items-center gap-2" style="border-radius: 4px !important;">
                 <i data-lucide="save" class="w-4 h-4"></i> Save Settings
             </button>
         </div>
@@ -324,8 +324,11 @@
                     @csrf
                     <!-- Premium Brand Header Box -->
                     <div class="premium-header-card header-card-general">
-                        <h3 style="color: #4c1d95 !important;">
-                            <i data-lucide="store" class="w-4 h-4 text-[#7c3aed]" style="color: #7c3aed !important;"></i> General Settings
+                        <h3 style="color: #4c1d95 !important;" class="flex items-center gap-2">
+                            <span class="shadow-sm flex items-center justify-center" style="width: 24px; height: 24px; background-color: #7c3aed !important; border: none !important; border-radius: 4px !important;">
+                                <i data-lucide="store" class="w-3.5 h-3.5" style="color: #ffffff !important;"></i>
+                            </span>
+                            General Settings
                         </h3>
                         <p style="color: #6b7280 !important;">Configure your main shop name, customer contact channels and whatsapp floating widget.</p>
                     </div>
@@ -373,8 +376,11 @@
                     @csrf
                     <!-- Premium Brand Header Box -->
                     <div class="premium-header-card header-card-payments">
-                        <h3 style="color: #9f1239 !important;">
-                            <i data-lucide="smartphone" class="w-4 h-4 text-[#e11d48]" style="color: #e11d48 !important;"></i> Mobile Payments
+                        <h3 style="color: #9f1239 !important;" class="flex items-center gap-2">
+                            <span class="shadow-sm flex items-center justify-center" style="width: 24px; height: 24px; background-color: #e11d48 !important; border: none !important; border-radius: 4px !important;">
+                                <i data-lucide="smartphone" class="w-3.5 h-3.5" style="color: #ffffff !important;"></i>
+                            </span>
+                            Mobile Payments
                         </h3>
                         <p style="color: #6b7280 !important;">Configure bKash & Nagad personal merchant phone numbers shown during purchase checkout.</p>
                     </div>
@@ -400,8 +406,11 @@
                 
                 <!-- Premium Brand Header Box -->
                 <div class="premium-header-card header-card-delivery">
-                    <h3 style="color: #065f46 !important;">
-                        <i data-lucide="truck" class="w-4 h-4 text-[#059669]" style="color: #059669 !important;"></i> Delivery Settings
+                    <h3 style="color: #065f46 !important;" class="flex items-center gap-2">
+                        <span class="shadow-sm flex items-center justify-center" style="width: 24px; height: 24px; background-color: #059669 !important; border: none !important; border-radius: 4px !important;">
+                            <i data-lucide="truck" class="w-3.5 h-3.5" style="color: #ffffff !important;"></i>
+                        </span>
+                        Delivery Settings
                     </h3>
                     <p style="color: #6b7280 !important;">Configure your shipping charges, free shipping threshold, and register custom delivery zones.</p>
                 </div>
@@ -481,7 +490,9 @@
                 <div class="bg-white rounded border border-gray-100 shadow-sm overflow-hidden">
                     <div class="px-6 py-4 border-b border-gray-100 bg-gray-50/50">
                         <h3 class="text-xs font-black text-gray-900 uppercase tracking-widest flex items-center gap-2">
-                            <i data-lucide="list" class="w-4 h-4 text-orange-500"></i>
+                            <span class="shadow-sm flex items-center justify-center" style="width: 24px; height: 24px; background-color: #FF6A00 !important; border: none !important; border-radius: 4px !important;">
+                                <i data-lucide="list" class="w-3.5 h-3.5" style="color: #ffffff !important;"></i>
+                            </span>
                             Active Custom Delivery Areas & Charges
                         </h3>
                     </div>
@@ -527,8 +538,11 @@
                     @method('PUT')
                     <!-- Premium Brand Header Box -->
                     <div class="premium-header-card header-card-seo">
-                        <h3 style="color: #0e7490 !important;">
-                            <i data-lucide="search" class="w-4 h-4 text-[#0891b2]" style="color: #0891b2 !important;"></i> Global SEO Settings
+                        <h3 style="color: #0e7490 !important;" class="flex items-center gap-2">
+                            <span class="shadow-sm flex items-center justify-center" style="width: 24px; height: 24px; background-color: #0891b2 !important; border: none !important; border-radius: 4px !important;">
+                                <i data-lucide="search" class="w-3.5 h-3.5" style="color: #ffffff !important;"></i>
+                            </span>
+                            Global SEO Settings
                         </h3>
                         <p style="color: #6b7280 !important;">Manage fallback search engine optimization and header code injections for your store.</p>
                     </div>
@@ -570,8 +584,11 @@
                     @csrf
                     <!-- Premium Brand Header Box -->
                     <div class="premium-header-card header-card-social">
-                        <h3 style="color: #0369a1 !important;">
-                            <i data-lucide="share-2" class="w-4 h-4 text-[#0284c7]" style="color: #0284c7 !important;"></i> Social Media Links
+                        <h3 style="color: #0369a1 !important;" class="flex items-center gap-2">
+                            <span class="shadow-sm flex items-center justify-center" style="width: 24px; height: 24px; background-color: #0284c7 !important; border: none !important; border-radius: 4px !important;">
+                                <i data-lucide="share-2" class="w-3.5 h-3.5" style="color: #ffffff !important;"></i>
+                            </span>
+                            Social Media Links
                         </h3>
                         <p style="color: #6b7280 !important;">Add Facebook Page, Instagram Profile, TikTok & Twitter URLs to display on the storefront footer.</p>
                     </div>
@@ -606,8 +623,11 @@
                     @csrf
                     <!-- Premium Brand Header Box -->
                     <div class="premium-header-card header-card-location">
-                        <h3 style="color: #4338ca !important;">
-                            <i data-lucide="map-pin" class="w-4 h-4 text-[#4338ca]" style="color: #4338ca !important;"></i> Store Address
+                        <h3 style="color: #4338ca !important;" class="flex items-center gap-2">
+                            <span class="shadow-sm flex items-center justify-center" style="width: 24px; height: 24px; background-color: #4338ca !important; border: none !important; border-radius: 4px !important;">
+                                <i data-lucide="map-pin" class="w-3.5 h-3.5" style="color: #ffffff !important;"></i>
+                            </span>
+                            Store Address
                         </h3>
                         <p style="color: #6b7280 !important;">Update your company physical billing address shown on invoice printable sheets.</p>
                     </div>
@@ -627,8 +647,11 @@
                     
                     <!-- Premium Brand Header Box -->
                     <div class="premium-header-card header-card-profile">
-                        <h3 style="color: #1e293b !important;">
-                            <i data-lucide="user-cog" class="w-4 h-4 text-[#475569]" style="color: #475569 !important;"></i> Admin Profile Settings
+                        <h3 style="color: #1e293b !important;" class="flex items-center gap-2">
+                            <span class="shadow-sm flex items-center justify-center" style="width: 24px; height: 24px; background-color: #475569 !important; border: none !important; border-radius: 4px !important;">
+                                <i data-lucide="user-cog" class="w-3.5 h-3.5" style="color: #ffffff !important;"></i>
+                            </span>
+                            Admin Profile Settings
                         </h3>
                         <p style="color: #6b7280 !important;">Update your login credentials, email address, display name, and avatar image.</p>
                     </div>
@@ -750,8 +773,11 @@
                     
                     <!-- Premium Brand Header Box -->
                     <div class="premium-header-card header-card-slider">
-                        <h3 style="color: #9a3412 !important;">
-                            <i data-lucide="monitor-play" class="w-4 h-4 text-[#ea580c]" style="color: #ea580c !important;"></i> Product Image Slider
+                        <h3 style="color: #9a3412 !important;" class="flex items-center gap-2">
+                            <span class="shadow-sm flex items-center justify-center" style="width: 24px; height: 24px; background-color: #ea580c !important; border: none !important; border-radius: 4px !important;">
+                                <i data-lucide="monitor-play" class="w-3.5 h-3.5" style="color: #ffffff !important;"></i>
+                            </span>
+                            Product Image Slider
                         </h3>
                         <p style="color: #6b7280 !important;">Configure how product images slide automatically on product cards.</p>
                     </div>

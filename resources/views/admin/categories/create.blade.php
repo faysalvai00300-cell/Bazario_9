@@ -3,14 +3,19 @@
 @section('content')
 
 <div class="mb-6 flex items-center justify-between">
-    <h2 class="text-xl font-bold text-gray-900 dark:text-white flex items-center gap-2">
-        Add New Category 
-        @if(request('target_page'))
-            <span class="text-sm px-3 py-1 bg-cyan-100 text-cyan-700 rounded-none dark:bg-cyan-900/30 dark:text-cyan-400 border border-cyan-200 dark:border-cyan-800">
-                Category Page {{ request('target_page') }}
-            </span>
-        @endif
-    </h2>
+    <div class="flex items-center gap-3">
+        <div class="shadow-sm" style="width: 36px; height: 36px; background-color: #FF6A00 !important; border: none !important; border-radius: 4px !important; display: flex; align-items: center; justify-content: center; shrink-0: 0;">
+            <i data-lucide="plus-circle" style="width: 16px; height: 16px; color: #ffffff !important;"></i>
+        </div>
+        <h2 class="text-xl font-bold text-gray-900 dark:text-white flex items-center gap-2">
+            Add New Category 
+            @if(request('target_page'))
+                <span class="text-sm px-3 py-1 bg-cyan-100 text-cyan-700 dark:bg-cyan-900/30 dark:text-cyan-400 border border-cyan-200 dark:border-cyan-800" style="border-radius: 4px !important;">
+                    Category Page {{ request('target_page') }}
+                </span>
+            @endif
+        </h2>
+    </div>
     <a href="{{ route('admin.categories.index', request()->has('target_page') ? ['target_page' => request('target_page')] : []) }}" class="text-sm text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-300 flex items-center gap-1 group">
         <i data-lucide="arrow-left" class="w-4 h-4 group-hover:-translate-x-1 transition-transform"></i> Back to List
     </a>
@@ -62,8 +67,11 @@
             </div>
 
             <div class="pt-4 border-t border-gray-200 dark:border-gray-700">
-                <h4 class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-3 flex items-center gap-2">
-                   <i data-lucide="layout" class="w-4 h-4"></i> Homepage Position
+                <h4 class="text-[11px] font-black text-gray-700 uppercase tracking-wider mb-4 flex items-center gap-2">
+                   <span class="shadow-sm flex items-center justify-center" style="width: 24px; height: 24px; background-color: #3b82f6 !important; border: none !important; border-radius: 4px !important;">
+                       <i data-lucide="layout" class="w-3.5 h-3.5" style="color: #ffffff !important;"></i>
+                   </span>
+                   Homepage Position
                 </h4>
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                     <div>
@@ -174,8 +182,11 @@
 
     <!-- Linked Products Selection -->
     <div x-data="linkedProductsHandler()" class="mt-8 pt-6 border-t border-gray-200 dark:border-gray-700">
-        <h3 class="text-sm font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
-            <i data-lucide="link" class="w-4 h-4"></i> Linked Products (Many-to-Many)
+        <h3 class="text-xs font-bold text-gray-700 dark:text-white uppercase tracking-wider mb-4 flex items-center gap-2">
+            <span class="shadow-sm flex items-center justify-center" style="width: 24px; height: 24px; background-color: #7b3fc4 !important; border: none !important; border-radius: 4px !important;">
+                <i data-lucide="link" class="w-3.5 h-3.5" style="color: #ffffff !important;"></i>
+            </span>
+            Linked Products (Many-to-Many)
         </h3>
 
         <!-- Search Input -->
@@ -248,7 +259,7 @@
 
     <!-- Bottom Action Button -->
     <div class="mt-8 pt-6 border-t border-gray-200 dark:border-gray-700 flex justify-end">
-        <button type="submit" class="bg-[#FF6A00] hover:bg-[#FF7A1A] text-white px-12 py-3 rounded-none font-bold transition-all shadow-lg shadow-orange-500/20 flex items-center gap-2 transform active:scale-95 text-sm">
+        <button type="submit" class="bg-[#FF6A00] hover:bg-[#FF7A1A] text-white px-12 py-3 font-bold transition-all shadow-lg shadow-orange-500/20 flex items-center gap-2 transform active:scale-95 text-sm" style="border-radius: 4px !important;">
             <i data-lucide="save" class="w-5 h-5"></i> SAVE CATEGORY
         </button>
     </div>

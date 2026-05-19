@@ -142,13 +142,13 @@
                             </td>
                             <td class="px-4 py-4 text-right">
                                 <div class="flex justify-end gap-1">
-                                    <a href="{{ route('admin.categories.edit', $category) }}" class="w-8 h-8 flex items-center justify-center text-blue-600 bg-blue-50 border border-blue-100 hover:bg-blue-600 hover:text-white rounded transition" title="Edit">
-                                        <i data-lucide="edit" class="w-4 h-4"></i>
+                                    <a href="{{ route('admin.categories.edit', $category) }}" class="w-8 h-8 flex items-center justify-center text-white transition shadow-sm" style="background-color: #3b82f6 !important; border: none !important; border-radius: 4px !important;" title="Edit">
+                                        <i data-lucide="edit" class="w-4 h-4" style="color: #ffffff !important;"></i>
                                     </a>
                                     <form action="{{ route('admin.categories.destroy', $category) }}" method="POST" onsubmit="return confirm('Are you sure?')">
                                         @csrf @method('DELETE')
-                                        <button type="submit" class="w-8 h-8 flex items-center justify-center text-rose-500 bg-rose-50 border border-rose-100 hover:bg-rose-600 hover:text-white rounded transition" title="Delete">
-                                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                        <button type="submit" class="w-8 h-8 flex items-center justify-center text-white transition shadow-sm border-none cursor-pointer" style="background-color: #ef4444 !important; border: none !important; border-radius: 4px !important;" title="Delete">
+                                            <i data-lucide="trash-2" class="w-4 h-4" style="color: #ffffff !important;"></i>
                                         </button>
                                     </form>
                                 </div>

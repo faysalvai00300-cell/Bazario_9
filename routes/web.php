@@ -59,6 +59,9 @@ Route::get('/faq', [PagesController::class, 'faq'])->name('pages.faq');
 Route::get('/contact-us', [PagesController::class, 'contactUs'])->name('pages.contact-us');
 Route::post('/newsletter', [PagesController::class, 'newsletterSub'])->name('newsletter.subscribe');
 
+// Campaign Landing Pages
+Route::get('/campaign/{slug}', [\App\Http\Controllers\LandingPageController::class, 'show'])->name('landing-page.show');
+
 // ============================
 // AUTH ROUTES (Password Based)
 // ============================
@@ -292,9 +295,21 @@ Route::prefix('admin')->name('admin.')->group(function() {
         Route::get('/manual-fraud-check', [\App\Http\Controllers\Admin\OrderController::class, 'manualFraudCheckIndex'])->name('manual-fraud-check.index');
         Route::get('/manual-fraud-check/api', [\App\Http\Controllers\Admin\OrderController::class, 'manualFraudCheckApi'])->name('manual-fraud-check.api');
 
+        // Landing Pages (Campaign Pages)
+        Route::resource('/landing-pages', \App\Http\Controllers\Admin\LandingPageController::class);
+
         // Instruction Guide
         Route::get('/guide', function() {
             return view('admin.guide');
         })->name('guide');
+
+        // Error Log Viewer (Super Admin Only)
+        Route::get('/error-log', [\App\Http\Controllers\Admin\ErrorLogController::class, 'index'])->name('error-log.index');
+        Route::post('/error-log/clear', [\App\Http\Controllers\Admin\ErrorLogController::class, 'clear'])->name('error-log.clear');
+        Route::get('/error-log/download', [\App\Http\Controllers\Admin\ErrorLogController::class, 'download'])->name('error-log.download');
+
+        // Sitemap Management
+        Route::get('/sitemap', [\App\Http\Controllers\Admin\SitemapManagementController::class, 'index'])->name('sitemap.index');
+        Route::post('/sitemap/generate', [\App\Http\Controllers\Admin\SitemapManagementController::class, 'generate'])->name('sitemap.generate');
     });
 });

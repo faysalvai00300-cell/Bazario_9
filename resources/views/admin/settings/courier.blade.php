@@ -161,8 +161,8 @@
                     <!-- Card Header -->
                     <div class="courier-header-card header-courier-primary">
                         <div class="flex items-center gap-3">
-                            <div class="w-9 h-9 rounded flex items-center justify-center border" style="background-color: #ede9fe !important; border-color: #ddd6fe !important; color: #7c3aed !important;">
-                                <i data-lucide="truck" class="w-4.5 h-4.5" style="color: #7c3aed !important;"></i>
+                            <div class="w-9 h-9 rounded flex items-center justify-center text-white" style="background-color: #7c3aed !important; border: none !important;">
+                                <i data-lucide="truck" class="w-4.5 h-4.5" style="color: #ffffff !important;"></i>
                             </div>
                             <div>
                                 <h3 style="color: #4c1d95 !important;">Primary Courier</h3>
@@ -363,8 +363,8 @@
                     <!-- Card Header -->
                     <div class="courier-header-card header-courier-steadfast">
                         <div class="flex items-center gap-3">
-                            <div class="w-9 h-9 rounded flex items-center justify-center border" style="background-color: #e0f7fa !important; border-color: #b2ebf2 !important; color: #0891b2 !important;">
-                                <i data-lucide="zap" class="w-4.5 h-4.5" style="color: #0891b2 !important;"></i>
+                            <div class="w-9 h-9 rounded flex items-center justify-center text-white" style="background-color: #0891b2 !important; border: none !important;">
+                                <i data-lucide="zap" class="w-4.5 h-4.5" style="color: #ffffff !important;"></i>
                             </div>
                             <div>
                                 <h3 style="color: #0e7490 !important;">Steadfast API Settings</h3>
@@ -413,8 +413,8 @@
                     <!-- Card Header -->
                     <div class="courier-header-card header-courier-redx">
                         <div class="flex items-center gap-3">
-                            <div class="w-9 h-9 rounded flex items-center justify-center border" style="background-color: #ffedd5 !important; border-color: #fed7aa !important; color: #ea580c !important;">
-                                <i data-lucide="box" class="w-4.5 h-4.5" style="color: #ea580c !important;"></i>
+                            <div class="w-9 h-9 rounded flex items-center justify-center text-white" style="background-color: #ea580c !important; border: none !important;">
+                                <i data-lucide="box" class="w-4.5 h-4.5" style="color: #ffffff !important;"></i>
                             </div>
                             <div>
                                 <h3 style="color: #9a3412 !important;">RedX API Settings</h3>
@@ -464,8 +464,8 @@
                     <!-- Card Header -->
                     <div class="courier-header-card header-courier-pathao">
                         <div class="flex items-center gap-3">
-                            <div class="w-9 h-9 rounded flex items-center justify-center border" style="background-color: #fef3c7 !important; border-color: #fde68a !important; color: #d97706 !important;">
-                                <i data-lucide="navigation" class="w-4.5 h-4.5" style="color: #d97706 !important;"></i>
+                            <div class="w-9 h-9 rounded flex items-center justify-center text-white" style="background-color: #d97706 !important; border: none !important;">
+                                <i data-lucide="navigation" class="w-4.5 h-4.5" style="color: #ffffff !important;"></i>
                             </div>
                             <div>
                                 <h3 style="color: #92400e !important;">Pathao API Settings</h3>

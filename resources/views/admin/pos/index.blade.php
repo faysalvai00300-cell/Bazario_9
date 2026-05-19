@@ -57,8 +57,8 @@
     {{-- Top Bar --}}
     <div id="pos-topbar">
         <div style="display:flex;align-items:center;gap:10px;">
-            <div style="width:38px;height:38px;background:linear-gradient(135deg,#7b3fc4,#4f46e5);border-radius:11px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(79,70,229,.3)">
-                <svg style="width:18px;height:18px;" fill="none" stroke="#fff" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+            <div class="shadow-sm" style="width: 36px; height: 36px; background-color: #7b3fc4 !important; border: none !important; border-radius: 4px !important; display: flex; align-items: center; justify-content: center; shrink-0: 0;">
+                <i data-lucide="shopping-cart" style="width: 16px; height: 16px; color: #ffffff !important;"></i>
             </div>
             <div>
                 <div style="font-weight:900;font-size:14px;color:#111;">Point of Sale</div>
@@ -141,7 +141,7 @@
         <div id="pos-cart-panel">
             <div id="cart-header">
                 <div style="display:flex;align-items:center;gap:8px;">
-                    <svg style="width:16px;height:16px;color:#7b3fc4;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+                    <i data-lucide="shopping-cart" style="width: 15px; height: 15px; color: #7b3fc4 !important;"></i>
                     <span style="font-weight:900;font-size:14px;color:#111;">Current Order</span>
                     <span x-show="cart.length>0" x-text="cart.length"
                         style="background:#7b3fc4;color:#fff;font-size:10px;font-weight:900;min-width:20px;height:20px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;padding:0 4px;"></span>

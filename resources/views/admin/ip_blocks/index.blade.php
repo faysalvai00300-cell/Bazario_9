@@ -42,8 +42,10 @@
         <!-- Left Side: Block Form Card (Settings Accent Style) -->
         <div class="lg:col-span-1">
             <div class="bg-white border border-gray-200 border-t-4 border-t-[#e11d48] rounded shadow-sm p-6 space-y-6">
-                <h3 class="text-xs font-black text-gray-900 uppercase tracking-widest flex items-center gap-2 pb-3 border-b border-gray-100">
-                    <i data-lucide="shield-alert" class="w-4 h-4 text-red-600"></i>
+                <h3 class="text-xs font-black text-gray-900 uppercase tracking-widest flex items-center gap-2.5 pb-3 border-b border-gray-100">
+                    <div class="w-8 h-8 rounded flex items-center justify-center text-white shrink-0 shadow-sm" style="background-color: #e11d48 !important; border: none !important; border-radius: 4px !important;">
+                        <i data-lucide="shield-alert" class="w-4.5 h-4.5" style="color: #ffffff !important;"></i>
+                    </div>
                     Block New IP Address
                 </h3>
                 
@@ -75,8 +77,10 @@
                 
                 <!-- Card Header -->
                 <div class="px-6 py-4 border-b border-gray-200 bg-gray-50/50 flex items-center justify-between">
-                    <h3 class="text-xs font-black text-gray-900 uppercase tracking-widest flex items-center gap-2">
-                        <i data-lucide="shield-x" class="w-4 h-4 text-red-600"></i>
+                    <h3 class="text-xs font-black text-gray-900 uppercase tracking-widest flex items-center gap-2.5">
+                        <div class="w-8 h-8 rounded flex items-center justify-center text-white shrink-0 shadow-sm" style="background-color: #475569 !important; border: none !important; border-radius: 4px !important;">
+                            <i data-lucide="shield-x" class="w-4.5 h-4.5" style="color: #ffffff !important;"></i>
+                        </div>
                         Currently Blocked Addresses
                     </h3>
                     <span class="px-2.5 py-0.5 bg-red-50 border border-red-200 text-red-600 text-[10px] font-black rounded-full uppercase tracking-tighter shadow-sm">
@@ -124,8 +128,8 @@
                             <tr>
                                 <td colspan="4" class="px-6 py-16 text-center">
                                     <div class="flex flex-col items-center justify-center gap-2">
-                                        <div class="w-12 h-12 bg-emerald-50 rounded-full flex items-center justify-center mb-1">
-                                            <i data-lucide="shield-check" class="w-6 h-6 text-emerald-600"></i>
+                                        <div class="w-12 h-12 text-white rounded-full flex items-center justify-center shadow-md relative z-10" style="border-radius: 50% !important; background-color: #10b981 !important; border: none !important;">
+                                            <i data-lucide="shield-check" class="w-6 h-6" style="color: #ffffff !important;"></i>
                                         </div>
                                         <p class="text-sm font-bold text-gray-900">Security status clear</p>
                                         <p class="text-xs text-gray-400 italic font-medium">No IP addresses currently blocked.</p>

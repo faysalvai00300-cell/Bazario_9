@@ -10,9 +10,38 @@ use Illuminate\Support\Str;
 
 class MiddleBannerController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $banners = Banner::where('type', 'promo')->orderBy('sort_order')->get();
+        $query = Banner::where('type', 'promo');
+
+        if ($request->filled('search')) {
+            $search = $request->input('search');
+            $query->where(function($q) use ($search) {
+                $q->where('title', 'like', "%{$search}%")
+                  ->orWhere('subtitle', 'like', "%{$search}%")
+                  ->orWhere('badge_text', 'like', "%{$search}%");
+            });
+        }
+
+        if ($request->filled('status')) {
+            $status = $request->input('status');
+            if ($status === 'active') {
+                $query->where('is_active', 1);
+            } elseif ($status === 'hidden') {
+                $query->where('is_active', 0);
+            }
+        }
+
+        if ($request->filled('device')) {
+            $device = $request->input('device');
+            if ($device === 'pc') {
+                $query->where('show_on_desktop', 1);
+            } elseif ($device === 'mobile') {
+                $query->where('show_on_mobile', 1);
+            }
+        }
+
+        $banners = $query->orderBy('sort_order')->get();
         return view('admin.middle-banners.index', compact('banners'));
     }
 

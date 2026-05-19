@@ -807,7 +807,7 @@
                         </a>
                         <a href="{{ route('admin.ads-analytics.index', ['platform' => 'facebook']) }}" class="block px-6 py-2.5 text-xs font-medium text-gray-400 hover:text-blue-400 hover:bg-gray-800 transition-colors {{ request('platform') === 'facebook' ? 'text-blue-400 bg-gray-800' : '' }}">
                             <div class="flex items-center gap-2">
-                                <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <svg class="w-3.5 h-3.5 shrink-0" style="width: 14px; height: 14px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
                                 </svg>
                                 {{ __('Facebook Ads') }}
@@ -851,6 +851,9 @@
                 @endif
                 
                 @if(optional(auth('admin')->user())->hasPermission('promo'))
+                <a href="{{ route('admin.landing-pages.index') }}" class="sidebar-link {{ request()->routeIs('admin.landing-pages.*') ? 'active' : '' }}">
+                    <i data-lucide="layout-template" class="sidebar-icon"></i> {{ __('Landing Pages') }}
+                </a>
                 <a href="{{ route('admin.promo-codes.index') }}" class="sidebar-link {{ request()->routeIs('admin.promo-codes.*') ? 'active' : '' }}">
                     <i data-lucide="ticket" class="sidebar-icon"></i> {{ __('Promo Codes') }}
                 </a>
@@ -877,6 +880,9 @@
                 @if(optional(auth('admin')->user())->hasPermission('settings'))
                 <a href="{{ route('admin.settings.index') }}" class="sidebar-link {{ (request()->routeIs('admin.settings.index') && request('tab') !== 'slider') || (request()->routeIs('admin.settings.*') && !request()->routeIs('admin.settings.index') && !request()->routeIs('admin.settings.slider.*')) ? 'active' : '' }}">
                     <i data-lucide="settings" class="sidebar-icon"></i> {{ __('Settings') }}
+                </a>
+                <a href="{{ route('admin.settings.seo.index') }}" class="sidebar-link {{ request()->routeIs('admin.settings.seo.*') ? 'active' : '' }}">
+                    <i data-lucide="search" class="sidebar-icon"></i> {{ __('SEO Settings') }}
                 </a>
                 <div x-data="{ isAdsSetupOpen: {{ (request()->routeIs('admin.facebook-pixel.*') || request()->routeIs('admin.tiktok-pixel.*') || request()->routeIs('admin.google-ads.*')) ? 'true' : 'false' }} }">
                     <button @click="isAdsSetupOpen = !isAdsSetupOpen" class="w-full flex items-center justify-between sidebar-link {{ (request()->routeIs('admin.facebook-pixel.*') || request()->routeIs('admin.tiktok-pixel.*') || request()->routeIs('admin.google-ads.*')) ? 'active' : '' }} border-none cursor-pointer focus:outline-none">
@@ -926,6 +932,15 @@
                 </a>
                 <a href="{{ route('admin.ip-blocks.index') }}" class="sidebar-link {{ request()->routeIs('admin.ip-blocks.*') ? 'active' : '' }}">
                     <i data-lucide="shield-alert" class="sidebar-icon"></i> {{ __('IP Blocking') }}
+                </a>
+                @endif
+                @if(optional(auth('admin')->user())->is_super_admin)
+                <a href="{{ route('admin.sitemap.index') }}" class="sidebar-link {{ request()->routeIs('admin.sitemap.*') ? 'active' : '' }}">
+                    <i data-lucide="map" class="sidebar-icon"></i> {{ __('Sitemap Settings') }}
+                </a>
+                <a href="{{ route('admin.error-log.index') }}" class="sidebar-link {{ request()->routeIs('admin.error-log.*') ? 'active' : '' }}" style="{{ request()->routeIs('admin.error-log.*') ? '' : '' }}">
+                    <i data-lucide="terminal" class="sidebar-icon" style="{{ request()->routeIs('admin.error-log.*') ? '' : 'color: #ef4444 !important; opacity: 1 !important;' }}"></i>
+                    <span style="{{ request()->routeIs('admin.error-log.*') ? '' : 'color: #ef4444 !important;' }}">{{ __('Error Log') }}</span>
                 </a>
                 @endif
                 <a href="{{ route('admin.guide') }}" class="sidebar-link {{ request()->routeIs('admin.guide') ? 'active' : '' }}">

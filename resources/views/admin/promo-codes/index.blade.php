@@ -52,29 +52,32 @@
 }">
     <!-- Sticky Single-line Action Header -->
     <div class="no-print" style="position: sticky; top: 64px; z-index: 50; background-color: #f5f6f8; padding-top: 12px; padding-bottom: 12px; margin-top: -12px; margin-bottom: 12px;">
-        <div class="bg-white p-4 rounded shadow-sm border border-gray-100">
+        <div class="bg-white p-4 shadow-sm border border-gray-100" style="border-radius: 4px !important;">
             <div class="flex flex-wrap items-center justify-between gap-6">
                 <!-- Title & Reload -->
-                <div class="flex flex-wrap items-center gap-5">
+                <div class="flex flex-wrap items-center gap-4">
+                    <div class="shadow-sm" style="width: 36px; height: 36px; background-color: #FF6A00 !important; border: none !important; border-radius: 4px !important; display: flex; align-items: center; justify-content: center; shrink-0: 0;">
+                        <i data-lucide="ticket-percent" style="width: 16px; height: 16px; color: #ffffff !important;"></i>
+                    </div>
                     <h2 class="text-[15px] font-black text-gray-900 uppercase tracking-wider">Promo Codes</h2>
                     
-                    <button onclick="location.reload()" class="w-9 h-9 bg-indigo-50 text-indigo-600 rounded flex items-center justify-center hover:bg-indigo-600 hover:text-white transition shadow-sm border border-indigo-100 cursor-pointer" title="Reload Page">
+                    <button onclick="location.reload()" class="w-9 h-9 bg-indigo-50 text-indigo-600 flex items-center justify-center hover:bg-indigo-600 hover:text-white transition shadow-sm border border-indigo-100 cursor-pointer" style="border-radius: 4px !important;" title="Reload Page">
                         <i data-lucide="refresh-cw" class="w-4 h-4"></i>
                     </button>
                 </div>
 
                 <!-- Add & Search -->
                 <div class="flex items-center gap-5">
-                    <button type="button" @click="openCreate()" class="bg-[#e11d48] text-white px-5 py-1.5 rounded flex items-center gap-2 text-[12px] font-bold hover:bg-rose-700 transition shadow-sm border-none cursor-pointer">
+                    <button type="button" @click="openCreate()" class="bg-[#e11d48] text-white px-5 py-1.5 flex items-center gap-2 text-[12px] font-bold hover:bg-rose-700 transition shadow-sm border-none cursor-pointer" style="border-radius: 4px !important;">
                         <i data-lucide="plus" class="w-3.5 h-3.5"></i> Add New Code
                     </button>
                     
                     <form action="{{ route('admin.promo-codes.index') }}" method="GET">
-                        <div class="relative w-80 shrink-0 bg-[#f1f5f9] rounded focus-within:ring-2 focus-within:ring-blue-500/20 transition-all" style="border: 1px solid rgba(0,0,0,0.15) !important;">
+                        <div class="relative w-80 shrink-0 bg-[#f1f5f9] focus-within:ring-2 focus-within:ring-blue-500/20 transition-all" style="border: 1px solid rgba(0,0,0,0.15) !important; border-radius: 4px !important;">
                             <input type="text" name="search" value="{{ request('search') }}" 
                                 placeholder="Search by code..." 
-                                style="border: 0px !important; background-color: #f1f5f9 !important; outline: none !important; box-shadow: none !important;"
-                                class="w-full h-[34px] rounded pl-4 pr-10 text-sm text-gray-700 focus:outline-none focus:ring-0">
+                                style="border: 0px !important; background-color: #f1f5f9 !important; outline: none !important; box-shadow: none !important; border-radius: 4px !important;"
+                                class="w-full h-[34px] pl-4 pr-10 text-sm text-gray-700 focus:outline-none focus:ring-0">
                             <i data-lucide="search" class="w-4 h-4 absolute right-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
                         </div>
                     </form>
@@ -84,7 +87,7 @@
     </div>
 
     <!-- Table Card Container -->
-    <div class="bg-white rounded shadow-sm border border-gray-200 overflow-hidden">
+    <div class="bg-white shadow-sm border border-gray-200 overflow-hidden" style="border-radius: 4px !important;">
         <div class="overflow-x-auto custom-scrollbar">
             <table class="w-full text-left border-collapse min-w-[1000px]">
                 <thead class="bg-gray-200">
@@ -161,13 +164,13 @@
                         <!-- Actions -->
                         <td class="px-4 py-6 pr-6">
                             <div class="flex justify-end gap-2">
-                                <button type="button" @click="openEdit({{ json_encode($code) }})" class="w-8 h-8 rounded bg-blue-50 text-blue-600 flex items-center justify-center hover:bg-blue-600 hover:text-white transition shadow-sm border border-blue-100 cursor-pointer" title="Edit">
-                                    <i data-lucide="edit-3" class="w-4 h-4"></i>
+                                <button type="button" @click="openEdit({{ json_encode($code) }})" class="w-8 h-8 text-white flex items-center justify-center transition shadow-sm cursor-pointer" style="background-color: #3b82f6 !important; border: none !important; border-radius: 4px !important;" title="Edit">
+                                    <i data-lucide="edit-3" class="w-4 h-4" style="color: #ffffff !important;"></i>
                                 </button>
                                 <form action="{{ route('admin.promo-codes.destroy', $code) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this code?')" class="inline">
                                     @csrf @method('DELETE')
-                                    <button type="submit" class="w-8 h-8 rounded bg-rose-50 text-rose-600 flex items-center justify-center hover:bg-rose-600 hover:text-white transition shadow-sm border border-rose-100 cursor-pointer" title="Delete">
-                                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                    <button type="submit" class="w-8 h-8 text-white flex items-center justify-center transition shadow-sm cursor-pointer" style="background-color: #ef4444 !important; border: none !important; border-radius: 4px !important;" title="Delete">
+                                        <i data-lucide="trash-2" class="w-4 h-4" style="color: #ffffff !important;"></i>
                                     </button>
                                 </form>
                             </div>
@@ -195,14 +198,17 @@
     <div x-show="modal.open" 
          class="fixed inset-0 z-[2000] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
          x-cloak>
-        <div class="bg-white w-full max-w-2xl rounded shadow-2xl overflow-hidden" @click.away="modal.open = false"
+        <div class="bg-white w-full max-w-2xl shadow-2xl overflow-hidden" @click.away="modal.open = false"
+             style="border-radius: 4px !important;"
              x-transition:enter="transition ease-out duration-300"
              x-transition:enter-start="opacity-0 scale-95"
              x-transition:enter-end="opacity-100 scale-100">
             <!-- Modal Header -->
             <div class="p-5 border-b border-gray-100 flex items-center justify-between bg-gray-50">
                 <h3 class="text-sm font-black text-gray-900 uppercase tracking-wider flex items-center gap-2">
-                    <i data-lucide="ticket" class="w-5 h-5 text-indigo-600"></i>
+                    <span class="shadow-sm flex items-center justify-center" style="width: 24px; height: 24px; background-color: #FF6A00 !important; border: none !important; border-radius: 4px !important;">
+                        <i data-lucide="ticket" class="w-3.5 h-3.5" style="color: #ffffff !important;"></i>
+                    </span>
                     <span x-text="modal.title"></span>
                 </h3>
                 <button type="button" @click="modal.open = false" class="text-gray-400 hover:text-gray-600 border-none bg-transparent cursor-pointer">
@@ -221,7 +227,8 @@
                     <div class="md:col-span-2">
                         <label class="block text-[10px] font-black text-gray-900 uppercase tracking-widest mb-1.5">Code <span class="text-red-500">*</span></label>
                         <input type="text" name="code" x-model="modal.code" 
-                            class="w-full border border-gray-200 rounded px-4 py-2.5 text-sm uppercase font-mono tracking-widest focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 transition-all @error('code') border-red-500 @enderror" 
+                            class="w-full border border-gray-200 px-4 py-2.5 text-sm uppercase font-mono tracking-widest focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 transition-all @error('code') border-red-500 @enderror" 
+                            style="border-radius: 4px !important;"
                             placeholder="e.g. SUMMER50" required>
                         @error('code')<p class="text-red-500 text-xs mt-1 font-bold">{{ $message }}</p>@enderror
                     </div>
@@ -229,7 +236,7 @@
                     <!-- Discount Type -->
                     <div>
                         <label class="block text-[10px] font-black text-gray-900 uppercase tracking-widest mb-1.5">Discount Type <span class="text-red-500">*</span></label>
-                        <select name="type" x-model="modal.type" class="w-full border border-gray-200 rounded px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 transition-all">
+                        <select name="type" x-model="modal.type" class="w-full border border-gray-200 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 transition-all" style="border-radius: 4px !important;">
                             <option value="percentage">Percentage (%)</option>
                             <option value="fixed">Fixed Amount (Tk)</option>
                             <option value="free_shipping">Free Delivery</option>
@@ -240,7 +247,7 @@
                     <div>
                         <label class="block text-[10px] font-black text-gray-900 uppercase tracking-widest mb-1.5">Discount Value <span class="text-red-500">*</span></label>
                         <input type="number" name="value" x-model="modal.value" step="0.01" 
-                            class="w-full border border-gray-200 rounded px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 transition-all @error('value') border-red-500 @enderror" required>
+                            class="w-full border border-gray-200 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 transition-all @error('value') border-red-500 @enderror" style="border-radius: 4px !important;" required>
                         @error('value')<p class="text-red-500 text-xs mt-1 font-bold">{{ $message }}</p>@enderror
                     </div>
 
@@ -248,14 +255,14 @@
                     <div>
                         <label class="block text-[10px] font-black text-gray-900 uppercase tracking-widest mb-1.5">Minimum Order Amount (Tk)</label>
                         <input type="number" name="min_order" x-model="modal.min_order" step="0.01"
-                            class="w-full border border-gray-200 rounded px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 transition-all">
+                            class="w-full border border-gray-200 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 transition-all" style="border-radius: 4px !important;">
                     </div>
 
                     <!-- Maximum Discount -->
                     <div>
                         <label class="block text-[10px] font-black text-gray-900 uppercase tracking-widest mb-1.5">Maximum Discount (Tk)</label>
                         <input type="number" name="max_discount" x-model="modal.max_discount" step="0.01"
-                            class="w-full border border-gray-200 rounded px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 transition-all">
+                            class="w-full border border-gray-200 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 transition-all" style="border-radius: 4px !important;">
                         <p class="text-gray-400 text-[10px] font-bold uppercase tracking-tighter mt-1">Leave empty for no limit (percentage only)</p>
                     </div>
 
@@ -263,7 +270,7 @@
                     <div>
                         <label class="block text-[10px] font-black text-gray-900 uppercase tracking-widest mb-1.5">Usage Limit</label>
                         <input type="number" name="usage_limit" x-model="modal.usage_limit"
-                            class="w-full border border-gray-200 rounded px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 transition-all">
+                            class="w-full border border-gray-200 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 transition-all" style="border-radius: 4px !important;">
                         <p class="text-gray-400 text-[10px] font-bold uppercase tracking-tighter mt-1">Total times this code can be used store-wide</p>
                     </div>
 
@@ -271,11 +278,11 @@
                     <div>
                         <label class="block text-[10px] font-black text-gray-900 uppercase tracking-widest mb-1.5">Expiry Date</label>
                         <input type="date" name="expires_at" x-model="modal.expires_at"
-                            class="w-full border border-gray-200 rounded px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 transition-all">
+                            class="w-full border border-gray-200 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 transition-all" style="border-radius: 4px !important;">
                     </div>
 
                     <!-- Active Status Checkbox -->
-                    <div class="md:col-span-2 flex items-center gap-3 p-4 bg-orange-50/30 rounded border border-orange-100/50">
+                    <div class="md:col-span-2 flex items-center gap-3 p-4 bg-orange-50/30 border border-orange-100/50" style="border-radius: 4px !important;">
                         <input type="hidden" name="is_active" value="0">
                         <input type="checkbox" name="is_active" id="is_active" value="1" x-model="modal.is_active" 
                             class="w-5 h-5 rounded border-gray-300 text-orange-600 focus:ring-orange-500/20 focus:ring-offset-0 cursor-pointer">
@@ -286,8 +293,8 @@
                 <!-- Footer Buttons -->
                 <div class="p-4 bg-gray-50 -mx-6 -mb-6 mt-6 flex justify-end gap-3 border-t border-gray-100">
                     <button type="button" @click="modal.open = false" class="px-5 py-2 text-xs font-bold text-gray-500 hover:text-gray-700 uppercase tracking-wider bg-transparent border-none cursor-pointer">Cancel</button>
-                    <button type="submit" class="px-8 py-2 rounded text-white text-[12px] font-bold transition-all hover:scale-[1.02] active:scale-95 shadow-sm border-none cursor-pointer" 
-                        style="background-color: #FF6A00 !important;">
+                    <button type="submit" class="px-8 py-2 text-white text-[12px] font-bold transition-all hover:scale-[1.02] active:scale-95 shadow-sm border-none cursor-pointer" 
+                        style="background-color: #FF6A00 !important; border-radius: 4px !important;">
                         Confirm & Save
                     </button>
                 </div>

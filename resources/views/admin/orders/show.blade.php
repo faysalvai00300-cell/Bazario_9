@@ -4,31 +4,36 @@
 
 {{-- ===== STICKY TOP ACTION BAR ===== --}}
 <div x-data="{ statusOpen: false }" style="position:sticky;top:64px;z-index:50;background:#f5f6f8;padding-top:12px;padding-bottom:12px;margin-top:-12px;margin-bottom:16px;">
-    <div class="bg-white border border-gray-200 rounded shadow-sm px-5 py-4">
+    <div class="bg-white border border-gray-200 shadow-sm px-5 py-4" style="border-radius: 4px !important;">
         <div class="flex flex-wrap items-center justify-between gap-4">
 
             {{-- Left: Back + Order Info --}}
             <div class="flex items-center gap-4">
                 <a href="{{ route('admin.orders.index') }}"
-                   class="w-9 h-9 bg-indigo-50 text-indigo-600 rounded flex items-center justify-center hover:bg-indigo-600 hover:text-white transition shadow-sm border border-indigo-100">
+                   class="w-9 h-9 bg-indigo-50 text-indigo-600 flex items-center justify-center hover:bg-indigo-600 hover:text-white transition shadow-sm border border-indigo-100" style="border-radius: 4px !important;">
                     <i data-lucide="arrow-left" class="w-4 h-4"></i>
                 </a>
 
-                <div>
-                    <div class="flex items-center gap-2">
-                        <span class="text-[14px] font-black text-gray-900 uppercase tracking-tight">Order #{{ $order->order_number }}</span>
-                        <span class="text-[9px] font-black uppercase px-2 py-0.5 rounded tracking-widest border
-                            {{ $order->status == 'pending'    ? 'bg-orange-100 text-orange-600 border-orange-200' : '' }}
-                            {{ $order->status == 'confirmed'  ? 'bg-blue-100 text-blue-600 border-blue-200' : '' }}
-                            {{ $order->status == 'processing' ? 'bg-yellow-100 text-yellow-600 border-yellow-200' : '' }}
-                            {{ $order->status == 'shipped'    ? 'bg-indigo-100 text-indigo-600 border-indigo-200' : '' }}
-                            {{ $order->status == 'delivered'  ? 'bg-green-100 text-green-600 border-green-200' : '' }}
-                            {{ $order->status == 'cancelled'  ? 'bg-rose-100 text-rose-600 border-rose-200' : '' }}
-                            {{ $order->status == 'returned'   ? 'bg-slate-100 text-slate-600 border-slate-200' : '' }}">
-                            {{ $order->status }}
-                        </span>
+                <div class="flex items-center gap-4">
+                    <div class="shadow-sm" style="width: 36px; height: 36px; background-color: #FF6A00 !important; border: none !important; border-radius: 4px !important; display: flex; align-items: center; justify-content: center; shrink-0: 0;">
+                        <i data-lucide="shopping-bag" style="width: 16px; height: 16px; color: #ffffff !important;"></i>
                     </div>
-                    <span class="text-[10px] text-gray-400 font-bold">{{ $order->created_at->format('d M, Y · h:i A') }}</span>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-[14px] font-black text-gray-900 uppercase tracking-tight">Order #{{ $order->order_number }}</span>
+                            <span class="text-[9px] font-black uppercase px-2 py-0.5 rounded tracking-widest border
+                                {{ $order->status == 'pending'    ? 'bg-orange-100 text-orange-600 border-orange-200' : '' }}
+                                {{ $order->status == 'confirmed'  ? 'bg-blue-100 text-blue-600 border-blue-200' : '' }}
+                                {{ $order->status == 'processing' ? 'bg-yellow-100 text-yellow-600 border-yellow-200' : '' }}
+                                {{ $order->status == 'shipped'    ? 'bg-indigo-100 text-indigo-600 border-indigo-200' : '' }}
+                                {{ $order->status == 'delivered'  ? 'bg-green-100 text-green-600 border-green-200' : '' }}
+                                {{ $order->status == 'cancelled'  ? 'bg-rose-100 text-rose-600 border-rose-200' : '' }}
+                                {{ $order->status == 'returned'   ? 'bg-slate-100 text-slate-600 border-slate-200' : '' }}">
+                                {{ $order->status }}
+                            </span>
+                        </div>
+                        <span class="text-[10px] text-gray-400 font-bold">{{ $order->created_at->format('d M, Y · h:i A') }}</span>
+                    </div>
                 </div>
             </div>
 
@@ -38,11 +43,11 @@
                 {{-- STATUS DROPDOWN BUTTON --}}
                 <div class="relative" x-data="{ open: false }">
                     <button @click="open = !open"
-                        class="px-5 py-1.5 bg-[#4f46e5] text-white rounded text-[12px] font-bold flex items-center gap-1.5 hover:bg-indigo-700 transition shadow-sm">
+                        class="px-5 py-1.5 bg-[#4f46e5] text-white text-[12px] font-bold flex items-center gap-1.5 hover:bg-indigo-700 transition shadow-sm" style="border-radius: 4px !important;">
                         <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Status
                     </button>
                     <div x-show="open" x-cloak @click.away="open = false"
-                        class="absolute left-0 mt-2 w-48 bg-white rounded border border-gray-100 shadow-2xl z-[3000]">
+                        class="absolute left-0 mt-2 w-48 bg-white border border-gray-100 shadow-2xl z-[3000]" style="border-radius: 4px !important;">
                         @foreach(['pending','confirmed','processing','shipped','delivered','cancelled','returned'] as $st)
                             <form action="{{ route('admin.orders.status', $order) }}" method="POST">
                                 @csrf @method('PATCH')
@@ -66,7 +71,7 @@
                         @csrf
                         <input type="hidden" name="courier_type" value="steadfast">
                         <button type="submit"
-                            class="px-4 py-1.5 bg-[#22d3ee] text-white rounded text-[12px] font-bold hover:bg-cyan-600 transition shadow-sm">
+                            class="px-4 py-1.5 bg-[#22d3ee] text-white text-[12px] font-bold hover:bg-cyan-600 transition shadow-sm" style="border-radius: 4px !important;">
                             Steadfast
                         </button>
                     </form>
@@ -75,7 +80,7 @@
                         @csrf
                         <input type="hidden" name="courier_type" value="pathao">
                         <button type="submit"
-                            class="px-4 py-1.5 bg-[#f59e0b] text-white rounded text-[12px] font-bold hover:bg-amber-600 transition shadow-sm">
+                            class="px-4 py-1.5 bg-[#f59e0b] text-white text-[12px] font-bold hover:bg-amber-600 transition shadow-sm" style="border-radius: 4px !important;">
                             Pathao
                         </button>
                     </form>
@@ -84,13 +89,13 @@
                         @csrf
                         <input type="hidden" name="courier_type" value="redx">
                         <button type="submit"
-                            class="px-4 py-1.5 bg-[#ea580c] text-white rounded text-[12px] font-bold hover:bg-orange-600 transition shadow-sm">
+                            class="px-4 py-1.5 bg-[#ea580c] text-white text-[12px] font-bold hover:bg-orange-600 transition shadow-sm" style="border-radius: 4px !important;">
                             RedX
                         </button>
                     </form>
                 @else
                     {{-- Already Dispatched --}}
-                    <div class="flex items-center gap-2 px-4 py-1.5 bg-green-50 text-green-700 border border-green-200 rounded text-[12px] font-bold">
+                    <div class="flex items-center gap-2 px-4 py-1.5 bg-green-50 text-green-700 border border-green-200 text-[12px] font-bold" style="border-radius: 4px !important;">
                         <i data-lucide="truck" class="w-3.5 h-3.5"></i>
                         {{ $order->courier_name }}: {{ $order->courier_tracking_id }}
                     </div>
@@ -98,7 +103,7 @@
 
                 {{-- INVOICE --}}
                 <a href="{{ route('admin.orders.bulk-invoices', ['ids' => $order->id]) }}" target="_blank"
-                    class="px-4 py-1.5 bg-sky-50 text-sky-600 rounded text-[12px] font-bold flex items-center gap-1.5 hover:bg-sky-600 hover:text-white transition shadow-sm border border-sky-100" title="Print Invoice">
+                    class="px-4 py-1.5 bg-sky-50 text-sky-600 text-[12px] font-bold flex items-center gap-1.5 hover:bg-sky-600 hover:text-white transition shadow-sm border border-sky-100" style="border-radius: 4px !important;" title="Print Invoice">
                     <i data-lucide="printer" class="w-3.5 h-3.5"></i> Invoice
                 </a>
             </div>
@@ -113,7 +118,7 @@
     <div class="lg:col-span-2 space-y-5">
 
         {{-- ORDER ITEMS --}}
-        <div class="bg-white border border-gray-200 rounded shadow-sm overflow-hidden">
+        <div class="bg-white border border-gray-200 shadow-sm overflow-hidden" style="border-radius: 4px !important;">
             <div class="px-5 py-3 border-b border-gray-100 bg-white">
                 <span class="text-[10px] font-black text-gray-900 uppercase tracking-widest">
                     Order Items <span class="text-gray-400">({{ $order->items->count() }})</span>
@@ -136,7 +141,8 @@
                         <td class="px-5 py-4" x-data="{ open: false }">
                             <img @click="open = true" src="{{ $item->product ? $item->product->getColorImageUrl($item->color) : asset('placeholder.png') }}"
                                 alt="{{ $item->product_name }}"
-                                class="w-20 h-20 rounded object-cover border border-gray-200 bg-gray-50 shadow-sm cursor-pointer hover:opacity-80 transition">
+                                class="w-20 h-20 object-cover border border-gray-200 bg-gray-50 shadow-sm cursor-pointer hover:opacity-80 transition"
+                                style="border-radius: 4px !important;">
                             
                             {{-- Lightbox Modal --}}
                             <div x-show="open" x-cloak class="fixed inset-0 z-[4000] p-8 flex items-center justify-center bg-black/80 backdrop-blur-sm" @click="open = false" @keydown.escape.window="open = false">
@@ -154,17 +160,17 @@
                             <div class="text-[14px] font-black text-gray-900">{{ $item->product_name }}</div>
                             <div class="flex flex-wrap items-center gap-2 mt-2">
                                 @if($item->product && $item->product->sku)
-                                    <span class="text-[12px] bg-slate-100 text-slate-600 px-2.5 py-1.5 rounded font-bold border border-slate-200 flex items-center gap-1.5">
+                                    <span class="text-[12px] bg-slate-100 text-slate-600 px-2.5 py-1.5 font-bold border border-slate-200 flex items-center gap-1.5" style="border-radius: 4px !important;">
                                         <i data-lucide="tag" class="w-4 h-4 text-slate-400"></i> {{ $item->product->sku }}
                                     </span>
                                 @endif
                                 @if($item->size)
-                                    <span class="text-[12px] bg-amber-50 text-amber-700 px-2.5 py-1.5 rounded font-bold border border-amber-200 flex items-center gap-1.5">
+                                    <span class="text-[12px] bg-amber-50 text-amber-700 px-2.5 py-1.5 font-bold border border-amber-200 flex items-center gap-1.5" style="border-radius: 4px !important;">
                                         <i data-lucide="ruler" class="w-4 h-4 text-amber-500"></i> Size: {{ $item->size }}
                                     </span>
                                 @endif
                                 @if($item->color)
-                                    <span x-data="{ colorOpen: false }" class="inline-flex items-center gap-2 text-[12px] bg-blue-50 text-blue-700 px-2.5 py-1.5 rounded font-bold border border-blue-200 cursor-pointer hover:bg-blue-100 transition" @click="colorOpen = true">
+                                    <span x-data="{ colorOpen: false }" class="inline-flex items-center gap-2 text-[12px] bg-blue-50 text-blue-700 px-2.5 py-1.5 font-bold border border-blue-200 cursor-pointer hover:bg-blue-100 transition" style="border-radius: 4px !important;" @click="colorOpen = true">
                                         @if(str_starts_with($item->color, '#'))
                                             <span style="background:{{ $item->color }}" class="w-4 h-4 rounded-full border border-gray-300 shadow-sm"></span>
                                         @else
@@ -198,10 +204,12 @@
                             <form action="{{ route('admin.order-items.update', $item) }}" method="POST" class="flex items-center justify-center gap-1">
                                 @csrf @method('PATCH')
                                 <input type="number" name="quantity" value="{{ $item->quantity }}" min="1"
-                                    class="w-14 h-7 text-[11px] font-bold border border-gray-200 rounded px-2 focus:outline-none focus:ring-2 focus:ring-indigo-400/20 text-center">
+                                    class="w-14 h-7 text-[11px] font-bold border border-gray-200 px-2 focus:outline-none focus:ring-2 focus:ring-indigo-400/20 text-center"
+                                    style="border-radius: 4px !important;">
                                 <button type="submit"
-                                    class="w-7 h-7 bg-indigo-50 text-indigo-600 hover:bg-indigo-600 hover:text-white rounded flex items-center justify-center transition border border-indigo-100" title="Save">
-                                    <i data-lucide="check" class="w-3 h-3"></i>
+                                    class="w-7 h-7 text-white flex items-center justify-center transition shadow-sm cursor-pointer"
+                                    style="background-color: #3b82f6 !important; border: none !important; border-radius: 4px !important;" title="Save">
+                                    <i data-lucide="check" class="w-3 h-3" style="color: #ffffff !important;"></i>
                                 </button>
                             </form>
                         </td>
@@ -215,8 +223,9 @@
                             <form action="{{ route('admin.order-items.remove', $item) }}" method="POST" onsubmit="return confirm('Remove this item?')">
                                 @csrf @method('DELETE')
                                 <button type="submit"
-                                    class="w-7 h-7 rounded bg-rose-50 text-rose-500 flex items-center justify-center hover:bg-rose-500 hover:text-white transition border border-rose-100">
-                                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                    class="w-7 h-7 text-white flex items-center justify-center transition shadow-sm cursor-pointer"
+                                    style="background-color: #ef4444 !important; border: none !important; border-radius: 4px !important;">
+                                    <i data-lucide="trash-2" class="w-3.5 h-3.5" style="color: #ffffff !important;"></i>
                                 </button>
                             </form>
                         </td>
@@ -227,7 +236,7 @@
         </div>
 
         {{-- PAYMENT SUMMARY --}}
-        <div class="bg-white border border-gray-200 rounded shadow-sm overflow-hidden">
+        <div class="bg-white border border-gray-200 shadow-sm overflow-hidden" style="border-radius: 4px !important;">
             <div class="px-5 py-3 border-b border-gray-100 bg-white">
                 <span class="text-[10px] font-black text-gray-900 uppercase tracking-widest">Payment Summary</span>
             </div>
@@ -255,7 +264,7 @@
             </div>
 
             {{-- Payment Method Row --}}
-            <div class="mx-5 mb-5 border border-gray-100 rounded bg-gray-50 flex flex-wrap items-center justify-between gap-4 px-5 py-4">
+            <div class="mx-5 mb-5 border border-gray-100 bg-gray-50 flex flex-wrap items-center justify-between gap-4 px-5 py-4" style="border-radius: 4px !important;">
                 <div>
                     <div class="text-[9px] font-black text-gray-400 uppercase tracking-widest mb-1.5">Payment Method</div>
                     <div class="text-[12px] font-black text-gray-900 uppercase flex items-center gap-2">
@@ -276,8 +285,8 @@
                 </div>
                 <div class="text-right">
                     <div class="text-[9px] font-black text-gray-400 uppercase tracking-widest mb-1.5">Payment Status</div>
-                    <span class="px-3 py-1 rounded text-[9px] font-black uppercase tracking-widest border
-                        {{ $order->payment_status === 'paid' ? 'bg-green-100 text-green-700 border-green-200' : 'bg-rose-100 text-rose-600 border-rose-200' }}">
+                    <span class="px-3 py-1 text-[9px] font-black uppercase tracking-widest border {{ $order->payment_status === 'paid' ? 'bg-green-100 text-green-700 border-green-200' : 'bg-rose-100 text-rose-600 border-rose-200' }}"
+                        style="border-radius: 4px !important; display: inline-block !important;">
                         {{ $order->payment_status }}
                     </span>
                     <form action="{{ route('admin.orders.update-payment-status', $order) }}" method="POST" class="mt-2">
@@ -296,14 +305,15 @@
     <div class="flex flex-col gap-5 h-full">
 
         {{-- CUSTOMER DETAILS --}}
-        <div class="bg-white border border-gray-200 rounded shadow-sm overflow-hidden">
+        <div class="bg-white border border-gray-200 shadow-sm overflow-hidden" style="border-radius: 4px !important;">
             <div class="px-5 py-3 border-b border-gray-100 bg-white">
                 <span class="text-[10px] font-black text-gray-900 uppercase tracking-widest">Customer Details</span>
             </div>
             <div class="p-5">
                 {{-- Avatar + Name --}}
                 <div class="flex items-center gap-3 mb-4 pb-4 border-b border-gray-100">
-                    <div class="w-10 h-10 rounded-full bg-indigo-100 text-indigo-600 font-black flex items-center justify-center text-[15px] uppercase flex-shrink-0">
+                    <div class="w-10 h-10 font-black flex items-center justify-center text-[15px] uppercase flex-shrink-0 shadow-sm"
+                         style="background-color: #FF6A00 !important; color: #ffffff !important; border: none !important; border-radius: 4px !important;">
                         {{ substr($order->name, 0, 1) }}
                     </div>
                     <div>
@@ -330,7 +340,7 @@
                     @if($order->ip_address)
                     <div class="flex items-center gap-2.5">
                         <i data-lucide="globe" class="w-3.5 h-3.5 text-gray-400 flex-shrink-0"></i>
-                        <span class="text-[10px] font-mono font-bold text-gray-600 bg-gray-100 px-2 py-0.5 rounded border border-gray-200">{{ $order->ip_address }}</span>
+                        <span class="text-[10px] font-mono font-bold text-gray-600 bg-gray-100 px-2 py-0.5 border border-gray-200" style="border-radius: 4px !important;">{{ $order->ip_address }}</span>
                     </div>
                     @endif
                 </div>
@@ -338,11 +348,12 @@
         </div>
 
         {{-- SHIPPING ADDRESS --}}
-        <div class="bg-white border border-gray-200 rounded shadow-sm overflow-hidden flex-1 flex flex-col">
+        <div class="bg-white border border-gray-200 shadow-sm overflow-hidden flex-1 flex flex-col" style="border-radius: 4px !important;">
             <div class="px-5 py-3 border-b border-gray-100 bg-white flex items-center justify-between">
                 <span class="text-[10px] font-black text-gray-900 uppercase tracking-widest">Shipping Address</span>
                 <button onclick="copyShippingAddress(this)"
-                    class="flex items-center gap-1 text-[9px] font-black text-indigo-600 bg-indigo-50 px-2 py-1 rounded border border-indigo-100 hover:bg-indigo-600 hover:text-white transition uppercase tracking-wider">
+                    class="flex items-center gap-1 text-[9px] font-black text-indigo-600 bg-indigo-50 px-2 py-1 border border-indigo-100 hover:bg-indigo-600 hover:text-white transition uppercase tracking-wider"
+                    style="border-radius: 4px !important;">
                     <i data-lucide="copy" class="w-3 h-3"></i> Copy
                 </button>
             </div>
@@ -361,12 +372,12 @@
 
         {{-- ORDER NOTE --}}
         @if($order->notes)
-        <div class="bg-white border border-gray-200 rounded shadow-sm overflow-hidden">
+        <div class="bg-white border border-gray-200 shadow-sm overflow-hidden" style="border-radius: 4px !important;">
             <div class="px-5 py-3 border-b border-gray-100 bg-white">
                 <span class="text-[10px] font-black text-gray-900 uppercase tracking-widest">অর্ডার নোট</span>
             </div>
             <div class="p-5">
-                <div class="text-[11px] text-amber-700 bg-amber-50 border border-amber-100 rounded px-4 py-3 font-bold italic leading-relaxed">
+                <div class="text-[11px] text-amber-700 bg-amber-50 border border-amber-100 px-4 py-3 font-bold italic leading-relaxed" style="border-radius: 4px !important;">
                     {{ $order->notes }}
                 </div>
             </div>
@@ -375,12 +386,12 @@
 
         {{-- ADMIN NOTE --}}
         @if($order->admin_note)
-        <div class="bg-white border border-gray-200 rounded shadow-sm overflow-hidden">
+        <div class="bg-white border border-gray-200 shadow-sm overflow-hidden" style="border-radius: 4px !important;">
             <div class="px-5 py-3 border-b border-gray-100 bg-white">
                 <span class="text-[10px] font-black text-gray-900 uppercase tracking-widest">Admin Note</span>
             </div>
             <div class="p-5">
-                <div class="text-[11px] text-indigo-700 bg-indigo-50 border border-indigo-100 rounded px-4 py-3 font-bold leading-relaxed">
+                <div class="text-[11px] text-indigo-700 bg-indigo-50 border border-indigo-100 px-4 py-3 font-bold leading-relaxed" style="border-radius: 4px !important;">
                     {{ $order->admin_note }}
                 </div>
             </div>

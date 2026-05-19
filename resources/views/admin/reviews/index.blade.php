@@ -37,6 +37,13 @@
         display: block !important;
     }
 
+    #reviews-page input::placeholder {
+        color: #64748b !important;
+        font-weight: 600 !important;
+        opacity: 1 !important;
+    }
+
+
     /* Premium custom toggle switch track */
     .toggle-switch-track {
         width: 38px !important;
@@ -143,16 +150,16 @@
     {{-- ===== SEARCH & ACTION BAR ===== --}}
     <div class="bg-white rounded border border-gray-100 shadow-sm p-4 mb-6 flex flex-wrap items-center justify-between gap-4">
         <div class="flex items-center gap-2">
-            <span class="text-[10px] font-black text-slate-400 uppercase tracking-widest">Search & Filters</span>
+            <span class="text-[11px] font-black text-slate-700 uppercase tracking-widest">Search & Filters</span>
         </div>
         
         <form action="{{ route('admin.reviews.index') }}" method="GET" class="w-full sm:w-auto">
-            <div class="relative w-full sm:w-80 shrink-0 bg-[#f8fafc] rounded border border-gray-200 focus-within:border-[#FF6A00] focus-within:ring-4 focus-within:ring-orange-500/10 transition-all">
+            <div class="relative w-full sm:w-80 shrink-0 bg-[#f8fafc] rounded border border-slate-300 focus-within:border-[#FF6A00] focus-within:ring-4 focus-within:ring-orange-500/10 transition-all">
                 <input type="text" name="search" value="{{ request('search') }}" 
                     placeholder="Search reviews..." 
                     style="border: 0px !important; background-color: transparent !important; outline: none !important; box-shadow: none !important;"
-                    class="w-full h-[38px] rounded pl-4 pr-10 text-sm text-gray-700 focus:outline-none focus:ring-0">
-                <i data-lucide="search" class="w-4 h-4 absolute right-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                    class="w-full h-[38px] rounded pl-4 pr-10 text-sm text-slate-800 font-semibold focus:outline-none focus:ring-0">
+                <i data-lucide="search" class="w-4 h-4 absolute right-4 top-1/2 -translate-y-1/2 text-slate-500"></i>
             </div>
         </form>
     </div>

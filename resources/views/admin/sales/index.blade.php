@@ -362,8 +362,8 @@
 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
     <div class="bg-white p-6 rounded-lg border border-gray-300 shadow-sm dark:bg-gray-800 dark:border-gray-700">
         <div class="flex items-center gap-4 mb-2">
-            <div class="w-10 h-10 rounded-full bg-green-50 text-green-600 flex items-center justify-center dark:bg-green-900/20 dark:text-green-400">
-                <i data-lucide="banknote" class="w-5 h-5"></i>
+            <div class="w-9 h-9 rounded flex items-center justify-center text-white shrink-0" style="background-color: #10b981 !important; border: none !important; border-radius: 4px !important;">
+                <i data-lucide="banknote" class="w-5 h-5" style="color: #ffffff !important;"></i>
             </div>
             <span class="text-xs font-bold text-gray-400 uppercase">Total Sales Revenue</span>
         </div>
@@ -373,8 +373,8 @@
     
     <div class="bg-white p-6 rounded-lg border border-gray-300 shadow-sm dark:bg-gray-800 dark:border-gray-700">
         <div class="flex items-center gap-4 mb-2">
-            <div class="w-10 h-10 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center dark:bg-blue-900/20 dark:text-blue-400">
-                <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+            <div class="w-9 h-9 rounded flex items-center justify-center text-white shrink-0" style="background-color: #3b82f6 !important; border: none !important; border-radius: 4px !important;">
+                <i data-lucide="shopping-bag" class="w-5 h-5" style="color: #ffffff !important;"></i>
             </div>
             <span class="text-xs font-bold text-gray-400 uppercase">Total Orders</span>
         </div>
@@ -384,8 +384,8 @@
 
     <div class="bg-white p-6 rounded-lg border border-gray-300 shadow-sm dark:bg-gray-800 dark:border-gray-700 border-l-4 border-l-orange-500">
         <div class="flex items-center gap-4 mb-2">
-            <div class="w-10 h-10 rounded-full bg-orange-50 text-orange-600 flex items-center justify-center dark:bg-orange-900/20 dark:text-orange-400">
-                <i data-lucide="clock" class="w-5 h-5"></i>
+            <div class="w-9 h-9 rounded flex items-center justify-center text-white shrink-0" style="background-color: #f59e0b !important; border: none !important; border-radius: 4px !important;">
+                <i data-lucide="clock" class="w-5 h-5" style="color: #ffffff !important;"></i>
             </div>
             <span class="text-xs font-bold text-gray-400 uppercase">Pending Orders</span>
         </div>
@@ -397,8 +397,8 @@
 
     <div class="bg-white p-6 rounded-lg border border-gray-300 shadow-sm dark:bg-gray-800 dark:border-gray-700 border-l-4 border-l-green-500">
         <div class="flex items-center gap-4 mb-2">
-            <div class="w-10 h-10 rounded-full bg-green-50 text-green-600 flex items-center justify-center dark:bg-green-900/20 dark:text-green-400">
-                <i data-lucide="check-circle" class="w-5 h-5"></i>
+            <div class="w-9 h-9 rounded flex items-center justify-center text-white shrink-0" style="background-color: #10b981 !important; border: none !important; border-radius: 4px !important;">
+                <i data-lucide="check-circle" class="w-5 h-5" style="color: #ffffff !important;"></i>
             </div>
             <span class="text-xs font-bold text-gray-400 uppercase">Delivered Orders</span>
         </div>
@@ -414,8 +414,8 @@
     <!-- Confirmed -->
     <div class="bg-white p-5 rounded-lg border border-gray-300 shadow-sm dark:bg-gray-800 dark:border-gray-700 flex items-center justify-between border-l-4 border-l-cyan-500">
         <div class="flex items-center gap-3">
-             <div class="w-10 h-10 rounded-full bg-cyan-50 text-cyan-600 flex items-center justify-center dark:bg-cyan-900/20 dark:text-cyan-400">
-                <i data-lucide="thumbs-up" class="w-5 h-5"></i>
+             <div class="w-9 h-9 rounded flex items-center justify-center text-white shrink-0" style="background-color: #06b6d4 !important; border: none !important; border-radius: 4px !important;">
+                <i data-lucide="thumbs-up" class="w-5 h-5" style="color: #ffffff !important;"></i>
             </div>
             <div>
                 <p class="text-[10px] font-bold text-gray-400 uppercase">Confirmed Orders</p>
@@ -428,8 +428,8 @@
     <!-- Shipped -->
     <div class="bg-white p-5 rounded-lg border border-gray-300 shadow-sm dark:bg-gray-800 dark:border-gray-700 flex items-center justify-between border-l-4 border-l-indigo-500">
         <div class="flex items-center gap-3">
-             <div class="w-10 h-10 rounded-full bg-indigo-50 text-indigo-600 flex items-center justify-center dark:bg-indigo-900/20 dark:text-indigo-400">
-                <i data-lucide="truck" class="w-5 h-5"></i>
+             <div class="w-9 h-9 rounded flex items-center justify-center text-white shrink-0" style="background-color: #6366f1 !important; border: none !important; border-radius: 4px !important;">
+                <i data-lucide="truck" class="w-5 h-5" style="color: #ffffff !important;"></i>
             </div>
             <div>
                 <p class="text-[10px] font-bold text-gray-400 uppercase">Shipped Orders</p>
@@ -442,8 +442,8 @@
     <!-- Returned -->
     <div class="bg-white p-5 rounded-lg border border-gray-300 shadow-sm dark:bg-gray-800 dark:border-gray-700 flex items-center justify-between border-l-4 border-l-purple-500">
         <div class="flex items-center gap-3">
-             <div class="w-10 h-10 rounded-full bg-purple-50 text-purple-600 flex items-center justify-center dark:bg-purple-900/20 dark:text-purple-400">
-                <i data-lucide="refresh-cw" class="w-5 h-5"></i>
+             <div class="w-9 h-9 rounded flex items-center justify-center text-white shrink-0" style="background-color: #a855f7 !important; border: none !important; border-radius: 4px !important;">
+                <i data-lucide="refresh-cw" class="w-5 h-5" style="color: #ffffff !important;"></i>
             </div>
             <div>
                 <p class="text-[10px] font-bold text-gray-400 uppercase">Returned Orders</p>
@@ -456,8 +456,8 @@
     <!-- Net Profit -->
     <div class="bg-gradient-to-br from-gray-900 to-black p-5 rounded-lg border border-gray-800 shadow-xl flex items-center justify-between border-l-4 border-l-[#FF6A00]">
         <div class="flex items-center gap-3">
-             <div class="w-10 h-10 rounded-full bg-orange-500/10 text-[#FF6A00] flex items-center justify-center">
-                <i data-lucide="trending-up" class="w-5 h-5"></i>
+             <div class="w-9 h-9 rounded flex items-center justify-center text-white shrink-0" style="background-color: #ff6a00 !important; border: none !important; border-radius: 4px !important;">
+                <i data-lucide="trending-up" class="w-5 h-5" style="color: #ffffff !important;"></i>
             </div>
             <div>
                 <p class="text-[10px] font-bold text-orange-400 uppercase tracking-widest">Net Profit</p>
@@ -476,8 +476,8 @@
     <!-- Incomplete -->
     <div class="bg-white p-4 rounded-lg border border-gray-300 shadow-sm dark:bg-gray-800 dark:border-gray-700 flex items-center justify-between border-l-4 border-l-gray-400">
         <div class="flex items-center gap-3">
-             <div class="w-10 h-10 rounded-full bg-gray-50 text-gray-600 flex items-center justify-center dark:bg-gray-900/20 dark:text-gray-400">
-                <i data-lucide="shopping-cart" class="w-5 h-5"></i>
+             <div class="w-9 h-9 rounded flex items-center justify-center text-white shrink-0" style="background-color: #64748b !important; border: none !important; border-radius: 4px !important;">
+                <i data-lucide="shopping-cart" class="w-5 h-5" style="color: #ffffff !important;"></i>
             </div>
             <div>
                 <p class="text-[10px] font-bold text-gray-400 uppercase">Incomplete / Draft</p>
@@ -490,8 +490,8 @@
     <!-- Cancelled -->
     <div class="bg-white p-4 rounded-lg border border-gray-300 shadow-sm dark:bg-gray-800 dark:border-gray-700 flex items-center justify-between border-l-4 border-l-red-500">
         <div class="flex items-center gap-3">
-             <div class="w-10 h-10 rounded-full bg-red-50 text-red-600 flex items-center justify-center dark:bg-red-900/20 dark:text-red-400">
-                <i data-lucide="x-circle" class="w-5 h-5"></i>
+             <div class="w-9 h-9 rounded flex items-center justify-center text-white shrink-0" style="background-color: #ef4444 !important; border: none !important; border-radius: 4px !important;">
+                <i data-lucide="x-circle" class="w-5 h-5" style="color: #ffffff !important;"></i>
             </div>
             <div>
                 <p class="text-[10px] font-bold text-gray-400 uppercase">Cancelled Orders</p>

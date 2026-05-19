@@ -48,7 +48,9 @@
             <!-- Glossy Shine Effect -->
             <div class="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:animate-[shimmer_1.5s_infinite]"></div>
             
-            <i data-lucide="facebook" class="w-4 h-4 animate-bounce"></i>
+            <svg class="w-4 h-4 animate-bounce" style="display: inline-block; vertical-align: middle;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+            </svg>
             <span class="relative">Contact FMOWEB</span>
 
             <style>

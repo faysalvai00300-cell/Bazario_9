@@ -78,11 +78,16 @@
                     <div class="space-y-6">
                         
                         <!-- Header Title inside Card -->
-                        <div class="border-b border-slate-100 pb-3">
-                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded text-[10px] font-black uppercase tracking-widest text-[#7b3fc4] bg-[#7b3fc4]/10 mb-2" style="border-radius: 4px !important; border: 1px solid rgba(123, 63, 196, 0.15);">
-                                <i data-lucide="sliders" class="w-3.5 h-3.5"></i> Custom Settings Engine
-                            </span>
-                            <h3 class="text-sm font-black text-gray-900 uppercase tracking-tight">📣 Advanced Styling Controls</h3>
+                        <div class="border-b border-slate-100 pb-4 mb-4 flex items-center gap-3">
+                            <div class="w-9 h-9 rounded flex items-center justify-center text-white shrink-0 shadow-sm" style="background-color: #7b3fc4 !important; border: none !important; border-radius: 4px !important;">
+                                <i data-lucide="sliders" class="w-4.5 h-4.5" style="color: #ffffff !important;"></i>
+                            </div>
+                            <div>
+                                <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[8px] font-black uppercase tracking-widest text-[#7b3fc4] bg-[#7b3fc4]/10" style="border-radius: 4px !important; border: 1px solid rgba(123, 63, 196, 0.15);">
+                                    Custom Settings Engine
+                                </span>
+                                <h3 class="text-xs font-black text-gray-900 uppercase tracking-widest mt-0.5" style="color: #1e293b !important;">Advanced Styling Controls</h3>
+                            </div>
                         </div>
                         
                         <!-- Notification Message Textarea -->

@@ -210,8 +210,8 @@
     {{-- ===== PREMIUM TOP HEADER (MATCHES ALL ORDERS/REVIEWS) ===== --}}
     <div class="page-header shadow-sm mb-6" style="border-radius: 4px !important; box-shadow: 0 10px 15px -3px rgba(15, 23, 42, 0.04), 0 4px 6px -2px rgba(15, 23, 42, 0.02) !important;">
         <div class="flex items-center gap-4">
-            <div class="w-12 h-12 flex items-center justify-center" style="width: 3rem; height: 3rem; background-color: #fff7ed !important; color: #FF6A00 !important; border: 1px solid #ffedd5 !important; border-radius: 4px !important;">
-                <i data-lucide="sliders" class="w-6 h-6"></i>
+            <div class="w-9 h-9 rounded flex items-center justify-center text-white shrink-0 shadow-sm" style="width: 2.25rem; height: 2.25rem; background-color: #FF6A00 !important; border: none !important; border-radius: 4px !important;">
+                <i data-lucide="sliders" class="w-5 h-5" style="color: #ffffff !important;"></i>
             </div>
             <div>
                 <h2 class="text-lg font-black text-gray-900 uppercase tracking-tight leading-none" style="margin: 0;">API Gateways (SMS & Email)</h2>
@@ -241,8 +241,8 @@
                     <div>
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-4 border-b border-orange-200/30">
                             <div class="flex items-center gap-3">
-                                <div class="w-8 h-8 rounded bg-orange-50 border border-orange-100 flex items-center justify-center text-orange-600" style="border-radius: 4px !important;">
-                                    <i data-lucide="message-square" class="w-4 h-4"></i>
+                                <div class="w-9 h-9 rounded flex items-center justify-center text-white shrink-0 shadow-sm" style="background-color: #ea580c !important; border: none !important; border-radius: 4px !important;">
+                                    <i data-lucide="message-square" class="w-4.5 h-4.5" style="color: #ffffff !important;"></i>
                                 </div>
                                 <div>
                                     <h3 class="text-sm font-black text-slate-800 uppercase tracking-tight">SMS Settings</h3>
@@ -326,8 +326,8 @@
                     <div>
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-4 border-b border-blue-200/30">
                             <div class="flex items-center gap-3">
-                                <div class="w-8 h-8 rounded bg-blue-50 border border-blue-100 flex items-center justify-center text-blue-600" style="border-radius: 4px !important;">
-                                    <i data-lucide="mail" class="w-4 h-4"></i>
+                                <div class="w-9 h-9 rounded flex items-center justify-center text-white shrink-0 shadow-sm" style="background-color: #2563eb !important; border: none !important; border-radius: 4px !important;">
+                                    <i data-lucide="mail" class="w-4.5 h-4.5" style="color: #ffffff !important;"></i>
                                 </div>
                                 <div>
                                     <h3 class="text-sm font-black text-slate-800 uppercase tracking-tight">Email (SMTP) Settings</h3>

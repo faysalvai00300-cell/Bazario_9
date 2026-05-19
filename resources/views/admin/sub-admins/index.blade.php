@@ -5,23 +5,26 @@
 <div>
     <!-- Sticky Single-line Action Header (Same as All Orders & Sales Report) -->
     <div class="no-print" style="position: sticky; top: 64px; z-index: 50; background-color: #f5f6f8; padding-top: 12px; padding-bottom: 12px; margin-top: -12px; margin-bottom: 12px;">
-        <div class="bg-white p-4 rounded shadow-sm border border-gray-100">
+        <div class="bg-white p-4 rounded shadow-sm border border-gray-100" style="border-radius: 4px !important;">
             <div class="flex flex-wrap items-center justify-between gap-6">
                 <!-- Title & Reload -->
-                <div class="flex flex-wrap items-center gap-5">
+                <div class="flex flex-wrap items-center gap-4">
+                    <div class="shadow-sm" style="width: 36px; height: 36px; background-color: #FF6A00 !important; border: none !important; border-radius: 4px !important; display: flex; align-items: center; justify-content: center; shrink-0: 0;">
+                        <i data-lucide="users" style="width: 16px; height: 16px; color: #ffffff !important;"></i>
+                    </div>
                     <h2 class="text-[15px] font-black text-gray-900 uppercase tracking-wider">Manage Sub-Admins</h2>
                     
-                    <button onclick="location.reload()" class="w-9 h-9 bg-indigo-50 text-indigo-600 rounded flex items-center justify-center hover:bg-indigo-600 hover:text-white transition shadow-sm border border-indigo-100 cursor-pointer" title="Reload Page">
+                    <button onclick="location.reload()" class="w-9 h-9 bg-indigo-50 text-indigo-600 flex items-center justify-center hover:bg-indigo-600 hover:text-white transition shadow-sm border border-indigo-100 cursor-pointer" style="border-radius: 4px !important;" title="Reload Page">
                         <i data-lucide="refresh-cw" class="w-4 h-4"></i>
                     </button>
                 </div>
 
                 <!-- Add Button & Search Stats -->
                 <div class="flex items-center gap-3">
-                    <span class="text-[10px] font-extrabold uppercase tracking-widest px-3 py-2 bg-gray-50 border border-gray-200 rounded text-gray-500">
+                    <span class="text-[10px] font-extrabold uppercase tracking-widest px-3 py-2 bg-gray-50 border border-gray-200 rounded text-gray-500" style="border-radius: 4px !important;">
                         Total: {{ $admins->count() }} Sub-Admins
                     </span>
-                    <a href="{{ route('admin.sub-admins.create') }}" class="admin-primary-btn px-4 py-2 rounded text-xs font-black uppercase tracking-wider transition shadow-sm flex items-center gap-2 decoration-none cursor-pointer">
+                    <a href="{{ route('admin.sub-admins.create') }}" class="admin-primary-btn px-4 py-2 text-xs font-black uppercase tracking-wider transition shadow-sm flex items-center gap-2 decoration-none cursor-pointer" style="border-radius: 4px !important;">
                         <i data-lucide="plus-circle" class="w-4 h-4"></i> Add New Admin
                     </a>
                 </div>
@@ -109,16 +112,16 @@
                             <td class="p-4 text-right">
                                 <div class="flex items-center justify-end gap-2">
                                     <!-- Edit -->
-                                    <a href="{{ route('admin.sub-admins.edit', $admin->id) }}" class="w-8 h-8 bg-amber-50 text-amber-600 hover:bg-amber-600 hover:text-white rounded flex items-center justify-center transition shadow-sm border border-amber-100 cursor-pointer" title="Edit Admin">
-                                        <i data-lucide="edit-3" class="w-4 h-4"></i>
+                                    <a href="{{ route('admin.sub-admins.edit', $admin->id) }}" class="w-8 h-8 text-white flex items-center justify-center transition shadow-sm cursor-pointer" style="background-color: #3b82f6 !important; border: none !important; border-radius: 4px !important;" title="Edit Admin">
+                                        <i data-lucide="edit-3" class="w-4 h-4" style="color: #ffffff !important;"></i>
                                     </a>
 
                                     <!-- Delete -->
                                     <form action="{{ route('admin.sub-admins.destroy', $admin->id) }}" method="POST" class="inline" id="delete-form-{{ $admin->id }}">
                                         @csrf
                                         @method('DELETE')
-                                        <button type="button" onclick="confirmDelete({{ $admin->id }})" class="w-8 h-8 bg-red-50 text-red-600 hover:bg-red-600 hover:text-white rounded flex items-center justify-center transition shadow-sm border border-red-100 cursor-pointer" title="Delete Admin">
-                                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                        <button type="button" onclick="confirmDelete({{ $admin->id }})" class="w-8 h-8 text-white flex items-center justify-center transition shadow-sm cursor-pointer" style="background-color: #ef4444 !important; border: none !important; border-radius: 4px !important;" title="Delete Admin">
+                                            <i data-lucide="trash-2" class="w-4 h-4" style="color: #ffffff !important;"></i>
                                         </button>
                                     </form>
                                 </div>

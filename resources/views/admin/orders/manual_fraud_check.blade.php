@@ -6,25 +6,24 @@
     
     <!-- Top Actions Header -->
     <div style="position: sticky; top: 64px; z-index: 50; background-color: #f5f6f8; padding-top: 12px; padding-bottom: 12px; margin-top: -12px; margin-bottom: 12px;">
-        <div class="p-4 rounded border" style="border-radius: 4px !important; background-color: #ffffff !important; border: 1px solid #e2e8f0 !important; box-shadow: 0 4px 6px -1px rgba(15, 23, 42, 0.03), 0 2px 4px -2px rgba(15, 23, 42, 0.02) !important;">
+        <div class="bg-white p-4 rounded shadow-sm border border-gray-100">
             <div class="flex flex-wrap items-center justify-between gap-6">
                 <div class="flex flex-wrap items-center gap-5">
                     <span class="text-[10px] text-gray-900 font-black uppercase tracking-widest hidden lg:block">Actions:</span>
                     
-                    <button @click="resetChecker()" class="w-9 h-9 bg-indigo-50 text-indigo-600 rounded flex items-center justify-center hover:bg-indigo-600 hover:text-white transition shadow-sm border border-indigo-100 cursor-pointer" style="border-radius: 4px !important; transition: all 0.2s ease;" title="Reset/Reload">
+                    <button @click="resetChecker()" class="w-9 h-9 bg-rose-50 text-rose-600 rounded flex items-center justify-center hover:bg-rose-600 hover:text-white transition shadow-sm border border-rose-100 cursor-pointer" title="Reset/Reload">
                         <i data-lucide="refresh-cw" class="w-4 h-4"></i>
                     </button>
                     
-                    <span class="text-xs font-black text-gray-700 uppercase tracking-wider flex items-center gap-2 ml-2">
-                        <span class="w-2.5 h-2.5 bg-orange-500 rounded-full animate-pulse"></span>
+                    <span class="text-[12px] font-bold text-gray-700 uppercase tracking-wider flex items-center gap-2 ml-2">
+                        <span class="w-2.5 h-2.5 bg-rose-500 rounded-full animate-pulse"></span>
                         Manual Fraud Check Panel
                     </span>
                 </div>
                 
                 <!-- Highly visible, premium emerald status pill badge -->
                 <div class="flex items-center gap-5">
-                    <span class="flex items-center gap-2 px-3 py-1.5 text-[9px] font-black uppercase tracking-widest border shadow-sm" 
-                        style="border-radius: 4px !important; background-color: #ecfdf5 !important; border: 1px solid #a7f3d0 !important; color: #065f46 !important;">
+                    <span class="px-5 py-1.5 bg-emerald-50 text-emerald-700 border border-emerald-200 rounded text-[12px] font-bold flex items-center gap-2 shadow-sm">
                         <span class="w-2 h-2 bg-emerald-500 rounded-full animate-pulse" style="border-radius: 50% !important;"></span>
                         Steadfast API Connected
                     </span>
@@ -55,18 +54,16 @@
             
             <!-- Input Form & Glowing Search Interface -->
             <div class="flex flex-col sm:flex-row items-center gap-3">
-                <div class="relative w-full">
+                <div class="flex items-center w-full border rounded focus-within:ring-2 focus-within:ring-[#7b3fc4]/50 focus-within:border-transparent transition-all px-3.5 py-1 bg-white border-[#7b3fc4]/40" style="height: 42px; border-radius: 4px !important;">
+                    <i data-lucide="phone" class="text-slate-500 flex-shrink-0" style="width: 16px; height: 16px; position: relative !important; left: auto !important; top: auto !important; transform: none !important; margin-left: 6px !important; margin-right: 8px !important; display: inline-block !important;"></i>
                     <input type="text" 
                         name="phone"
                         autocomplete="on"
                         x-model="phone" 
                         @keydown.enter="checkPhone()"
                         placeholder="017XXXXXXXX" 
-                        class="w-full border pl-11 pr-4 py-2 text-sm focus:outline-none transition-all font-mono tracking-widest text-center"
-                        style="letter-spacing: 0.15em; height: 42px !important; border-radius: 4px !important; border: 1.5px solid #cbd5e1 !important; background-color: #ffffff !important; color: #1e293b !important; transition: all 0.2s ease-in-out !important;"
-                        onfocus="this.style.borderColor='#7b3fc4'; this.style.boxShadow='0 0 0 3px rgba(123, 63, 196, 0.12)';"
-                        onblur="this.style.borderColor='#cbd5e1'; this.style.boxShadow='none';">
-                    <i data-lucide="phone" class="w-4 h-4 absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                        class="w-full text-sm font-mono tracking-widest text-center text-gray-800 bg-transparent border-none outline-none focus:outline-none focus:ring-0 py-1.5 courier-dark-input"
+                        style="border: none !important; outline: none !important; box-shadow: none !important; background: transparent !important; color: #1e293b !important;">
                 </div>
                 
                 <!-- Premium tactile orange button -->
@@ -255,8 +252,8 @@
             <div class="text-center space-y-2">
                 <div class="relative w-14 h-14 mx-auto flex items-center justify-center">
                     <span class="absolute inset-0 bg-[#7b3fc4]/10 rounded-full animate-ping" style="border-radius: 50% !important;"></span>
-                    <div class="w-12 h-12 text-[#7b3fc4] rounded-full flex items-center justify-center shadow-md relative z-10" style="border-radius: 50% !important; background-color: #ffffff !important; border: 1px solid rgba(123, 63, 196, 0.15);">
-                        <i data-lucide="shield" class="w-5 h-5"></i>
+                    <div class="w-12 h-12 text-white rounded-full flex items-center justify-center shadow-md relative z-10" style="border-radius: 50% !important; background-color: #7b3fc4 !important; border: none !important;">
+                        <i data-lucide="shield" class="w-5 h-5" style="color: #ffffff !important;"></i>
                     </div>
                 </div>
                 <h4 class="text-xs font-black text-gray-900 uppercase tracking-widest pt-2" style="color: #4f46e5 !important;">অনুসন্ধানের জন্য প্রস্তুত</h4>
@@ -267,33 +264,42 @@
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4 border-t border-dashed border-[#7b3fc4]/20">
                 
                 <!-- Live Courier Link -->
-                <div class="text-center md:text-left space-y-1">
-                    <div class="flex items-center justify-center md:justify-start gap-1.5 text-[9px] font-black text-indigo-900 uppercase tracking-wider">
-                        <i data-lucide="link" class="w-3.5 h-3.5 text-indigo-500 shrink-0"></i> Live Courier Sync
+                <div class="flex flex-col md:flex-row items-center md:items-start gap-3 text-center md:text-left">
+                    <div class="w-8 h-8 rounded flex items-center justify-center text-white shrink-0 shadow-sm" style="background-color: #4f46e5 !important; border: none !important; border-radius: 4px !important;">
+                        <i data-lucide="link" class="w-4 h-4" style="color: #ffffff !important;"></i>
                     </div>
-                    <p class="text-[9px] text-gray-400 font-bold leading-normal">
-                        সরাসরি স্টিডফাস্ট কুরিয়ারের লাইভ ডাটাবেজ থেকে ডেলিভারি পরিসংখ্যান লোড করা হয়।
-                    </p>
+                    <div class="space-y-0.5">
+                        <div class="text-[9px] font-black text-indigo-900 uppercase tracking-wider">Live Courier Sync</div>
+                        <p class="text-[9px] text-gray-400 font-bold leading-normal">
+                            সরাসরি স্টিডফাস্ট কুরিয়ারের লাইভ ডাটাবেজ থেকে ডেলিভারি পরিসংখ্যান লোড করা হয়।
+                        </p>
+                    </div>
                 </div>
 
                 <!-- Live success rate calculation -->
-                <div class="text-center md:text-left space-y-1">
-                    <div class="flex items-center justify-center md:justify-start gap-1.5 text-[9px] font-black text-indigo-900 uppercase tracking-wider">
-                        <i data-lucide="bar-chart-3" class="w-3.5 h-3.5 text-indigo-500 shrink-0"></i> Success Ratio
+                <div class="flex flex-col md:flex-row items-center md:items-start gap-3 text-center md:text-left">
+                    <div class="w-8 h-8 rounded flex items-center justify-center text-white shrink-0 shadow-sm" style="background-color: #10b981 !important; border: none !important; border-radius: 4px !important;">
+                        <i data-lucide="bar-chart-3" class="w-4 h-4" style="color: #ffffff !important;"></i>
                     </div>
-                    <p class="text-[9px] text-gray-400 font-bold leading-normal">
-                        কাস্টমারের সফল অর্ডার এবং পার্সেল রিটার্নের রেকর্ডের অনুপাত নিখুঁতভাবে গণনা করে।
-                    </p>
+                    <div class="space-y-0.5">
+                        <div class="text-[9px] font-black text-indigo-900 uppercase tracking-wider">Success Ratio</div>
+                        <p class="text-[9px] text-gray-400 font-bold leading-normal">
+                            কাস্টমারের সফল অর্ডার এবং পার্সেল রিটার্নের রেকর্ডের অনুপাত নিখুঁতভাবে গণনা করে।
+                        </p>
+                    </div>
                 </div>
 
                 <!-- Predictive risk engine -->
-                <div class="text-center md:text-left space-y-1">
-                    <div class="flex items-center justify-center md:justify-start gap-1.5 text-[9px] font-black text-indigo-900 uppercase tracking-wider">
-                        <i data-lucide="cpu" class="w-3.5 h-3.5 text-indigo-500 shrink-0"></i> Predictive Risk
+                <div class="flex flex-col md:flex-row items-center md:items-start gap-3 text-center md:text-left">
+                    <div class="w-8 h-8 rounded flex items-center justify-center text-white shrink-0 shadow-sm" style="background-color: #ef4444 !important; border: none !important; border-radius: 4px !important;">
+                        <i data-lucide="cpu" class="w-4 h-4" style="color: #ffffff !important;"></i>
                     </div>
-                    <p class="text-[9px] text-gray-400 font-bold leading-normal">
-                        ক্ষয়ক্ষতি এড়াতে ঝুঁকিপূর্ণ কাস্টমারদের ক্যাশ-অন-ডেলিভারি নাকি অগ্রিম পেমেন্ট নেওয়া উচিত তা সাজেস্ট করে।
-                    </p>
+                    <div class="space-y-0.5">
+                        <div class="text-[9px] font-black text-indigo-900 uppercase tracking-wider">Predictive Risk</div>
+                        <p class="text-[9px] text-gray-400 font-bold leading-normal">
+                            ক্ষয়ক্ষতি এড়াতে ঝুঁকিপূর্ণ কাস্টমারদের ক্যাশ-অন-ডেলিভারি নাকি অগ্রিম পেমেন্ট নেওয়া উচিত তা সাজেস্ট করে।
+                        </p>
+                    </div>
                 </div>
 
             </div>
